@@ -1,0 +1,29 @@
+# Model 2 — API-served, chosen to fit the remaining OpenRouter credit.
+# Command R7B (12-2024) is Cohere's small tool-use/agent model: native tool calls,
+# 128k context, $0.037/$0.15 per M -> ~$0.43 for the 9,600-request run.
+# Provider-managed weights; not part of the canonical GPU freeze.
+id: command-r7b-12-2024-openrouter
+display_name: Command R7B (12-2024) (OpenRouter)
+model_repo: cohere/command-r7b-12-2024
+revision: openrouter-managed-2026-11-29
+served_model_name: cohere/command-r7b-12-2024
+family: cohere
+license: CC-BY-NC-4.0
+mode: native
+tool_call_parser: null
+response_tool_parser: null
+reasoning_parser: null
+chat_template: null
+vllm_quantization: null
+max_model_len: 131072
+tensor_parallel_size: 1
+extra_body:
+  provider:
+    sort: price
+    allow_fallbacks: true
+max_tokens: 4000          # provider cap is 4000 completion tokens
+active: false
+notes:
+  - "License is non-commercial (CC-BY-NC); acceptable for workshop research, note it in the paper."
+  - "OpenRouter serves provider-managed weights; the HF revision is not exposed."
+  - "Chosen under the remaining $0.63 credit: est. $0.43 full run at $0.037/$0.15 per M."

@@ -1,0 +1,24 @@
+# Model 2 — French-strong, native function calling.
+# Verify the exact Mistral-Small-3.x checkpoint available in Oct 2026 before freezing.
+id: mistral-small-3-24b
+display_name: Mistral-Small-3.x-24B-Instruct
+model_repo: mistralai/Mistral-Small-3.2-24B-Instruct-2506
+revision: 95a6d26c4bfb886c58daf9d3f7332c857cb27b43
+served_model_name: mistral-small-3-24b
+family: mistral
+license: Apache-2.0
+mode: native
+tool_call_parser: mistral
+reasoning_parser: null
+chat_template: null
+vllm_quantization: fp8    # BF16 ~48 GB leaves no room for KV cache; AWQ fallback
+quantization_alternatives: [fp8, awq]
+gpu_memory_utilization: 0.88
+max_model_len: 16384
+tensor_parallel_size: 1
+extra_body: null
+max_tokens: 4096
+active: true
+notes:
+  - "Check that the selected revision is instruction-tuned and tool-capable."
+  - "Use vLLM --tool-call-parser mistral; the checkpoint emits [TOOL_CALLS] markers."

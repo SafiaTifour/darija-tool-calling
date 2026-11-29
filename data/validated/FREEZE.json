@@ -1,0 +1,234 @@
+{
+  "created_utc": "2026-11-29T00:46:04.264873+00:00",
+  "git_commit": "079ba394858c40035012d0fd22f6824e024b7f23",
+  "synthetic": false,
+  "provisional": false,
+  "dataset": {
+    "path": "data/validated/aligned_final.jsonl",
+    "sha256": "a174df81c100c47743683fcb4e677b8c18720008b2a10edee193d6a7e72a3c8b",
+    "n_items": 940,
+    "n_rows": 4700,
+    "by_category": {
+      "multiple": 189,
+      "parallel": 190,
+      "parallel_multiple": 185,
+      "simple": 376
+    },
+    "conditions": [
+      "english",
+      "msa",
+      "darija_ar",
+      "arabizi",
+      "fr_darija"
+    ]
+  },
+  "exclusions": {
+    "n": 10,
+    "path": "data/manifests/exclusions.jsonl"
+  },
+  "audit": {
+    "status": "complete",
+    "report_path": "C:\\Users\\user\\Desktop\\SafiaCollab\\bfcl_darija_real_experiment\\analysis\\audit_agreement.json",
+    "report_sha256": "6ca9304245d0c90cd4673292e4bc1ec2dd0a2b3b6aba67e3330948d2882e1ced",
+    "kappa": 0.1832,
+    "items_audited": 360
+  },
+  "english_control": {
+    "path": "data/validated/english_control_ids.txt",
+    "sha256": "d7ccb26a3c8b52e681e98552a77603d5da47a51a54c83bafea3285880e63b5ac",
+    "n": 200
+  },
+  "models": {
+    "gemma-3-27b": {
+      "id": "gemma-3-27b",
+      "model_repo": "google/gemma-3-27b-it",
+      "revision": "005ad3404e59d6023443cb575daa05336842228a",
+      "pinned": true,
+      "served_model_name": "gemma-3-27b",
+      "mode": "prompt",
+      "quantization": "fp8",
+      "config_path": "configs/models/gemma_3_27b.yaml",
+      "config_sha256": "019eb2c3c290cd889bf3837c3c935f33a64058c469e6f38edfc17ccc78822a14"
+    },
+    "gpt-oss-20b": {
+      "id": "gpt-oss-20b",
+      "model_repo": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "pinned": true,
+      "served_model_name": "gpt-oss-20b",
+      "mode": "native",
+      "quantization": null,
+      "config_path": "configs/models/gpt_oss_20b.yaml",
+      "config_sha256": "1ef12c5f9c5728b3f9b369e8df5c11a78bedd99add39169bd9cd9a4a26efdb3b"
+    },
+    "mistral-small-3-24b": {
+      "id": "mistral-small-3-24b",
+      "model_repo": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+      "revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+      "pinned": true,
+      "served_model_name": "mistral-small-3-24b",
+      "mode": "native",
+      "quantization": "fp8",
+      "config_path": "configs/models/mistral_small_3_24b.yaml",
+      "config_sha256": "704ab84e8e44fded1c9128a01356d304ba442ffee1134875df0c35630d9c590a"
+    },
+    "qwen3-8b": {
+      "id": "qwen3-8b",
+      "model_repo": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "pinned": true,
+      "served_model_name": "qwen3-8b",
+      "mode": "native",
+      "quantization": null,
+      "config_path": "configs/models/qwen3_8b.yaml",
+      "config_sha256": "31e2f95a4993f7949924cd95eaf39ac0b910ee7a48ea8afacf26de8d2ab183d6"
+    },
+    "qwen3-coder-30b-a3b": {
+      "id": "qwen3-coder-30b-a3b",
+      "model_repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+      "pinned": true,
+      "served_model_name": "qwen3-coder-30b-a3b",
+      "mode": "native",
+      "quantization": "fp8",
+      "config_path": "configs/models/qwen3_coder_30b_a3b.yaml",
+      "config_sha256": "14dfe332ca4857d858c7f8752b5640701f517a66776563f22b1193e9ef7d091a"
+    }
+  },
+  "files": [
+    {
+      "path": "data/validated/aligned_final.jsonl",
+      "sha256": "a174df81c100c47743683fcb4e677b8c18720008b2a10edee193d6a7e72a3c8b",
+      "role": "dataset"
+    },
+    {
+      "path": "data/source/BFCL_v3_simple.json",
+      "sha256": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158",
+      "role": "source_questions"
+    },
+    {
+      "path": "data/source/gold/BFCL_v3_simple.json",
+      "sha256": "2911a2bc00df82c4f999ffa64fedb0164cb88e96212ffa5972087eb91fd496ee",
+      "role": "source_gold"
+    },
+    {
+      "path": "data/source/BFCL_v3_multiple.json",
+      "sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+      "role": "source_questions"
+    },
+    {
+      "path": "data/source/gold/BFCL_v3_multiple.json",
+      "sha256": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+      "role": "source_gold"
+    },
+    {
+      "path": "data/source/BFCL_v3_parallel.json",
+      "sha256": "fad375d68295776efb63e5aa331dd884f8635e7bb50e05908113c74f14281c3c",
+      "role": "source_questions"
+    },
+    {
+      "path": "data/source/gold/BFCL_v3_parallel.json",
+      "sha256": "3af54bf04e5b7640b03a9b6a82440f52474feb24b398f94435fd2b155c7727de",
+      "role": "source_gold"
+    },
+    {
+      "path": "data/source/BFCL_v3_parallel_multiple.json",
+      "sha256": "8863ea8433239f55c5f016154cf0830853c89f693c6ea270396a2fa121960579",
+      "role": "source_questions"
+    },
+    {
+      "path": "data/source/gold/BFCL_v3_parallel_multiple.json",
+      "sha256": "df4d2c16238c1465dc04697c273cf3ab4a450075fcd274e3dc86ad5bf0049b75",
+      "role": "source_gold"
+    },
+    {
+      "path": "prompts/system_prompt_v1.txt",
+      "sha256": "5119bb5f95129adedb282ee203b98df59e7fa74c8a7e62e3333b1fc5ca65864b",
+      "role": "prompt"
+    },
+    {
+      "path": "prompts/normalizer_prompt_v1.txt",
+      "sha256": "86c04b162d812c7d8ecf32c68a7680d88ca508d50a44db96b9c079e6480bf55d",
+      "role": "prompt"
+    },
+    {
+      "path": "prompts/retry_prompt_v1.txt",
+      "sha256": "f4e5136aa5f8f4154f3c726ff412f2d365d663410591f0a8d31266578dfac3d7",
+      "role": "prompt"
+    },
+    {
+      "path": "configs/decoding.yaml",
+      "sha256": "39eb116de2650c30f5d5c994be9586f74c8ae504d21200059f578de008cb8c1c",
+      "role": "decoding"
+    },
+    {
+      "path": "configs/analysis_plan_frozen.yaml",
+      "sha256": "bef7465dd58c16f6178fc5782f00ce981141f1e5e099da41a97426c709ca2a8c",
+      "role": "analysis_plan"
+    },
+    {
+      "path": "data/validated/english_control_ids.txt",
+      "sha256": "d7ccb26a3c8b52e681e98552a77603d5da47a51a54c83bafea3285880e63b5ac",
+      "role": "english_control_ids"
+    },
+    {
+      "path": "configs/english_normalization_subset_ids.json",
+      "sha256": "896a13d07a4a4f1cf5c4b6f2a3007a8245d3502b4bdf1f34d315459391f602d8",
+      "role": "english_control_ids_json"
+    },
+    {
+      "path": "configs/models/README.md",
+      "sha256": "bcf1a1c5c427d5ac45a341a96fae605c32d4abd993d4c729189ed193ce5fb185",
+      "role": "model_configs"
+    },
+    {
+      "path": "configs/models/gemma_3_27b.yaml",
+      "sha256": "019eb2c3c290cd889bf3837c3c935f33a64058c469e6f38edfc17ccc78822a14",
+      "role": "model_config"
+    },
+    {
+      "path": "configs/models/gpt_oss_20b.yaml",
+      "sha256": "1ef12c5f9c5728b3f9b369e8df5c11a78bedd99add39169bd9cd9a4a26efdb3b",
+      "role": "model_config"
+    },
+    {
+      "path": "configs/models/mistral_small_3_24b.yaml",
+      "sha256": "704ab84e8e44fded1c9128a01356d304ba442ffee1134875df0c35630d9c590a",
+      "role": "model_config"
+    },
+    {
+      "path": "configs/models/qwen3_8b.yaml",
+      "sha256": "31e2f95a4993f7949924cd95eaf39ac0b910ee7a48ea8afacf26de8d2ab183d6",
+      "role": "model_config"
+    },
+    {
+      "path": "configs/models/qwen3_coder_30b_a3b.yaml",
+      "sha256": "14dfe332ca4857d858c7f8752b5640701f517a66776563f22b1193e9ef7d091a",
+      "role": "model_config"
+    },
+    {
+      "path": "data/manifests/pool_manifest.jsonl",
+      "sha256": "c85973d54051521720852ba96ed32313f88c1a52a58206387f5f65cbe1d452a5",
+      "role": "pool_manifest"
+    },
+    {
+      "path": "data/manifests/exclusions.jsonl",
+      "sha256": "f70a9394b92e8198c1eed3194183d7dfeeca5b3b69738d7d4d910a38fd232ca2",
+      "role": "exclusions"
+    },
+    {
+      "path": "data/manifests/audit_labels.jsonl",
+      "sha256": "4da942807fa8a5e968def37c70098bdc814b5aecf2b2c04f5d327659683cfc42",
+      "role": "audit_labels"
+    },
+    {
+      "path": "data/audit/audit_sample.jsonl",
+      "sha256": "eb5050d34ecc73ffdeaa5dcf41aac92ca52c4277818050bec8315b9ac7b5f9b6",
+      "role": "audit_sample"
+    }
+  ],
+  "tool_versions": {
+    "python": "3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]",
+    "bfcl_commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+  }
+}

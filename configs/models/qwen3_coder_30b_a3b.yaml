@@ -1,0 +1,27 @@
+# Model 1 — continuity with the pilot (Qwen3-Coder-30B-A3B, FP8/AWQ on 48 GB).
+id: qwen3-coder-30b-a3b
+display_name: Qwen3-Coder-30B-A3B-Instruct
+model_repo: Qwen/Qwen3-Coder-30B-A3B-Instruct
+revision: b2cff646eb4bb1d68355c01b18ae02e7cf42d120
+served_model_name: qwen3-coder-30b-a3b
+family: qwen
+license: Apache-2.0
+mode: native              # native | prompt
+tool_call_parser: qwen3_xml   # the Qwen3-Coder template emits <tool_call><function=...>; hermes returns it as text
+response_tool_parser: qwen3_xml  # client-side fallback when the server returns that XML as plain content
+reasoning_parser: null
+chat_template: null
+vllm_quantization: fp8    # if the GPU is Ampere (no FP8), use awq
+quantization_alternatives: [fp8, awq, gptq]
+gpu_memory_utilization: 0.88
+max_model_len: 16384
+tensor_parallel_size: 1
+extra_body:
+  chat_template_kwargs:
+    enable_thinking: false
+max_tokens: 4096
+active: true
+notes:
+  - "BF16 weights are ~60 GB and do not fit on 48 GB; use FP8 on Ada/Hopper or AWQ/GPTQ on Ampere."
+  - "Verify the vLLM tool-call parser against the model card and the installed vLLM version."
+  - "2026-11-21: a server started with --tool-call-parser hermes returned the XML tool syntax as content (tool_calls empty, every row scored as no-call). qwen3_xml is the parser for this model; response_tool_parser lets the caller score that XML when the server cannot be reconfigured."

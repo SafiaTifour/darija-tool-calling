@@ -1,0 +1,24 @@
+# Model 5 — small-model scale contrast (<= 9B), BF16 fits on one GPU.
+id: qwen3-8b
+display_name: Qwen3-8B
+model_repo: Qwen/Qwen3-8B
+revision: b968826d9c46dd6066d109eabc6255188de91218
+served_model_name: qwen3-8b
+family: qwen
+license: Apache-2.0
+mode: native
+tool_call_parser: hermes
+reasoning_parser: null
+chat_template: null
+vllm_quantization: null   # BF16 ~16 GB
+quantization_alternatives: []
+gpu_memory_utilization: 0.88
+max_model_len: 16384
+tensor_parallel_size: 1
+extra_body:
+  chat_template_kwargs:
+    enable_thinking: false
+max_tokens: 4096
+active: true
+notes:
+  - "Disable thinking for a like-for-like comparison with the non-reasoning models."

@@ -1,0 +1,29 @@
+# Model 3 — API-served, a third family/size point (Mistral, 12B).
+# Mistral NeMo: Apache-2.0, native tool calls, 128k context, $0.029/$0.03 per M
+# -> ~$0.15 for the 9,600-request run, inside the remaining ~$0.40 credit.
+# Provider-managed weights; not part of the canonical GPU freeze.
+id: mistral-nemo-12b-openrouter
+display_name: Mistral NeMo 12B (OpenRouter)
+model_repo: mistralai/Mistral-Nemo-Instruct-2407
+revision: openrouter-managed-2026-11-29
+served_model_name: mistralai/mistral-nemo
+family: mistral
+license: Apache-2.0
+mode: native
+tool_call_parser: null
+response_tool_parser: null
+reasoning_parser: null
+chat_template: null
+vllm_quantization: null
+max_model_len: 131072
+tensor_parallel_size: 1
+extra_body:
+  provider:
+    sort: price
+    allow_fallbacks: true
+max_tokens: 4096          # provider allows 16384 completion tokens
+active: false
+notes:
+  - "Apache-2.0; third model chosen to test whether the H3 gain and arabizi collapse survive outside the Cohere/Qwen families."
+  - "OpenRouter serves provider-managed weights; the HF revision is not exposed."
+  - "Chosen under the remaining $0.40 credit: est. $0.15 full run at $0.029/$0.03 per M."

@@ -1,0 +1,29 @@
+{
+  "benchmark_commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8",
+  "files": {
+    "BFCL_v3_simple.json": {
+      "questions_sha256": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158",
+      "gold_sha256": "2911a2bc00df82c4f999ffa64fedb0164cb88e96212ffa5972087eb91fd496ee",
+      "record_count": 400,
+      "bfcl_category": "simple_python"
+    },
+    "BFCL_v3_multiple.json": {
+      "questions_sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+      "gold_sha256": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+      "record_count": 200,
+      "bfcl_category": "multiple"
+    },
+    "BFCL_v3_parallel.json": {
+      "questions_sha256": "fad375d68295776efb63e5aa331dd884f8635e7bb50e05908113c74f14281c3c",
+      "gold_sha256": "3af54bf04e5b7640b03a9b6a82440f52474feb24b398f94435fd2b155c7727de",
+      "record_count": 200,
+      "bfcl_category": "parallel"
+    },
+    "BFCL_v3_parallel_multiple.json": {
+      "questions_sha256": "8863ea8433239f55c5f016154cf0830853c89f693c6ea270396a2fa121960579",
+      "gold_sha256": "df4d2c16238c1465dc04697c273cf3ab4a450075fcd274e3dc86ad5bf0049b75",
+      "record_count": 200,
+      "bfcl_category": "parallel_multiple"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+The previous response could not be accepted because it did not satisfy the tool interface:
+
+<<<
+{error}
+>>>
+
+Return a corrected response for the same user request. Use only the provided tools, keep every constraint from the request, and do not add facts the user did not give. If no tool applies, do not call any tool.

@@ -1,0 +1,10 @@
+{"base_id": "multiple_150", "reason": "unusable:darija_ar (valid/unusable)", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}
+{"base_id": "parallel_multiple_158", "reason": "manual: adjudicated: arabizi row turns 'quarterly dividend per share' into 'quarterly profits' and drops director/awards from the film task", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}
+{"base_id": "parallel_multiple_176", "reason": "unusable:arabizi (unusable/unusable)", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}
+{"base_id": "parallel_multiple_198", "reason": "manual: adjudicated: arabizi row drops the 'most accepted method / same method' qualifier on both discovery lookups", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}
+{"base_id": "parallel_multiple_24", "reason": "unusable:fr_darija (valid/unusable)", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}
+{"base_id": "parallel_multiple_89", "reason": "needs_edit:darija_ar (both reviewers)", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}
+{"base_id": "simple_147", "reason": "needs_edit:msa (both reviewers)", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}
+{"base_id": "simple_220", "reason": "unusable:darija_ar (valid/unusable)", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}
+{"base_id": "simple_229", "reason": "needs_edit:darija_ar (both reviewers)", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}
+{"base_id": "simple_234", "reason": "needs_edit:msa (both reviewers)", "conditions_dropped": ["english", "msa", "darija_ar", "arabizi", "fr_darija"]}

@@ -1,0 +1,24 @@
+# Model 3 — native function calling, reasoning-capable; MXFP4 fits comfortably.
+id: gpt-oss-20b
+display_name: gpt-oss-20b
+model_repo: openai/gpt-oss-20b
+revision: 6cee5e81ee83917806bbde320786a8fb61efebee
+served_model_name: gpt-oss-20b
+family: openai-oss
+license: Apache-2.0
+mode: native
+tool_call_parser: openai
+reasoning_parser: openai_gptoss
+chat_template: null
+vllm_quantization: null   # native MXFP4 checkpoint
+quantization_alternatives: []
+gpu_memory_utilization: 0.88
+max_model_len: 16384
+tensor_parallel_size: 1
+extra_body:
+  reasoning_effort: low
+max_tokens: 4096
+active: true
+notes:
+  - "Verify the exact vLLM flags for gpt-oss (tool parser + reasoning parser) in the installed version."
+  - "Fixed low reasoning effort; assert truncation rate does not differ by condition."

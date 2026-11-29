@@ -1,0 +1,14 @@
+# Frozen before the main run. Greedy decoding for every condition and model.
+temperature: 0.0
+top_p: 1.0
+seed: 0
+# Generous so truncation never penalises a condition. Asserted at run time:
+# any finish_reason == "length" is logged as a truncation failure, never dropped.
+max_tokens: 4096
+normalizer_max_tokens: 2048
+retry_max_tokens: 4096
+request_timeout_s: 600
+max_workers: 16
+# Preregistered infrastructure-failure rule: rerun at most once, same config/seed.
+max_retries_infra: 1
+stop: null

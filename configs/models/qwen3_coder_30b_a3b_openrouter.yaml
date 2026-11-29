@@ -1,0 +1,29 @@
+# API-served twin of qwen3_coder_30b_a3b.yaml (OpenRouter, provider-managed weights).
+# Selected 2026-11-29 as the first API-served model: cheapest validated tool-caller
+# on this benchmark (81.4% English, 100% parse-ok in the 2026-11-21 pilot).
+# Not part of the canonical GPU freeze; run with --allow-unfrozen-model and
+# analyse with --models.
+id: qwen3-coder-30b-a3b-openrouter
+display_name: Qwen3-Coder-30B-A3B-Instruct (OpenRouter)
+model_repo: Qwen/Qwen3-Coder-30B-A3B-Instruct
+revision: openrouter-managed-2026-11-29
+served_model_name: qwen/qwen3-coder-30b-a3b-instruct
+family: qwen
+license: Apache-2.0
+mode: native
+tool_call_parser: qwen3_xml
+response_tool_parser: qwen3_xml
+reasoning_parser: null
+chat_template: null
+vllm_quantization: null
+max_model_len: 262144
+tensor_parallel_size: 1
+extra_body:
+  provider:
+    sort: price
+    allow_fallbacks: true
+max_tokens: 4096
+active: false
+notes:
+  - "OpenRouter does not expose the HF revision; the provider serves its own weights. Record the served provider and any deviation in LOG.md."
+  - "Dataset and prompt hashes are still enforced against FREEZE.json; only the model registration check is waived."
