@@ -6,9 +6,11 @@ authors:
   - family-names: Tifour
     given-names: Safia
     affiliation: "National School of Artificial Intelligence, Algiers, Algeria"
+    email: "safia.tifour@ensia.edu.dz"
   - family-names: Bokreta
     given-names: Safia
     affiliation: "National School of Artificial Intelligence, Algiers, Algeria"
+    email: "safia.bokreta@ensia.edu.dz"
 version: 1.0.0
 date-released: 2026-11-29
 license: Apache-2.0
