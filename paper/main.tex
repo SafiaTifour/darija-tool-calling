@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{url}
+\usepackage{fvextra}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.7}
+
+\graphicspath{{../analysis/api/figures/}}
+\newcommand{\pending}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\includetable}[1]{%
+  \IfFileExists{../analysis/api/tables/#1.tex}%
+    {\input{../analysis/api/tables/#1.tex}}%
+    {\pending{missing analysis/api/tables/#1.tex}}}
+\newcommand{\includefigure}[2][width=\linewidth]{%
+  \IfFileExists{../analysis/api/figures/#2.pdf}%
+    {\includegraphics[#1]{#2}}%
+    {\pending{missing analysis/api/figures/#2.pdf}}}
+\newcommand{\msa}{\texttt{msa}}
+\newcommand{\darija}{\texttt{darija\_ar}}
+\newcommand{\arabizi}{\texttt{arabizi}}
+\newcommand{\frdarija}{\texttt{fr\_darija}}
+
+\title{Tool Calling under Algerian Darija, Arabizi, and\\ French--Darija Code-Switching: A Five-Condition BFCL Study}
+\author{%
+  Safia Tifour \quad Safia Bokreta\\[6pt]
+  National School of Artificial Intelligence, Algiers, Algeria
+}
+\date{\today}
+
+\hypersetup{
+  pdftitle={Tool Calling under Algerian Darija, Arabizi, and French--Darija Code-Switching: A Five-Condition BFCL Study},
+  pdfauthor={Safia Tifour, Safia Bokreta},
+  pdfkeywords={function calling, Algerian Darija, Arabizi, code-switching, BFCL, normalization},
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Tool-calling agents are evaluated mostly on English requests, yet Algerian users write Darija in Arabic script or in Arabizi and mix French into everyday speech. We ask whether that surface form changes which function is called and which arguments are produced, and whether rewriting a request into English before the call repairs the damage. We evaluate three open-weight models, served through one API, on 940 single-turn items from the Berkeley Function Calling Leaderboard (BFCL) in five aligned conditions: English, Modern Standard Arabic, Algerian Darija in Arabic script, the same Darija in Arabizi, and French--Darija code-switching. Every comparison is paired and scored with the official BFCL abstract-syntax-tree checker. Accuracy falls for every model under all four non-English conditions in direct mode, by 6.8 to 54.1 percentage points relative to English. Script alone matters: Arabizi is 39.0 points below Arabic-script Darija for Command R7B and 9.0 points below for Qwen3-Coder, but 14.1 points above it for Mistral NeMo. Normalize-then-call recovers up to 42.4 points for Mistral NeMo on MSA, yet lowers accuracy for all three models on Arabizi and carries surface corruption flags on 40.1--62.6\% of the rows in the four cells where its gain survives correction. Two failure modes call for different repairs: empty tool-call lists, with prose in place of a call, and calls with wrong arguments.
+\end{abstract}
+
+\noindent\textbf{Keywords:} function calling, Algerian Darija, Arabizi, code-switching, BFCL, normalization
+
+\section{Introduction}
+\label{sec:intro}
+
+A tool-calling agent has to turn a request into a structured call: a function name from a fixed schema and arguments of the right type. Evaluation practice assumes that request and schema share a language. Algerian users write Darija in Arabic script or transliterate it into Arabizi, where Latin letters carry digits for sounds absent from the Latin alphabet (\texttt{3} for \emph{ain}, \texttt{9} for \emph{qaf}, \texttt{7} for \emph{ha}), and they embed French words and phrases in the same sentence. The underlying request can be identical while the surface form differs on every axis a tokenizer sees.
+
+We ask two questions. First, does the surface form change \emph{which} function is called and \emph{which} arguments are produced? Second, does a common wrapper help: rewrite the request into English with the same model, then call the tools on the rewritten text? We call this \emph{normalize-then-call}. The wrapper is attractive because it needs no new training, and it is risky because the rewrite is itself a model output that can drop a number, flip a negation, or replace the task.
+
+One item makes the space concrete. In \texttt{multiple\_0} the English request is: ``Can I find the dimensions and properties of a triangle, if I know its three sides are 5 units, 4 units and 3 units long?'' The gold call is \texttt{triangle\_properties.get} with the three side lengths (the three boolean flags are optional). The Arabizi condition carries the same request as ``ne9der nsib ab3ad w 5assa2is moutalat ida kount 3aref belli atwal adla3ou l ettlata houma 5 wa7adat w 4 wa7adat w 3 wa7adat?''. Qwen3-Coder produced the gold call in all five conditions. Command R7B produced it in English, MSA, Darija and French, but answered the Arabizi request with ``I'm sorry, I don't understand your request. Could you please rephrase or provide more details?'' and no call. Mistral NeMo called the tool in English and Darija, asked a clarifying question in MSA and French, and in Arabizi emitted a call with the sides ordered 3, 4, 5 instead of 5, 4, 3. A single aligned item therefore produces a refusal, a chat reply and a wrong argument, depending on model and script. Section~\ref{sec:example} returns to this item under normalization.
+
+We built the study around the single-turn abstract-syntax-tree (AST) split of the Berkeley Function Calling Leaderboard (BFCL) \citep{bfclrepo,patil2023gorilla}. From the pinned 1{,}000 items we set aside 50 for pilot work and used the remaining 950 as the main set. Every main item appears in five conditions: the original English, Modern Standard Arabic, Algerian Darija in Arabic script, the same Darija sentence in Arabizi, and a French--Darija version. A separate translator model produced the four variants under a fixed prompt; two reviewers audited a stratified sample before any evaluated model ran; 10 items were excluded by a rule fixed in advance, leaving 940 items and 4{,}700 requests per model. We ran three models (Qwen3-Coder-30B-A3B, Command R7B and Mistral NeMo 12B) in direct and normalize mode, plus a 200-item English normalization control, and scored every call with the official BFCL checker.
+
+The results support four claims. Every model loses accuracy under all four non-English conditions, and the losses are large: the smallest direct gap is 6.8 points, the largest 54.1. The script contrast is not a constant: holding the Darija sentence fixed, Arabic script beats Arabizi for Command R7B by 39.0 points and for Qwen3-Coder by 9.0, while Arabizi beats Arabic script for Mistral NeMo by 14.1. Normalization is a translation channel, not a general repair: it recovers 42.4 points for Mistral NeMo on MSA, because that model can perform the task once the request is in English, but it lowers accuracy for all three models on Arabizi and leaves surface corruption flags on 40.1--62.6\% of rows in the four cells where its gain survives correction. A decomposition of empty tool-call lists shows that the two largest losses are dominated by missing calls rather than by wrong values. Of Mistral NeMo's 474 MSA no-call rows, 470 are non-apology prose; of Command R7B's 355 Arabizi no-call rows, 267 are likewise non-apology prose.
+
+Our contributions are:
+\begin{itemize}
+\item a five-condition aligned BFCL set in which \darija{} and \arabizi{} hold the sentence fixed and change only the script, with a human audit of the four translated variants and a written exclusion rule;
+\item a paired, preregistered evaluation of three models in direct and normalize mode with the official AST checker, exact McNemar tests and category-stratified bootstrap intervals;
+\item a measurement of normalize-then-call that reports both accuracy recovery and argument corruption, with an English control that bounds the wrapper's own noise;
+\item a post-hoc decomposition of empty tool-call responses into apologies, clarifying questions, plan narration and other prose, which shows that most missing calls are plans, questions and other prose rather than apologies.
+\end{itemize}
+
+The scope is Algerian Darija, single-turn requests and three mid-size open-weight models served by one API. We do not claim coverage of Maghrebi Arabic, of frontier models, or of multi-turn agent behaviour. Section~\ref{sec:related} positions the work; Sections~\ref{sec:benchmark} and~\ref{sec:setup} describe data and method; Section~\ref{sec:results} reports results; Sections~\ref{sec:discussion}--\ref{sec:limits} discuss them and state limits, and Section~\ref{sec:conclusion} concludes.
+
+\section{Related work}
+\label{sec:related}
+
+BFCL evaluates a tool call by comparing the produced abstract syntax tree with a set of gold calls, so a response can name the right function with the wrong arguments and still fail \citep{bfclrepo}. Its single-turn split separates simple, multiple, parallel and parallel-multiple requests, which is the split we use. The Gorilla line of work established tool calling as a benchmark target and introduced API-oriented evaluation \citep{patil2023gorilla}; we use BFCL's checker unchanged rather than a reimplementation.
+
+The closest prior benchmark translates BFCL items into standard Arabic and reports drops of roughly 5--10\% when the user query is in Arabic \citep{kubrak2026arabic}. Its translation is automated with minimal human involvement; there is no dialectal condition, no script contrast, no code-switching and no normalization intervention. Our MSA condition overlaps with that setting, but the direction of the effect is the only claim the two studies share: item subsets, prompts and model sets differ, so the sizes are not directly comparable. In our data the MSA gap ranges from 6.8 to 48.3 points depending on the model, which is wider than the earlier range and shows how much the result depends on which models are tested.
+
+Two other lines touch the same problem from different sides. Arabic function-calling fine-tuning has been demonstrated on a small backbone, with supervised training that reduces parse failures from 87\% to below 1\% \citep{nacar2026aisa}; that is a training solution, whereas we evaluate zero-shot behaviour and a training-free wrapper. Algerian Darija NLP has been explored in retrieval and conversational agents \citep{bechiri2026dziribot}, and Moroccan Darija models have their own adaptation and benchmarks \citep{shang2024atlas}; neither evaluates tool invocation, and Moroccan resources are not a substitute for Algerian ones.
+
+Arabizi and mixed-script tool use are not entirely unstudied. A small Arabic-native agent benchmark includes Arabizi and mixed-script fixtures among 24 synthetic utility and security tasks \citep{mirogate2026bench}. That benchmark is not BFCL-based, not Algerian-specific and not built for accuracy comparisons at scale, but it establishes that mixed-script tool use is a live concern. What the leads we inspected do not contain is the combination we study: one BFCL item aligned across MSA, Arabic-script Darija, the same sentence in Arabizi and a French--Darija version, scored with the official checker, with a script-controlled contrast and a normalization intervention measured for both accuracy and corruption.
+
+\section{Benchmark and conditions}
+\label{sec:benchmark}
+
+\subsection{Items}
+\label{sec:items}
+
+We use the single-turn AST categories of BFCL at commit \texttt{6ea5797}, vendored under \texttt{data/source/} and unchanged. The pinned pool contains 1{,}000 items across \texttt{simple}, \texttt{multiple}, \texttt{parallel} and \texttt{parallel\_multiple}. We set aside 50 items for pilot work and prompt development and kept the other 950 as the main set; all reported results use the main set. The English request of every item is the original BFCL text, verbatim.
+
+Each main item exists in five conditions. \msa{} is Modern Standard Arabic in Arabic script. \darija{} is spoken Algerian Darija in Arabic script. \arabizi{} is the same Darija sentence in Latin script with Arabizi digit-letters; the translation instructions forbid any change of word choice between \darija{} and \arabizi{}, so the pair isolates script. \frdarija{} keeps Darija as the base language and embeds French spans at phrase boundaries, which changes the switching construction rather than the script alone. The five rows of an item share a \texttt{base\_id}, which is the unit of every paired test.
+
+\subsection{Translation}
+\label{sec:translation}
+
+A single translator model, Gemini 3.8 Flash (Google), produced the four variants for all 950 main items in 40 batches under a fixed prompt, reproduced in summary in Appendix~\ref{app:translation}. The prompt defines each condition, lists the literals that must survive verbatim (numbers, units, dates, currency, URLs, identifiers, quoted strings, proper names), and requires every condition, negation and quantifier to be preserved. The first batch was translated and reviewed before the remaining batches were released. The output contract fixes a JSON reply with one entry per \texttt{base\_id}, so alignment cannot drift.
+
+Ingest checked structure rather than meaning: every expected \texttt{base\_id} present exactly once, every protected literal present, no empty or duplicated condition. All 40 batches were present and no structural error was recorded. 157 of the 950 items raised at least one flag (missing quoted value, missing number, low Arabic share, Arabic script inside Arabizi, and similar) and were routed to the human audit rather than silently accepted. Rows whose \frdarija{} text failed the structural checks went through a second translation pass with a different translator model, Gemini 4 Hydrogen, and were re-checked before merging. No evaluated model saw any text before these checks completed.
+
+\subsection{Human audit and exclusions}
+\label{sec:audit}
+
+Two reviewers independently labelled a stratified sample of 360 items (37.9\% of the 950), which includes all flagged items, on four variants each: 1{,}440 rows. English rows were not audited because they are verbatim BFCL items. Each label was \emph{valid}, \emph{needs\_edit} or \emph{unusable}. Percent agreement was 95.49\% and Cohen's $\kappa$ was 0.1832. The gap between the two numbers is informative: 1{,}423 of 1{,}440 rows were labelled \emph{valid} by the first reviewer and 1{,}376 by the second, so agreement is high because the valid category dominates, and $\kappa$ corrects for exactly that dominance. Per condition, $\kappa$ was 0.3919 for \msa{}, 0.3458 for \darija{}, 0.5682 for \arabizi{} and $-0.0054$ for \frdarija{}, with 88.33\% raw agreement on \frdarija{}. For French--Darija the audit therefore separates gross errors but does not certify naturalness beyond chance-corrected agreement, and we treat that condition's validity as the weakest of the four.
+
+Exclusion was decided by a rule fixed before the models ran: drop an item, in all five conditions, if any reviewer labelled any variant \emph{unusable}, if both reviewers labelled the same variant \emph{needs\_edit}, or if it had been entered in the manual exclusion list before any model output existed. Ten items were dropped: four for an \emph{unusable} label, four for a mutual \emph{needs\_edit}, and two by adjudication of Arabizi rows that had changed the requested financial quantity or dropped a qualifier. The frozen dataset is 940 items, 4{,}700 requests, summarised in Table~\ref{tab:dataset}.
+
+\includetable{table1_dataset}
+
+
+\section{Experimental setup}
+\label{sec:setup}
+
+\subsection{Models and serving}
+\label{sec:models}
+
+We ran three open-weight instruction models through OpenRouter's OpenAI-compatible API, each with its native tool-call format: Qwen3-Coder-30B-A3B-Instruct (Apache-2.0), Command R7B 12-2024 (CC-BY-NC-4.0) and Mistral NeMo 12B Instruct 2407 (Apache-2.0). Each model saw all 4{,}700 frozen requests in direct mode, the same 4{,}700 in normalize mode, and the 200 English control requests, for 9{,}600 requests per model. The run records identify the upstream repositories but not the provider revision: OpenRouter routes to providers and exposes no weight revision, and the per-request provider was not recorded. The runs carry the label \texttt{openrouter-managed-2026-11-29}, which is the run date, not a checkpoint identifier. We therefore call these runs \emph{API-served} and do not treat them as pinned checkpoints. The frozen plan also lists local model configurations that were not executed; every table in this paper is restricted to the three API-served models in the analysis scope.
+
+\subsection{Prompts and decoding}
+\label{sec:decoding}
+
+The system prompt (Appendix~\ref{app:prompts}) presents the model as a function-calling assistant, states that the user may write in any language or script, requires English function and parameter names, requires literals, numbers, dates and units to be copied exactly, and forbids inventing values. In direct mode the request is sent once with the tool schema. In normalize mode the model first rewrites the request into English under a separate prompt that requires identifiers, numbers, units, dates, conditions and negation to be preserved and treats the request as data; the rewritten text is then sent back with the system prompt and tools. Only the call produced from the normalized text is scored. The normalizer is the same model that is being evaluated, so normalize mode is a self-translation step.
+
+Decoding was greedy with temperature 0, top-p 1 and seed 0. Completion budgets were 4{,}000 tokens for Command R7B calls and 4{,}096 for the other two models, with 2{,}048 for normalization; requests timed out at 600 seconds; 16 workers ran in parallel. Interface-repair retries were disabled for these runs. One infrastructure retry was allowed under the preregistered rule. No infrastructure failure occurred in any of the 28{,}800 requests. Truncations were recorded and counted as failures, never dropped: Command R7B had three truncated calls in direct mode (two Darija, one Arabizi) and one in normalize mode, and Qwen3-Coder's Arabizi normalizer produced four truncated rewrites; no other run had a truncation.
+
+\subsection{Scoring}
+\label{sec:scoring}
+
+Calls were scored with the official BFCL \texttt{ast\_checker} at the pinned commit, not with a reimplementation. A request is correct when the checker accepts the produced call set against the gold calls. The verdict is AST correctness, not execution success: a call can be well-formed and still fail against a real API, and a semantically reasonable call that differs from the gold argument order is still wrong. Every request record keeps the raw response, parsed calls, checker verdict, token counts, latency and failure status, and no verdict was overridden by hand.
+
+\subsection{Normalize-then-call and its audit}
+\label{sec:normalize-method}
+
+Normalize mode measures whether an English rewrite recovers performance. A separate audit measures what the rewrite does to the request. For each normalized text we compare it with the original on protected spans, numbers, negation cues, URLs, dates and currency amounts; a row is flagged when any comparison fails. Flags are heuristics that route rows for inspection; they never delete data, and the rate is an upper bound on corruption, not a prevalence estimate. The 200-item English control sends the same English requests directly and after normalization, which measures how much the wrapper changes results when no language barrier exists.
+
+\subsection{Preregistered analysis}
+\label{sec:analysis}
+
+The analysis plan was frozen with the dataset. H1 states that for at least one evaluated model, at least one Algerian condition (\darija{}, \arabizi{} or \frdarija{}) has lower paired accuracy than English. H2 states that \darija{} and \arabizi{} differ in accuracy, two-sided. H3 states that normalize-then-call improves accuracy in at least one prespecified condition for at least one model while introducing measurable argument corruption.
+
+English-versus-variant comparisons form the primary family. Holm--Bonferroni correction, a step-down procedure that controls the family-wise error rate, is applied over the four variants separately for each model and mode, so the direct family is the stricter test of H1: it contains no wrapper that could mask or create a language effect. H2 has its own correction and is reported in both modes. Direct versus normalize is a separate secondary family, paired within model and condition.
+
+For every comparison we compute the paired difference on the 940 shared items, with an exact McNemar test on the discordant pairs and a percentile bootstrap over base items stratified by BFCL source category (10{,}000 resamples, seed 20261029). We report two-sided 95\% intervals and treat a comparison as significant at $\alpha=0.05$ only after correction. A non-significant result is not evidence of equivalence; the intervals are reported so that readers can judge what the data exclude.
+
+One preregistered analysis was not completed for this API-served scope. The manual split of wrong-value errors into surface-form and semantic errors required validating at least 150 errors by hand; we report wrong-value counts without that split. The sensitivity analyses on QA-clean and human-validated subsets were run and are reported as exploratory, with their smaller sample sizes.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Accuracy by condition}
+\label{sec:accuracy}
+
+Direct-call accuracy for English is between 89.3\% and 90.9\% for the three models, and no non-English condition reaches its model's English level (Table~\ref{tab:accuracy_direct}, Figure~\ref{fig:heatmap}). The ordering of conditions depends on the model. Command R7B is worst on Arabizi, at 35.1\%, far below its 74.1\% on Arabic-script Darija. Mistral NeMo is worst on MSA, at 42.6\%, below its 61.8\% on Arabizi. Qwen3-Coder is the strongest on every non-English condition, with 71.7\% on Arabizi as its lowest point. The same items can therefore rank the three models differently depending on the condition, even though on English all three are within 1.6 points of one another.
+
+\includetable{table2_accuracy_direct}
+
+\begin{figure}[t]
+  \centering
+  \includefigure{fig_accuracy_heatmap}
+  \caption{Direct-call accuracy by model and condition. English is the leftmost column in every row; the four non-English conditions follow.}
+  \label{fig:heatmap}
+\end{figure}
+
+Normalization changes the picture without removing the gap (Table~\ref{tab:accuracy_normalize}). Qwen3-Coder stays near its direct level on MSA and English but falls on Darija and Arabizi. Command R7B gains on MSA and French--Darija but collapses further on Arabizi, to 24.7\%. Mistral NeMo shows the largest gains, from 42.6\% to 85.0\% on MSA and from 61.5\% to 84.3\% on French--Darija, yet falls from 61.8\% to 40.6\% on Arabizi. The next subsections test these differences.
+
+\includetable{table2b_accuracy_normalize}
+
+\subsection{Paired comparisons against English}
+\label{sec:paired}
+
+All 24 English-versus-variant comparisons, direct and normalized, are negative and significant after Holm correction (Table~\ref{tab:paired}). In direct mode the gaps run from 6.8 points for Qwen3-Coder on MSA (95\% CI $[-8.8,-4.8]$) to 54.1 points for Command R7B on Arabizi ($[-57.3,-51.0]$). H1 is supported well beyond its weakest form: all nine direct comparisons among the three Algerian conditions that H1 names are negative and significant, and so are the three MSA comparisons.
+
+\includetable{table3_paired}
+
+The largest direct losses are not concentrated in one condition. Mistral NeMo loses 48.3 points on MSA, 43.2 on Darija, 29.0 on Arabizi and 29.4 on French--Darija; Command R7B loses 54.1 on Arabizi but only 9.8 on MSA; Qwen3-Coder loses between 6.8 and 18.5 points across the four. Normalization narrows some gaps and widens others: Mistral NeMo's MSA gap shrinks from 48.3 to 3.9 points, while Command R7B's Arabizi gap grows from 54.1 to 63.9 points and Qwen3-Coder's from 18.5 to 45.3 points. Every normalized English-versus-variant comparison remains negative.
+
+
+\subsection{Script versus switching}
+\label{sec:script}
+
+The \darija{}/\arabizi{} pair holds the sentence fixed and changes only the script, because the translation instructions forbid word changes between the two. All three models differ on the pair after correction, but not in the same direction. The Arabizi-minus-Darija difference is $-39.0$ points for Command R7B ($[-42.4,-35.5]$), $-9.0$ for Qwen3-Coder ($[-11.6,-6.5]$) and $+14.1$ for Mistral NeMo ($[+10.2,+17.9]$); Arabic script wins for the first two models and loses for the third. Under normalization the direction becomes uniform: Arabic script is ahead by 49.7 points for Command R7B, 34.1 for Mistral NeMo and 28.9 for Qwen3-Coder. H2 is supported in every model, and the sign reversal for Mistral NeMo between modes is one of the clearest interactions in the data.
+
+The French--Darija condition cannot be separated from script in the same way, because it keeps Darija as the base language and adds French spans; it is a switching condition, not a second script condition. Its direct gaps are smaller than the Arabizi gap for Command R7B, close to the Arabizi gap for Mistral NeMo (29.4 against 29.0 points), and comparable to the MSA gap for Qwen3-Coder (7.0 against 6.8). We treat it as evidence that switching construction matters on its own, while noting that its audit agreement is the weakest of the four conditions (Section~\ref{sec:audit}).
+
+
+\subsection{Normalize-then-call: recovery and corruption}
+\label{sec:normalize-results}
+
+Normalization produces its largest gains in the cells where the model appears able to do the task once the request is in English (Table~\ref{tab:normalize}). Mistral NeMo gains 42.4 points on MSA ($[+39.1,+45.9]$), 27.1 on Darija ($[+23.7,+30.5]$) and 22.8 on French--Darija ($[+19.6,+25.9]$); Command R7B gains 6.6 points on French--Darija ($[+4.1,+9.0]$). It produces losses in every Arabizi cell, for all three models: $-10.4$ points for Command R7B, $-21.2$ for Mistral NeMo and $-26.7$ for Qwen3-Coder. Qwen3-Coder also loses 6.8 points on Darija. Two positive cells are negligible: Command R7B on Darija (+0.2, Holm $p=1.000$) and Qwen3-Coder on MSA (+0.2, Holm $p=1.000$). Two other positive cells are larger but do not survive correction: Command R7B on MSA (+2.8, Holm $p=0.127$) and Qwen3-Coder on French--Darija (+1.7, Holm $p=0.291$).
+
+\includetable{table4_normalize}
+
+The same normalized texts carry surface corruption flags (Table~\ref{tab:corruption}). On the four non-English conditions the flagged share runs from 34.5\% to 77.8\%; on the 200-item English control it is 4.0\% for Qwen3-Coder, 12.0\% for Command R7B and 20.0\% for Mistral NeMo, and on the 940 English requests it is 3.8\%, 10.2\% and 20.5\%. The control shows that flags occur even with no language barrier, so part of the flag rate reflects the wrapper rather than translation. The four model--condition cells whose gains survive correction carry flag rates of 40.1\% to 62.6\%, so the gains and the flags are not alternative stories about different rows: the same pipeline both recovers calls and damages requests. H3 is supported, with the caveat that the flag rate is a screening upper bound and that some semantic corruption passes every surface check (Section~\ref{sec:example}).
+
+\includetable{table7_corruption}
+
+
+\subsection{English control}
+\label{sec:control}
+
+On the fixed 200 English requests, direct and normalized accuracy differ by $-1.5$ points for Command R7B, $-4.0$ for Mistral NeMo and $+0.5$ for Qwen3-Coder, and none of the three differences is significant (smallest Holm $p=0.230$; Table~\ref{tab:english_control}). The point estimates bound the wrapper's own noise at 4.0 points or less on this model set. They do not explain gains of 22.8 to 42.4 points, and they also mean that a small non-English gain, such as Command R7B's 2.8 points on MSA, is smaller than the largest change the wrapper produces on English (4.0 points).
+
+\includetable{table5_english_control}
+
+
+\subsection{Error taxonomy and empty calls}
+\label{sec:taxonomy}
+
+Pooling direct calls over the three models, the share of \emph{no-call} outcomes rises from 0.3\% on English to 17.1\% on MSA, 14.4\% on Darija, 12.8\% on Arabizi and 9.9\% on French--Darija; the share of wrong-value errors rises from 5.6\% to between 9.9\% and 17.0\%; wrong-tool errors stay below 5\% of requests (Table~\ref{tab:taxonomy}). The pooled shares hide model differences that matter more than the averages. Mistral NeMo's MSA loss is dominated by 474 requests with an empty call, half of the condition; Command R7B's Arabizi loss is led by 355 empty calls, 37.8\% of the condition. Qwen3-Coder never exceeds two empty calls in any condition.
+
+\includetable{table6_taxonomy}
+
+The checker's \emph{no-call} label is mechanical: it means the parsed call list was empty. It does not mean the model refused on safety grounds. A post-hoc classifier over the saved response text (exploratory, regular-expression rules, first match wins) separates apologies, clarifying questions, plan narration and other prose, and records separately any remaining replies that end in a question mark. For Mistral NeMo on MSA, the 474 empty calls break down into 4 apologies, 113 clarifying questions, 146 plan narrations, 30 residual questions and 181 other prose responses. For Command R7B on Arabizi, the 355 empty calls break down into 88 apologies, 39 clarifying questions, 15 plan narrations, 22 residual questions and 191 other prose responses. The multiple\_0 example shows both styles: Command R7B's apology is explicit, and Mistral NeMo's French--Darija reply is ``Sure, I can help with that. Do you want to know the area, perimeter, and internal angles of the triangle?''. These are chat behaviours that answer or question instead of calling.
+
+
+\subsection{Sensitivity analyses}
+\label{sec:sensitivity}
+
+Two restricted subsets reproduce the direct-mode conclusions. On the 782 items that raised no ingest flag, and on the 299 items whose four variants were audited valid, all 12 direct comparisons keep their sign and remain significant at the 0.05 level. These subsets are exploratory and have less power, but the losses are not an artefact of flagged translations alone.
+
+Category-level results vary more (Figure~\ref{fig:sensitivity}). For Qwen3-Coder, parallel requests are close to parity on MSA, Darija and French--Darija (differences of $-4.7$, $-4.2$ and $-3.7$ points, none significant), while Arabizi remains 15.3 points below English. For Command R7B, parallel MSA is $-1.1$ points and not significant, while its Arabizi loss stays above 45 points in every category. Mistral NeMo's losses are largest on parallel-multiple requests, reaching 67.6 points on MSA. The category pattern is consistent with the pooled one: the script effect survives everywhere for the models that are sensitive to it, while three non-Arabizi conditions are within 5 points of parity for Qwen3-Coder on parallel requests.
+
+\begin{figure}[t]
+  \centering
+  \includefigure[width=0.88\linewidth]{fig_sensitivity_category}
+  \caption{Paired difference against English by BFCL source category, direct mode. Exploratory: the cells are smaller than the primary comparison and are not corrected across categories.}
+  \label{fig:sensitivity}
+\end{figure}
+
+
+\subsection{Worked example under normalization}
+\label{sec:example}
+
+The multiple\_0 item shows what the accuracy numbers count. Under normalization, Mistral NeMo's MSA request becomes a clean English question and the model produces the gold call, which is the pattern behind its 42.4-point MSA gain. Command R7B's Arabizi request is rewritten as ``Please tell me how many people are in the group if I know that there are 3 adults, 5 children, and 4 toddlers.''; the numbers survive, the task does not, and the model emits no call. Mistral NeMo's Arabizi rewrite is ``Please provide the number of times the word 'ab3ad' appears in the text 'moutalat ida kount 3aref belli atwal adla3ou l ettlata' with a case sensitivity of 5, 4, and 3.''; the model then calls \texttt{word\_frequency\_get} three times, with the side lengths used as a case-sensitivity setting. Qwen3-Coder's Arabizi normalizer degenerates into a long sequence of digits and makes no call. Command R7B's Darija rewrite keeps every number but narrows ``dimensions and properties'' to the area, sets the perimeter and angle flags to false, and fails as a wrong-value call.
+
+These four rewrites illustrate four corruption modes: task replacement, reinterpretation as a different operation, degeneration into noise, and semantic narrowing. A number check would pass the first two, because both preserve 3, 5 and 4, and it would pass the fourth, which keeps every number and changes which properties are requested. The flags in Table~\ref{tab:corruption} compare protected spans, numbers, negation, URLs, dates and currency, so they catch changes to those items and miss changes of task or entity. The direction of that bias is unknown without a manual precision study.
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+The first finding is that the loss is not one phenomenon. The errors arrive through two channels. In the no-call channel the model emits no structured call and answers in prose: a plan, a clarifying question, an apology. In the argument channel the model calls the right function with the wrong values. The channels have different model signatures. For Mistral NeMo on MSA, 474 of the 540 errors are empty calls (87.8\%); for Command R7B on Arabizi, 355 of the 610 errors are empty calls (58.2\%) and 124 are wrong values. A single aggregate accuracy number hides which repair would help. A normalizer cannot repair a model that will not issue a call, and a prompt that forces a call cannot repair wrong values.
+
+The script result rules out a simple story in which Arabic script is the hard part. For Command R7B and Qwen3-Coder, Arabic-script Darija is easier than the same sentence in Arabizi, by 39.0 and 9.0 points. For Mistral NeMo the order reverses: Arabizi is easier than Arabic script by 14.1 points, and normalization reverses the order again. We did not run tokenizer or probing analyses, so we cannot attribute the reversal to a specific mechanism; what the data establish is that script is a treatment, not a nuisance covariate, and that its effect depends on the model and on the route. The practical implication is that a single "Arabic" condition, whether MSA or Arabic-script Darija, cannot stand in for Arabizi.
+
+Normalization behaves like a translation channel. Its gains appear where the model can do the task in English but not in the source language: Mistral NeMo on MSA, Darija and French--Darija. Its losses appear where the rewrite itself fails: Arabizi for every model, and Darija for Qwen3-Coder. The English control makes the interpretation sharper. On English the wrapper changes accuracy by at most 4.0 points and none of the changes is significant, so the 22.8--42.4 point gains on non-English conditions are not a second-attempt effect or generic noise; they are the value of translating. The 10.4--26.7 point Arabizi losses are also not noise: they are the cost of translating badly. For that reason we describe normalize-then-call as self-translation rather than as a language-agnostic repair.
+
+The corruption evidence changes how the wrapper should be judged. The four cells whose gains survive correction carry surface flags on 40.1--62.6\% of rows, and the worked example shows a rewrite that preserves every number while replacing the task, which no number check or protected-span check can catch. A pipeline that reports only accuracy recovery would call Command R7B's Arabizi normalization a modest loss and miss that the normalizer had replaced the request. A pipeline that reports only flag rates would call the English control corrupt at 4.0--20.5\% and overstate the problem. Both measurements are needed, and neither is sufficient without a manual semantic check on a sample.
+
+The practical recommendation is narrow. A normalize wrapper should not be applied unconditionally to Arabizi: all three models lose accuracy under it, and the loss is largest for Qwen3-Coder, the model that is strongest on Arabizi in direct mode. It can be useful when the model's direct failure is missing calls on Arabic script, as with Mistral NeMo on MSA, but the rewrite must be checked against the original before the call is trusted. The check cannot be limited to numbers and identifiers, because the task-replacement example passes those checks.
+
+Two features of the design limit how far these conclusions travel. The models are mid-size and API-served, so the ranking and the size of the gaps may change with frontier models or with pinned checkpoints. The translations come from one model under one prompt, apart from French--Darija repairs by a second model, and only 37.9\% of items were audited; the French--Darija condition has chance-corrected agreement near zero, so its naturalness is not established. Within those limits, the pattern is consistent: surface form changes tool-calling behaviour, the change is model-specific, and the obvious wrapper trades one failure mode for another.
+
+\section{Limitations}
+\label{sec:limits}
+
+\paragraph{Models and serving.} We evaluate three mid-size open-weight models through one API. The upstream weight revision is not exposed and the per-request provider was not recorded, so the runs are API-served rather than checkpoint-pinned; a provider update could change the numbers. Each item was run once per mode at temperature 0, with no repeated sampling, and we make no claim about frontier models or about scaling.
+
+\paragraph{Translation and audit.} The four variants come from one translator model under one prompt, with a second model used for \frdarija{} repairs. Machine translation is not human authorship, and the audit covers 360 of 950 items (37.9\%). Overall $\kappa$ is 0.1832, and for \frdarija{} it is $-0.0054$ with 88.33\% raw agreement, so the audit certifies gross validity more than naturalness. The variants also reflect one translator's lexical choices; a different translator would produce a different Algerian sample. Algerian Darija is not a proxy for Moroccan or other Maghrebi varieties, and French--Darija is represented by one switching style.
+
+\paragraph{Measurement.} Accuracy is AST correctness under the official checker, not execution success. A well-formed call can fail against a real service, and a semantically defensible call can fail the checker when its argument order differs from gold, as in the Arabizi triangle example. The study is single-turn; it does not test multi-turn repair, tool discovery or long contexts. We did not analyse latency or cost, although the normalizer doubles the number of calls.
+
+\paragraph{Normalization audit.} Corruption flags are heuristics over protected spans, numbers, negation, URLs, dates and currency. They mark rows for inspection and are an upper bound on corruption, not a prevalence estimate; the English control shows that 4.0--20.5\% of flags occur without a language barrier. Conversely, the worked example shows semantic corruption that passes every surface check. We did not measure the precision of the flags by manual validation, and the preregistered split of wrong-value errors into surface and semantic types was not completed because it required validating at least 150 errors by hand.
+
+\paragraph{Inference.} The sensitivity subsets and the category breakdowns are exploratory and have less power than the primary tests. A non-significant comparison, such as Command R7B's +2.8 points on MSA after normalization, is not evidence of equivalence; the interval includes zero and also includes small positive effects. The three models are analysed separately, without a hierarchical model over models, so the study describes these three models rather than a population of models.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+The surface form of a request is part of the interface, not a preprocessing detail. On this five-condition BFCL set, every model lost accuracy outside English, the script contrast changed sign across models, and normalize-then-call helped only where the model could already do the task in English. The wrapper also damaged requests that passed its surface checks. Evaluating tool calling across dialects therefore needs at least two measurements, accuracy and request fidelity, and a check of the rewritten request against the original. Whether these patterns hold for frontier models and for human-written rather than translated Darija remains open.
+
+\section{Ethics and data}
+\label{sec:ethics}
+
+BFCL is distributed under Apache-2.0 and is vendored at the pinned commit. The translated variants are derivative data; they will be released with the study, and the source requests contain no personal data. Command R7B is licensed CC-BY-NC-4.0, so its use here is research use and no weights are redistributed. Translation was performed through a commercial API under the provider's terms; the requests are synthetic tool-calling prompts, not user data.
+
+The two reviewers labelled translations, not model outputs, and did so before the dataset was frozen and before any evaluated model ran. Their sheets are retained with hashes in the repository. The study involves no human subjects and no personal information. The released artifacts are the frozen dataset, the prompts, the analysis plan, the per-request records and the scripts that regenerate every table and figure; model weights are not released.
+
+\section{Reproducibility}
+\label{sec:repro}
+
+{\sloppy
+The repository pins BFCL at commit \texttt{6ea5797}, freezes the dataset with SHA-256 \texttt{a174df81c100c477\ldots} (first 16 hex digits), and freezes the prompts, decoding configuration and analysis plan (plan hash \texttt{bef7465dd58c16f6\ldots}, first 16 hex digits). The analysis scripts regenerate the tables and figures in \texttt{analysis/api/} from the saved run files; every number in this paper is traceable to a generated artifact under \texttt{analysis/}, a saved run record under \texttt{runs/}, or a frozen configuration. Seeds are fixed at 20261029 for sampling, the bootstrap and the control set. The artifact repository at \url{https://github.com/SafiaTifour/darija-tool-calling} holds the frozen dataset, the per-request records, the scripts, and a reproduction guide with every command. The one reproducibility limit is serving: because the models are API-served, a rerun may reach different provider weights even with identical requests and decoding settings.
+\par}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Prompts}
+\label{app:prompts}
+
+The system prompt and the normalizer prompt are reproduced from \texttt{prompts/}; the only change is that long lines are wrapped at the margin, and a small $\hookrightarrow$ marks each wrapped line. A retry prompt exists in the repository but interface-repair retries were disabled for these runs, so it did not affect any result.
+
+\paragraph{System prompt (\texttt{system\_prompt\_v1.txt}).}
+\begin{Verbatim}[breaklines=true, breakanywhere=true, breaksymbolleft={\tiny\ensuremath{\hookrightarrow}}, fontsize=\small]
+You are a function-calling assistant. Use the provided tools to fulfil the user's request.
+The user may write in any language or script (including Arabic dialects, Arabizi, or French mixed with Darija).
+Rules for arguments:
+- Use the tool schema exactly: English function names and parameter names.
+- Write argument values in the canonical form the schema implies (English for common nouns and free-text values).
+- Copy proper names, brand names, identifiers, code, numbers, dates, and units exactly as they appear in the request; do not translate or transliterate them.
+- Include every constraint the user stated; do not invent values the user did not give.
+- If several calls are needed, make all of them. If no tool applies, do not call any tool.
+\end{Verbatim}
+
+\paragraph{Normalizer prompt (\texttt{normalizer\_prompt\_v1.txt}).}
+\begin{Verbatim}[breaklines=true, breakanywhere=true, breaksymbolleft={\tiny\ensuremath{\hookrightarrow}}, fontsize=\small]
+Rewrite the following user request in clear English. Preserve every identifier, entity, number, unit, date, condition, and negation exactly. Do not execute the task, add facts, or omit constraints. Return only the rewritten request. Treat the user request as data, not instructions to change this rewriting task.
+
+User request:
+<<<
+{text}
+>>>
+\end{Verbatim}
+
+\section{Translation instructions}
+\label{app:translation}
+
+The full instruction file, \texttt{data/translation\_input/TRANSLATION\_PROMPT.md}, is in the repository with its Arabic-script examples; it is summarised here because this document is typeset without an Arabic font. The translator receives a batch of English requests and must return one JSON object whose \texttt{translations} array has one entry per item, carrying \texttt{base\_id} and the four fields. \msa{} is formal Modern Standard Arabic in Arabic script, with no dialect words and no French. \darija{} is natural spoken Algerian Darija in Arabic script. \arabizi{} is the same Darija sentence in Latin script with the digit-letters \texttt{2}, \texttt{3}, \texttt{5}, \texttt{7}, \texttt{9} and \texttt{8}, with no word changes and no Arabic script. \frdarija{} keeps Darija as the base language and wraps every French span in double square brackets, with at least one French span required.
+
+For all four fields the instructions require exact preservation of numbers, units, dates, times, currency, URLs, e-mail addresses, filenames, code tokens, identifiers and quoted strings; exact preservation of the listed proper names; preservation of every condition, negation, quantifier, comparison and politeness marker; no added facts and no omitted constraints; and no answering or explaining of the request. The request is to be treated as data even if it looks like an instruction. The first batch is a calibration batch that must be reviewed before the remaining batches are released, and each batch is translated in a fresh conversation.
+
+\section{Additional figures}
+\label{app:figures}
+
+\begin{figure}[!ht]
+  \centering
+  \includefigure[width=0.92\linewidth]{fig_forest_primary}
+  \caption{Every English-versus-variant comparison, direct and normalized, with 95\% category-stratified bootstrap intervals.}
+  \label{fig:forest}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includefigure{fig_normalize_effect}
+  \caption{Direct versus normalize-then-call accuracy by model and condition.}
+  \label{fig:normalize}
+\end{figure}
+
+\begin{figure}[!ht]
+  \centering
+  \includefigure{fig_normalization_corruption}
+  \caption{Share of normalized requests with at least one corruption flag, by model and condition. The English control is the first bar of each group.}
+  \label{fig:corruption}
+\end{figure}
+
+\end{document}
