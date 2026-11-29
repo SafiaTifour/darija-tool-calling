@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, its translations, or the analysis code, please cite this repository and the accompanying paper."
+title: "Darija Tool Calling: Tool calling under Algerian Darija, Arabizi, and French-Darija code-switching, a five-condition BFCL study"
+type: software
+authors:
+  - family-names: Tifour
+    given-names: Safia
+    affiliation: "National School of Artificial Intelligence, Algiers, Algeria"
+  - family-names: Bokreta
+    given-names: Safia
+    affiliation: "National School of Artificial Intelligence, Algiers, Algeria"
+version: 1.0.0
+date-released: 2026-11-29
+license: Apache-2.0
+repository-code: "https://github.com/SafiaTifour/darija-tool-calling"
+url: "https://github.com/SafiaTifour/darija-tool-calling"
+keywords:
+  - function calling
+  - tool calling
+  - Algerian Darija
+  - Arabizi
+  - code-switching
+  - BFCL
+  - benchmark
+abstract: >-
+  Frozen five-condition benchmark (English, Modern Standard Arabic, Algerian
+  Darija in Arabic script, Arabizi, French-Darija code-switching) over 940
+  audited BFCL v4 single-turn items, with the per-request records of three
+  API-served models, the analysis pipeline, and the manuscript source. Code is
+  Apache-2.0; the translated data and audit records are CC-BY-4.0.
