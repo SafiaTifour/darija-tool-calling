@@ -1,0 +1,26 @@
+# Paper and documentation sources are ordinary text.
+*.tex text eol=lf
+*.bib text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+Makefile text eol=lf
+runs/evaluated/SHA256SUMS text eol=lf
+.gitattributes text eol=lf
+
+# Frozen inputs are hashed byte-for-byte by FREEZE.json. Marking these paths
+# as binary (-text) stops git from normalising CRLF to LF on checkout, which
+# would change their SHA-256 and break `make freeze` on a fresh clone.
+# These rules come last so they win for anything under the frozen trees.
+data/** -text
+configs/** -text
+prompts/** -text
+
+# Binary assets.
+*.pdf binary
+*.png binary
+
+# Large or generated records: suppress diff output.
+*.json -diff
+*.csv -diff
+*.jsonl -diff

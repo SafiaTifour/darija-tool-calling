@@ -1,0 +1,21 @@
+Darija Tool Calling
+Copyright 2026 Safia Tifour and Safia Bokreta
+
+This repository contains data derived from the Berkeley Function Calling
+Leaderboard (BFCL), which is distributed under the Apache License, Version 2.0.
+The source is pinned at commit 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8 of
+https://github.com/ShishirPatil/gorilla (directory
+berkeley-function-call-leaderboard). The files data/source/BFCL_v3_*.json and
+data/source/gold/BFCL_v3_*.json are copied verbatim from that commit, and the
+English column of data/validated/aligned_final.jsonl is drawn from the same
+questions. The Apache License text is reproduced in LICENSE.
+
+Model outputs in the v1.0.0 release were produced by third-party models served
+through an API. No model weights are redistributed here. Command R7B 12-2024 is
+licensed CC-BY-NC-4.0; its outputs are included for non-commercial research use
+only. Qwen3-Coder and Mistral NeMo are distributed under their own licences;
+check them before any reuse beyond research.
+
+The translated conditions (msa, darija_ar, arabizi, fr_darija) were produced by
+a commercial translator model and were labelled by two human reviewers before
+the freeze; they are released under CC-BY-4.0 (see LICENSE-DATA).

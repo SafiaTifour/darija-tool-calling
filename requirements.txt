@@ -1,0 +1,12 @@
+# Runtime dependencies for the analysis and evaluation scripts.
+# Python 3.11 is what the reported runs used.
+# vLLM is only needed to serve local models; the reported runs used an
+# OpenAI-compatible API, so it is not listed here.
+pyyaml>=6.0
+requests>=2.31
+numpy>=1.24
+matplotlib>=3.7
+
+# Optional: the official BFCL checker, fetched at the pinned commit by
+# `make checker` and installed with `pip install -e third_party/gorilla`.
+# It is needed only to re-score calls, not to reproduce the paper's numbers.

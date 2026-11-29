@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets and local configuration
+.env
+.env.*
+
+# Downloaded run records (fetch the release, or point --runs elsewhere)
+runs/evaluated/*.jsonl
+runs/raw/
+runs/logs/
+*.tar.gz
+*.zip
+
+# Local scratch output from reproduction checks
+_check/
+build/
+
+# Vendored BFCL checkout and TeX tooling
+third_party/
+tools/
+
+# LaTeX build by-products (main.pdf is tracked)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
