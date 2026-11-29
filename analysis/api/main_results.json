@@ -1,0 +1,5848 @@
+{
+  "generated_utc": "2026-11-29T21:41:29.177495+00:00",
+  "script": "scripts/20_analyze.py",
+  "plan_path": "configs/analysis_plan_frozen.yaml",
+  "plan_sha256": "bef7465dd58c16f6178fc5782f00ce981141f1e5e099da41a97426c709ca2a8c",
+  "freeze": {
+    "created_utc": "2026-11-29T00:46:04.264873+00:00",
+    "git_commit": "079ba394858c40035012d0fd22f6824e024b7f23",
+    "synthetic": false,
+    "provisional": false,
+    "dataset": {
+      "path": "data/validated/aligned_final.jsonl",
+      "sha256": "a174df81c100c47743683fcb4e677b8c18720008b2a10edee193d6a7e72a3c8b",
+      "n_items": 940,
+      "n_rows": 4700,
+      "by_category": {
+        "multiple": 189,
+        "parallel": 190,
+        "parallel_multiple": 185,
+        "simple": 376
+      },
+      "conditions": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    "exclusions": {
+      "n": 10,
+      "path": "data/manifests/exclusions.jsonl"
+    },
+    "audit": {
+      "status": "complete",
+      "report_path": "C:\\Users\\user\\Desktop\\SafiaCollab\\bfcl_darija_real_experiment\\analysis\\audit_agreement.json",
+      "report_sha256": "6ca9304245d0c90cd4673292e4bc1ec2dd0a2b3b6aba67e3330948d2882e1ced",
+      "kappa": 0.1832,
+      "items_audited": 360
+    },
+    "english_control": {
+      "path": "data/validated/english_control_ids.txt",
+      "sha256": "d7ccb26a3c8b52e681e98552a77603d5da47a51a54c83bafea3285880e63b5ac",
+      "n": 200
+    },
+    "models": {
+      "gemma-3-27b": {
+        "id": "gemma-3-27b",
+        "model_repo": "google/gemma-3-27b-it",
+        "revision": "005ad3404e59d6023443cb575daa05336842228a",
+        "pinned": true,
+        "served_model_name": "gemma-3-27b",
+        "mode": "prompt",
+        "quantization": "fp8",
+        "config_path": "configs/models/gemma_3_27b.yaml",
+        "config_sha256": "019eb2c3c290cd889bf3837c3c935f33a64058c469e6f38edfc17ccc78822a14"
+      },
+      "gpt-oss-20b": {
+        "id": "gpt-oss-20b",
+        "model_repo": "openai/gpt-oss-20b",
+        "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+        "pinned": true,
+        "served_model_name": "gpt-oss-20b",
+        "mode": "native",
+        "quantization": null,
+        "config_path": "configs/models/gpt_oss_20b.yaml",
+        "config_sha256": "1ef12c5f9c5728b3f9b369e8df5c11a78bedd99add39169bd9cd9a4a26efdb3b"
+      },
+      "mistral-small-3-24b": {
+        "id": "mistral-small-3-24b",
+        "model_repo": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+        "revision": "95a6d26c4bfb886c58daf9d3f7332c857cb27b43",
+        "pinned": true,
+        "served_model_name": "mistral-small-3-24b",
+        "mode": "native",
+        "quantization": "fp8",
+        "config_path": "configs/models/mistral_small_3_24b.yaml",
+        "config_sha256": "704ab84e8e44fded1c9128a01356d304ba442ffee1134875df0c35630d9c590a"
+      },
+      "qwen3-8b": {
+        "id": "qwen3-8b",
+        "model_repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "pinned": true,
+        "served_model_name": "qwen3-8b",
+        "mode": "native",
+        "quantization": null,
+        "config_path": "configs/models/qwen3_8b.yaml",
+        "config_sha256": "31e2f95a4993f7949924cd95eaf39ac0b910ee7a48ea8afacf26de8d2ab183d6"
+      },
+      "qwen3-coder-30b-a3b": {
+        "id": "qwen3-coder-30b-a3b",
+        "model_repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "revision": "b2cff646eb4bb1d68355c01b18ae02e7cf42d120",
+        "pinned": true,
+        "served_model_name": "qwen3-coder-30b-a3b",
+        "mode": "native",
+        "quantization": "fp8",
+        "config_path": "configs/models/qwen3_coder_30b_a3b.yaml",
+        "config_sha256": "14dfe332ca4857d858c7f8752b5640701f517a66776563f22b1193e9ef7d091a"
+      }
+    },
+    "files": [
+      {
+        "path": "data/validated/aligned_final.jsonl",
+        "sha256": "a174df81c100c47743683fcb4e677b8c18720008b2a10edee193d6a7e72a3c8b",
+        "role": "dataset"
+      },
+      {
+        "path": "data/source/BFCL_v3_simple.json",
+        "sha256": "fbc37b2ad252bf9af985582e0e07b456173fe627d957491472ea9cef5fb83158",
+        "role": "source_questions"
+      },
+      {
+        "path": "data/source/gold/BFCL_v3_simple.json",
+        "sha256": "2911a2bc00df82c4f999ffa64fedb0164cb88e96212ffa5972087eb91fd496ee",
+        "role": "source_gold"
+      },
+      {
+        "path": "data/source/BFCL_v3_multiple.json",
+        "sha256": "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a",
+        "role": "source_questions"
+      },
+      {
+        "path": "data/source/gold/BFCL_v3_multiple.json",
+        "sha256": "244e00ce9395df948bcafc7bee64e8f9c87ef70887587d83cae45b13699f3047",
+        "role": "source_gold"
+      },
+      {
+        "path": "data/source/BFCL_v3_parallel.json",
+        "sha256": "fad375d68295776efb63e5aa331dd884f8635e7bb50e05908113c74f14281c3c",
+        "role": "source_questions"
+      },
+      {
+        "path": "data/source/gold/BFCL_v3_parallel.json",
+        "sha256": "3af54bf04e5b7640b03a9b6a82440f52474feb24b398f94435fd2b155c7727de",
+        "role": "source_gold"
+      },
+      {
+        "path": "data/source/BFCL_v3_parallel_multiple.json",
+        "sha256": "8863ea8433239f55c5f016154cf0830853c89f693c6ea270396a2fa121960579",
+        "role": "source_questions"
+      },
+      {
+        "path": "data/source/gold/BFCL_v3_parallel_multiple.json",
+        "sha256": "df4d2c16238c1465dc04697c273cf3ab4a450075fcd274e3dc86ad5bf0049b75",
+        "role": "source_gold"
+      },
+      {
+        "path": "prompts/system_prompt_v1.txt",
+        "sha256": "5119bb5f95129adedb282ee203b98df59e7fa74c8a7e62e3333b1fc5ca65864b",
+        "role": "prompt"
+      },
+      {
+        "path": "prompts/normalizer_prompt_v1.txt",
+        "sha256": "86c04b162d812c7d8ecf32c68a7680d88ca508d50a44db96b9c079e6480bf55d",
+        "role": "prompt"
+      },
+      {
+        "path": "prompts/retry_prompt_v1.txt",
+        "sha256": "f4e5136aa5f8f4154f3c726ff412f2d365d663410591f0a8d31266578dfac3d7",
+        "role": "prompt"
+      },
+      {
+        "path": "configs/decoding.yaml",
+        "sha256": "39eb116de2650c30f5d5c994be9586f74c8ae504d21200059f578de008cb8c1c",
+        "role": "decoding"
+      },
+      {
+        "path": "configs/analysis_plan_frozen.yaml",
+        "sha256": "bef7465dd58c16f6178fc5782f00ce981141f1e5e099da41a97426c709ca2a8c",
+        "role": "analysis_plan"
+      },
+      {
+        "path": "data/validated/english_control_ids.txt",
+        "sha256": "d7ccb26a3c8b52e681e98552a77603d5da47a51a54c83bafea3285880e63b5ac",
+        "role": "english_control_ids"
+      },
+      {
+        "path": "configs/english_normalization_subset_ids.json",
+        "sha256": "896a13d07a4a4f1cf5c4b6f2a3007a8245d3502b4bdf1f34d315459391f602d8",
+        "role": "english_control_ids_json"
+      },
+      {
+        "path": "configs/models/README.md",
+        "sha256": "bcf1a1c5c427d5ac45a341a96fae605c32d4abd993d4c729189ed193ce5fb185",
+        "role": "model_configs"
+      },
+      {
+        "path": "configs/models/gemma_3_27b.yaml",
+        "sha256": "019eb2c3c290cd889bf3837c3c935f33a64058c469e6f38edfc17ccc78822a14",
+        "role": "model_config"
+      },
+      {
+        "path": "configs/models/gpt_oss_20b.yaml",
+        "sha256": "1ef12c5f9c5728b3f9b369e8df5c11a78bedd99add39169bd9cd9a4a26efdb3b",
+        "role": "model_config"
+      },
+      {
+        "path": "configs/models/mistral_small_3_24b.yaml",
+        "sha256": "704ab84e8e44fded1c9128a01356d304ba442ffee1134875df0c35630d9c590a",
+        "role": "model_config"
+      },
+      {
+        "path": "configs/models/qwen3_8b.yaml",
+        "sha256": "31e2f95a4993f7949924cd95eaf39ac0b910ee7a48ea8afacf26de8d2ab183d6",
+        "role": "model_config"
+      },
+      {
+        "path": "configs/models/qwen3_coder_30b_a3b.yaml",
+        "sha256": "14dfe332ca4857d858c7f8752b5640701f517a66776563f22b1193e9ef7d091a",
+        "role": "model_config"
+      },
+      {
+        "path": "data/manifests/pool_manifest.jsonl",
+        "sha256": "c85973d54051521720852ba96ed32313f88c1a52a58206387f5f65cbe1d452a5",
+        "role": "pool_manifest"
+      },
+      {
+        "path": "data/manifests/exclusions.jsonl",
+        "sha256": "f70a9394b92e8198c1eed3194183d7dfeeca5b3b69738d7d4d910a38fd232ca2",
+        "role": "exclusions"
+      },
+      {
+        "path": "data/manifests/audit_labels.jsonl",
+        "sha256": "4da942807fa8a5e968def37c70098bdc814b5aecf2b2c04f5d327659683cfc42",
+        "role": "audit_labels"
+      },
+      {
+        "path": "data/audit/audit_sample.jsonl",
+        "sha256": "eb5050d34ecc73ffdeaa5dcf41aac92ca52c4277818050bec8315b9ac7b5f9b6",
+        "role": "audit_sample"
+      }
+    ],
+    "tool_versions": {
+      "python": "3.11.4 (tags/v3.11.4:d2340ef, Jun  7 2023, 05:45:37) [MSC v.1934 64 bit (AMD64)]",
+      "bfcl_commit": "6ea57973c7a6097fd7c5915698c54c17c5b1b6c8"
+    }
+  },
+  "provisional": false,
+  "analysis_scope": [
+    "qwen3-coder-30b-a3b-openrouter",
+    "command-r7b-12-2024-openrouter",
+    "mistral-nemo-12b-openrouter"
+  ],
+  "runs": [
+    {
+      "run_id": "command-r7b-12-2024-openrouter_direct",
+      "path": "runs\\evaluated\\command-r7b-12-2024-openrouter_direct.jsonl",
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "direct",
+      "rows": 4700,
+      "ok_rows": 4700,
+      "failure_summary": {
+        "ok": 4700
+      },
+      "sha256": "eef62c11bd9659b083e548feb6853d27f7a0937eca2ae06cbd7a30d8e868475a"
+    },
+    {
+      "run_id": "command-r7b-12-2024-openrouter_normalize",
+      "path": "runs\\evaluated\\command-r7b-12-2024-openrouter_normalize.jsonl",
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "normalize",
+      "rows": 4700,
+      "ok_rows": 4700,
+      "failure_summary": {
+        "ok": 4700
+      },
+      "sha256": "4aa271f37277d3a08b46246bebe1a2f2b315ebe04d2ac32e73d3493eea6061e3"
+    },
+    {
+      "run_id": "mistral-nemo-12b-openrouter_direct",
+      "path": "runs\\evaluated\\mistral-nemo-12b-openrouter_direct.jsonl",
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "direct",
+      "rows": 4700,
+      "ok_rows": 4700,
+      "failure_summary": {
+        "ok": 4700
+      },
+      "sha256": "652cfa000abbe8a486ba423fb7fe47ad96b0df68b61376cfa0a6950a7b856c69"
+    },
+    {
+      "run_id": "mistral-nemo-12b-openrouter_normalize",
+      "path": "runs\\evaluated\\mistral-nemo-12b-openrouter_normalize.jsonl",
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "normalize",
+      "rows": 4700,
+      "ok_rows": 4700,
+      "failure_summary": {
+        "ok": 4700
+      },
+      "sha256": "f831cba7172603baedee668de4cc9c93aa90c86d0fd67ea58f549afab9f4d980"
+    },
+    {
+      "run_id": "qwen3-coder-30b-a3b-openrouter_direct",
+      "path": "runs\\evaluated\\qwen3-coder-30b-a3b-openrouter_direct.jsonl",
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "direct",
+      "rows": 4700,
+      "ok_rows": 4700,
+      "failure_summary": {
+        "ok": 4700
+      },
+      "sha256": "a61ae70ac910c8acc1442d5213af178d777b48c52d9e69ffd0aff7a9fe55ad73"
+    },
+    {
+      "run_id": "qwen3-coder-30b-a3b-openrouter_normalize",
+      "path": "runs\\evaluated\\qwen3-coder-30b-a3b-openrouter_normalize.jsonl",
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "normalize",
+      "rows": 4700,
+      "ok_rows": 4700,
+      "failure_summary": {
+        "ok": 4700
+      },
+      "sha256": "14e2d07963d137082abe8919c8aed29fdf340531710adea4091c9c628b49d4c9"
+    },
+    {
+      "run_id": "command-r7b-12-2024-openrouter_english_normalize",
+      "path": "runs\\evaluated\\command-r7b-12-2024-openrouter_english_normalize.jsonl",
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "english_normalize",
+      "rows": 200,
+      "ok_rows": 200,
+      "failure_summary": {
+        "ok": 200
+      },
+      "sha256": "0eed1f1a69d4a0fbcb17078d71a17ce965467db9b1057ba442947ccbff1f9e39"
+    },
+    {
+      "run_id": "mistral-nemo-12b-openrouter_english_normalize",
+      "path": "runs\\evaluated\\mistral-nemo-12b-openrouter_english_normalize.jsonl",
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "english_normalize",
+      "rows": 200,
+      "ok_rows": 200,
+      "failure_summary": {
+        "ok": 200
+      },
+      "sha256": "8078024968053e6daa7588b6062541f7621b38c7851fdb8df7a62af9aa54499f"
+    },
+    {
+      "run_id": "qwen3-coder-30b-a3b-openrouter_english_normalize",
+      "path": "runs\\evaluated\\qwen3-coder-30b-a3b-openrouter_english_normalize.jsonl",
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "english_normalize",
+      "rows": 200,
+      "ok_rows": 200,
+      "failure_summary": {
+        "ok": 200
+      },
+      "sha256": "2ada831a72a2e8f6e68841577bc84f83eeed129cf30ca1e5085f538787e1fb6e"
+    }
+  ],
+  "models": {
+    "command-r7b-12-2024-openrouter": {
+      "direct": {
+        "run_id": "command-r7b-12-2024-openrouter_direct",
+        "path": "runs\\evaluated\\command-r7b-12-2024-openrouter_direct.jsonl",
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "conditions": [
+          "arabizi",
+          "darija_ar",
+          "english",
+          "fr_darija",
+          "msa"
+        ],
+        "condition_stats": {
+          "english": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 839,
+            "accuracy": 0.8925531914893617,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 839,
+              "no_call_refusal": 5,
+              "wrong_value": 60,
+              "call_structure": 20,
+              "format_schema": 1,
+              "wrong_tool": 13,
+              "unclear_evaluator": 2
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 368.38510638297873,
+            "mean_output_tokens": 82.55,
+            "mean_latency": 2.5503669093623684
+          },
+          "msa": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 747,
+            "accuracy": 0.7946808510638298,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "no_call_refusal": 8,
+              "none": 747,
+              "wrong_value": 126,
+              "unclear_evaluator": 6,
+              "call_structure": 25,
+              "format_schema": 1,
+              "wrong_tool": 26,
+              "missing_or_extra_arg": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 377.00531914893617,
+            "mean_output_tokens": 87.69255319148937,
+            "mean_latency": 2.6236363272332497
+          },
+          "darija_ar": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 697,
+            "accuracy": 0.7414893617021276,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 2,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 697,
+              "no_call_refusal": 24,
+              "wrong_value": 128,
+              "unclear_evaluator": 6,
+              "call_structure": 38,
+              "wrong_tool": 46,
+              "format_schema": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 373.23297872340424,
+            "mean_output_tokens": 92.73191489361702,
+            "mean_latency": 2.658671390638684
+          },
+          "arabizi": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 330,
+            "accuracy": 0.35106382978723405,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 1,
+            "parse_failures": 3,
+            "taxonomy": {
+              "no_call_refusal": 355,
+              "none": 330,
+              "wrong_value": 124,
+              "unclear_evaluator": 12,
+              "wrong_tool": 34,
+              "call_structure": 82,
+              "format_schema": 3
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 378.90106382978723,
+            "mean_output_tokens": 110.63936170212766,
+            "mean_latency": 2.707963908830115
+          },
+          "fr_darija": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 717,
+            "accuracy": 0.7627659574468085,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "no_call_refusal": 28,
+              "none": 717,
+              "wrong_value": 132,
+              "unclear_evaluator": 4,
+              "wrong_tool": 32,
+              "call_structure": 26,
+              "format_schema": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 377.6904255319149,
+            "mean_output_tokens": 86.94468085106384,
+            "mean_latency": 2.5817376369160248
+          }
+        },
+        "primary_comparisons": [
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "direct",
+            "variant": "msa",
+            "n": 940,
+            "accuracy_first": 0.8925531914893617,
+            "accuracy_second": 0.7946808510638298,
+            "diff": -0.09787234042553192,
+            "ci_low": -0.12234042553191489,
+            "ci_high": -0.07340425531914893,
+            "b_first_correct_second_wrong": 120,
+            "c_first_wrong_second_correct": 28,
+            "mcnemar_p": 9.105896553265624e-15,
+            "holm_p": 9.105896553265624e-15,
+            "significant": true
+          },
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "direct",
+            "variant": "darija_ar",
+            "n": 940,
+            "accuracy_first": 0.8925531914893617,
+            "accuracy_second": 0.7414893617021276,
+            "diff": -0.15106382978723404,
+            "ci_low": -0.1776595744680851,
+            "ci_high": -0.12446808510638298,
+            "b_first_correct_second_wrong": 161,
+            "c_first_wrong_second_correct": 19,
+            "mcnemar_p": 3.2134006834732364e-29,
+            "holm_p": 9.640202050419709e-29,
+            "significant": true
+          },
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "direct",
+            "variant": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.8925531914893617,
+            "accuracy_second": 0.35106382978723405,
+            "diff": -0.5414893617021277,
+            "ci_low": -0.573404255319149,
+            "ci_high": -0.5095744680851064,
+            "b_first_correct_second_wrong": 518,
+            "c_first_wrong_second_correct": 9,
+            "mcnemar_p": 3.736876972153713e-140,
+            "holm_p": 1.4947507888614853e-139,
+            "significant": true
+          },
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "direct",
+            "variant": "fr_darija",
+            "n": 940,
+            "accuracy_first": 0.8925531914893617,
+            "accuracy_second": 0.7627659574468085,
+            "diff": -0.12978723404255318,
+            "ci_low": -0.15425531914893617,
+            "ci_high": -0.10531914893617021,
+            "b_first_correct_second_wrong": 138,
+            "c_first_wrong_second_correct": 16,
+            "mcnemar_p": 2.1103879550359516e-25,
+            "holm_p": 4.220775910071903e-25,
+            "significant": true
+          }
+        ],
+        "secondary_comparisons": [
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "direct",
+            "comparison": "arabizi_vs_darija_ar",
+            "first": "darija_ar",
+            "second": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.7414893617021276,
+            "accuracy_second": 0.35106382978723405,
+            "diff": -0.3904255319148936,
+            "ci_low": -0.42446808510638295,
+            "ci_high": -0.3553191489361702,
+            "b_first_correct_second_wrong": 391,
+            "c_first_wrong_second_correct": 24,
+            "mcnemar_p": 1.4026333950176007e-86,
+            "holm_p": 4.2079001850528026e-86,
+            "significant": true
+          }
+        ],
+        "n_base_ids": 940,
+        "rows": 4700,
+        "ok_rows": 4700
+      },
+      "normalize": {
+        "run_id": "command-r7b-12-2024-openrouter_normalize",
+        "path": "runs\\evaluated\\command-r7b-12-2024-openrouter_normalize.jsonl",
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "conditions": [
+          "arabizi",
+          "darija_ar",
+          "english",
+          "fr_darija",
+          "msa"
+        ],
+        "condition_stats": {
+          "english": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 833,
+            "accuracy": 0.8861702127659574,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "no_call_refusal": 5,
+              "none": 833,
+              "wrong_value": 66,
+              "unclear_evaluator": 3,
+              "call_structure": 18,
+              "format_schema": 1,
+              "wrong_tool": 14
+            },
+            "normalizer_status": {
+              "ok": 701,
+              "unchanged": 238,
+              "verbose": 1
+            },
+            "mean_input_tokens": 485.4765957446809,
+            "mean_output_tokens": 128.45531914893618,
+            "mean_latency": 3.7467048084037007
+          },
+          "msa": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 773,
+            "accuracy": 0.8223404255319149,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 0,
+            "taxonomy": {
+              "none": 773,
+              "wrong_value": 102,
+              "no_call_refusal": 6,
+              "call_structure": 28,
+              "wrong_tool": 26,
+              "unclear_evaluator": 5
+            },
+            "normalizer_status": {
+              "ok": 939,
+              "verbose": 1
+            },
+            "mean_input_tokens": 492.67446808510635,
+            "mean_output_tokens": 127.16382978723404,
+            "mean_latency": 3.6921413171276614
+          },
+          "darija_ar": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 699,
+            "accuracy": 0.7436170212765958,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 2,
+            "taxonomy": {
+              "no_call_refusal": 13,
+              "none": 699,
+              "wrong_value": 142,
+              "unclear_evaluator": 7,
+              "wrong_tool": 42,
+              "call_structure": 35,
+              "format_schema": 2
+            },
+            "normalizer_status": {
+              "ok": 939,
+              "verbose": 1
+            },
+            "mean_input_tokens": 487.07659574468084,
+            "mean_output_tokens": 125.10212765957446,
+            "mean_latency": 3.672114825744288
+          },
+          "arabizi": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 232,
+            "accuracy": 0.24680851063829787,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 1,
+            "parse_failures": 3,
+            "taxonomy": {
+              "no_call_refusal": 397,
+              "none": 232,
+              "wrong_value": 160,
+              "unclear_evaluator": 6,
+              "call_structure": 104,
+              "wrong_tool": 36,
+              "missing_or_extra_arg": 2,
+              "format_schema": 3
+            },
+            "normalizer_status": {
+              "ok": 827,
+              "unchanged": 50,
+              "verbose": 63
+            },
+            "mean_input_tokens": 498.6563829787234,
+            "mean_output_tokens": 140.90851063829788,
+            "mean_latency": 3.7207333474457163
+          },
+          "fr_darija": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 779,
+            "accuracy": 0.8287234042553191,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "no_call_refusal": 10,
+              "none": 779,
+              "wrong_value": 93,
+              "wrong_tool": 27,
+              "call_structure": 27,
+              "format_schema": 1,
+              "unclear_evaluator": 2,
+              "missing_or_extra_arg": 1
+            },
+            "normalizer_status": {
+              "ok": 939,
+              "verbose": 1
+            },
+            "mean_input_tokens": 495.0510638297872,
+            "mean_output_tokens": 128.99148936170212,
+            "mean_latency": 3.7480976526600687
+          }
+        },
+        "primary_comparisons": [
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "normalize",
+            "variant": "msa",
+            "n": 940,
+            "accuracy_first": 0.8861702127659574,
+            "accuracy_second": 0.8223404255319149,
+            "diff": -0.06382978723404255,
+            "ci_low": -0.08297872340425531,
+            "ci_high": -0.04468085106382979,
+            "b_first_correct_second_wrong": 74,
+            "c_first_wrong_second_correct": 14,
+            "mcnemar_p": 5.0891941127085865e-11,
+            "holm_p": 1.0178388225417173e-10,
+            "significant": true
+          },
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "normalize",
+            "variant": "darija_ar",
+            "n": 940,
+            "accuracy_first": 0.8861702127659574,
+            "accuracy_second": 0.7436170212765958,
+            "diff": -0.1425531914893617,
+            "ci_low": -0.16808510638297872,
+            "ci_high": -0.11808510638297873,
+            "b_first_correct_second_wrong": 153,
+            "c_first_wrong_second_correct": 19,
+            "mcnemar_p": 3.329424957524123e-27,
+            "holm_p": 9.98827487257237e-27,
+            "significant": true
+          },
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "normalize",
+            "variant": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.8861702127659574,
+            "accuracy_second": 0.24680851063829787,
+            "diff": -0.6393617021276595,
+            "ci_low": -0.6702127659574468,
+            "ci_high": -0.6063829787234043,
+            "b_first_correct_second_wrong": 611,
+            "c_first_wrong_second_correct": 10,
+            "mcnemar_p": 5.105827551120048e-166,
+            "holm_p": 2.0423310204480191e-165,
+            "significant": true
+          },
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "normalize",
+            "variant": "fr_darija",
+            "n": 940,
+            "accuracy_first": 0.8861702127659574,
+            "accuracy_second": 0.8287234042553191,
+            "diff": -0.0574468085106383,
+            "ci_low": -0.07659574468085106,
+            "ci_high": -0.03829787234042553,
+            "b_first_correct_second_wrong": 71,
+            "c_first_wrong_second_correct": 17,
+            "mcnemar_p": 5.1539546966008475e-09,
+            "holm_p": 5.1539546966008475e-09,
+            "significant": true
+          }
+        ],
+        "secondary_comparisons": [
+          {
+            "model_id": "command-r7b-12-2024-openrouter",
+            "mode": "normalize",
+            "comparison": "arabizi_vs_darija_ar",
+            "first": "darija_ar",
+            "second": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.7436170212765958,
+            "accuracy_second": 0.24680851063829787,
+            "diff": -0.4968085106382979,
+            "ci_low": -0.5308510638297872,
+            "ci_high": -0.46170212765957447,
+            "b_first_correct_second_wrong": 490,
+            "c_first_wrong_second_correct": 23,
+            "mcnemar_p": 3.946838484795239e-115,
+            "holm_p": 1.1840515454385718e-114,
+            "significant": true
+          }
+        ],
+        "n_base_ids": 940,
+        "rows": 4700,
+        "ok_rows": 4700
+      },
+      "english_control": {
+        "run_id": "command-r7b-12-2024-openrouter_english_normalize",
+        "path": "runs\\evaluated\\command-r7b-12-2024-openrouter_english_normalize.jsonl",
+        "rows": 200,
+        "ok_rows": 200,
+        "comparison": {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "run_id": "command-r7b-12-2024-openrouter_english_normalize",
+          "n_control": 200,
+          "vs_direct": {
+            "n": 200,
+            "accuracy_first": 0.925,
+            "accuracy_second": 0.91,
+            "diff": -0.015,
+            "ci_low": -0.035,
+            "ci_high": 0.005,
+            "b_first_correct_second_wrong": 4,
+            "c_first_wrong_second_correct": 1,
+            "mcnemar_p": 0.375,
+            "holm_p": 0.75,
+            "significant": false
+          },
+          "reproducibility_vs_main_normalize": {
+            "n": 200,
+            "accuracy_first": 0.915,
+            "accuracy_second": 0.91,
+            "diff": -0.005,
+            "ci_low": -0.015,
+            "ci_high": 0.0,
+            "b_first_correct_second_wrong": 1,
+            "c_first_wrong_second_correct": 0,
+            "mcnemar_p": 1.0
+          }
+        }
+      }
+    },
+    "mistral-nemo-12b-openrouter": {
+      "direct": {
+        "run_id": "mistral-nemo-12b-openrouter_direct",
+        "path": "runs\\evaluated\\mistral-nemo-12b-openrouter_direct.jsonl",
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "conditions": [
+          "arabizi",
+          "darija_ar",
+          "english",
+          "fr_darija",
+          "msa"
+        ],
+        "condition_stats": {
+          "english": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 854,
+            "accuracy": 0.9085106382978724,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 854,
+              "wrong_value": 50,
+              "call_structure": 16,
+              "no_call_refusal": 2,
+              "unclear_evaluator": 5,
+              "wrong_tool": 11,
+              "missing_or_extra_arg": 1,
+              "format_schema": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 439.50212765957446,
+            "mean_output_tokens": 65.99148936170212,
+            "mean_latency": 2.20280446670163
+          },
+          "msa": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 400,
+            "accuracy": 0.425531914893617,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "no_call_refusal": 474,
+              "none": 400,
+              "wrong_value": 45,
+              "unclear_evaluator": 4,
+              "call_structure": 5,
+              "format_schema": 1,
+              "wrong_tool": 11
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 441.27553191489363,
+            "mean_output_tokens": 74.08510638297872,
+            "mean_latency": 2.379265461596066
+          },
+          "darija_ar": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 448,
+            "accuracy": 0.4765957446808511,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 448,
+              "no_call_refusal": 380,
+              "wrong_value": 71,
+              "unclear_evaluator": 10,
+              "call_structure": 13,
+              "wrong_tool": 17,
+              "format_schema": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 440.58297872340427,
+            "mean_output_tokens": 72.31063829787234,
+            "mean_latency": 2.3139824873411117
+          },
+          "arabizi": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 581,
+            "accuracy": 0.6180851063829788,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 581,
+              "wrong_value": 189,
+              "wrong_tool": 57,
+              "unclear_evaluator": 23,
+              "call_structure": 85,
+              "no_call_refusal": 4,
+              "format_schema": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 451.2106382978723,
+            "mean_output_tokens": 63.78936170212766,
+            "mean_latency": 2.1431082123395755
+          },
+          "fr_darija": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 578,
+            "accuracy": 0.6148936170212767,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "no_call_refusal": 252,
+              "none": 578,
+              "wrong_value": 68,
+              "call_structure": 20,
+              "unclear_evaluator": 6,
+              "wrong_tool": 15,
+              "format_schema": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 446.95531914893616,
+            "mean_output_tokens": 71.5,
+            "mean_latency": 2.3039767261697945
+          }
+        },
+        "primary_comparisons": [
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "direct",
+            "variant": "msa",
+            "n": 940,
+            "accuracy_first": 0.9085106382978724,
+            "accuracy_second": 0.425531914893617,
+            "diff": -0.4829787234042553,
+            "ci_low": -0.5148936170212766,
+            "ci_high": -0.45,
+            "b_first_correct_second_wrong": 467,
+            "c_first_wrong_second_correct": 13,
+            "mcnemar_p": 6.449126732592965e-120,
+            "holm_p": 2.579650693037186e-119,
+            "significant": true
+          },
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "direct",
+            "variant": "darija_ar",
+            "n": 940,
+            "accuracy_first": 0.9085106382978724,
+            "accuracy_second": 0.4765957446808511,
+            "diff": -0.4319148936170213,
+            "ci_low": -0.46382978723404256,
+            "ci_high": -0.4,
+            "b_first_correct_second_wrong": 414,
+            "c_first_wrong_second_correct": 8,
+            "mcnemar_p": 4.393345888858383e-111,
+            "holm_p": 1.3180037666575149e-110,
+            "significant": true
+          },
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "direct",
+            "variant": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.9085106382978724,
+            "accuracy_second": 0.6180851063829788,
+            "diff": -0.2904255319148936,
+            "ci_low": -0.3202127659574468,
+            "ci_high": -0.25957446808510637,
+            "b_first_correct_second_wrong": 287,
+            "c_first_wrong_second_correct": 14,
+            "mcnemar_p": 2.1816016233534658e-67,
+            "holm_p": 3.369645178947015e-67,
+            "significant": true
+          },
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "direct",
+            "variant": "fr_darija",
+            "n": 940,
+            "accuracy_first": 0.9085106382978724,
+            "accuracy_second": 0.6148936170212767,
+            "diff": -0.2936170212765957,
+            "ci_low": -0.324468085106383,
+            "ci_high": -0.26382978723404255,
+            "b_first_correct_second_wrong": 291,
+            "c_first_wrong_second_correct": 15,
+            "mcnemar_p": 1.6848225894735075e-67,
+            "holm_p": 3.369645178947015e-67,
+            "significant": true
+          }
+        ],
+        "secondary_comparisons": [
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "direct",
+            "comparison": "arabizi_vs_darija_ar",
+            "first": "darija_ar",
+            "second": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.4765957446808511,
+            "accuracy_second": 0.6180851063829788,
+            "diff": 0.14148936170212767,
+            "ci_low": 0.10212765957446808,
+            "ci_high": 0.17872340425531916,
+            "b_first_correct_second_wrong": 113,
+            "c_first_wrong_second_correct": 246,
+            "mcnemar_p": 1.820384567504375e-12,
+            "holm_p": 3.64076913500875e-12,
+            "significant": true
+          }
+        ],
+        "n_base_ids": 940,
+        "rows": 4700,
+        "ok_rows": 4700
+      },
+      "normalize": {
+        "run_id": "mistral-nemo-12b-openrouter_normalize",
+        "path": "runs\\evaluated\\mistral-nemo-12b-openrouter_normalize.jsonl",
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "conditions": [
+          "arabizi",
+          "darija_ar",
+          "english",
+          "fr_darija",
+          "msa"
+        ],
+        "condition_stats": {
+          "english": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 836,
+            "accuracy": 0.8893617021276595,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 836,
+              "wrong_value": 62,
+              "call_structure": 19,
+              "unclear_evaluator": 6,
+              "no_call_refusal": 1,
+              "wrong_tool": 14,
+              "missing_or_extra_arg": 1,
+              "format_schema": 1
+            },
+            "normalizer_status": {
+              "unchanged": 69,
+              "ok": 871
+            },
+            "mean_input_tokens": 561.6255319148936,
+            "mean_output_tokens": 110.83829787234042,
+            "mean_latency": 4.438169143084087
+          },
+          "msa": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 799,
+            "accuracy": 0.85,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 2,
+            "taxonomy": {
+              "none": 799,
+              "wrong_value": 86,
+              "call_structure": 20,
+              "no_call_refusal": 3,
+              "unclear_evaluator": 4,
+              "format_schema": 2,
+              "wrong_tool": 25,
+              "missing_or_extra_arg": 1
+            },
+            "normalizer_status": {
+              "ok": 940
+            },
+            "mean_input_tokens": 562.6329787234042,
+            "mean_output_tokens": 111.27872340425532,
+            "mean_latency": 4.405275316170152
+          },
+          "darija_ar": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 703,
+            "accuracy": 0.747872340425532,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 703,
+              "wrong_value": 145,
+              "call_structure": 39,
+              "no_call_refusal": 5,
+              "wrong_tool": 39,
+              "format_schema": 1,
+              "missing_or_extra_arg": 1,
+              "unclear_evaluator": 7
+            },
+            "normalizer_status": {
+              "ok": 940
+            },
+            "mean_input_tokens": 561.3457446808511,
+            "mean_output_tokens": 109.29574468085106,
+            "mean_latency": 4.406715952553117
+          },
+          "arabizi": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 382,
+            "accuracy": 0.40638297872340423,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 2,
+            "taxonomy": {
+              "wrong_tool": 109,
+              "wrong_value": 291,
+              "none": 382,
+              "call_structure": 133,
+              "unclear_evaluator": 18,
+              "missing_or_extra_arg": 1,
+              "no_call_refusal": 4,
+              "format_schema": 2
+            },
+            "normalizer_status": {
+              "ok": 940
+            },
+            "mean_input_tokens": 569.7010638297872,
+            "mean_output_tokens": 110.80212765957447,
+            "mean_latency": 4.44465618585032
+          },
+          "fr_darija": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 792,
+            "accuracy": 0.8425531914893617,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 792,
+              "wrong_value": 86,
+              "call_structure": 29,
+              "no_call_refusal": 4,
+              "unclear_evaluator": 6,
+              "wrong_tool": 22,
+              "format_schema": 1
+            },
+            "normalizer_status": {
+              "ok": 939,
+              "unchanged": 1
+            },
+            "mean_input_tokens": 569.4638297872341,
+            "mean_output_tokens": 112.91489361702128,
+            "mean_latency": 4.44205060744611
+          }
+        },
+        "primary_comparisons": [
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "normalize",
+            "variant": "msa",
+            "n": 940,
+            "accuracy_first": 0.8893617021276595,
+            "accuracy_second": 0.85,
+            "diff": -0.039361702127659576,
+            "ci_low": -0.059574468085106386,
+            "ci_high": -0.019148936170212766,
+            "b_first_correct_second_wrong": 67,
+            "c_first_wrong_second_correct": 30,
+            "mcnemar_p": 0.00021890976301036625,
+            "holm_p": 0.00021890976301036625,
+            "significant": true
+          },
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "normalize",
+            "variant": "darija_ar",
+            "n": 940,
+            "accuracy_first": 0.8893617021276595,
+            "accuracy_second": 0.747872340425532,
+            "diff": -0.14148936170212767,
+            "ci_low": -0.16702127659574467,
+            "ci_high": -0.11595744680851064,
+            "b_first_correct_second_wrong": 152,
+            "c_first_wrong_second_correct": 19,
+            "mcnemar_p": 5.9286284345320685e-27,
+            "holm_p": 1.7785885303596205e-26,
+            "significant": true
+          },
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "normalize",
+            "variant": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.8893617021276595,
+            "accuracy_second": 0.40638297872340423,
+            "diff": -0.4829787234042553,
+            "ci_low": -0.5159574468085106,
+            "ci_high": -0.4478723404255319,
+            "b_first_correct_second_wrong": 469,
+            "c_first_wrong_second_correct": 15,
+            "mcnemar_p": 4.759651335339498e-118,
+            "holm_p": 1.9038605341357994e-117,
+            "significant": true
+          },
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "normalize",
+            "variant": "fr_darija",
+            "n": 940,
+            "accuracy_first": 0.8893617021276595,
+            "accuracy_second": 0.8425531914893617,
+            "diff": -0.04680851063829787,
+            "ci_low": -0.06808510638297872,
+            "ci_high": -0.02553191489361702,
+            "b_first_correct_second_wrong": 77,
+            "c_first_wrong_second_correct": 33,
+            "mcnemar_p": 3.296813651959347e-05,
+            "holm_p": 6.593627303918694e-05,
+            "significant": true
+          }
+        ],
+        "secondary_comparisons": [
+          {
+            "model_id": "mistral-nemo-12b-openrouter",
+            "mode": "normalize",
+            "comparison": "arabizi_vs_darija_ar",
+            "first": "darija_ar",
+            "second": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.747872340425532,
+            "accuracy_second": 0.40638297872340423,
+            "diff": -0.3414893617021277,
+            "ci_low": -0.37659574468085105,
+            "ci_high": -0.30638297872340425,
+            "b_first_correct_second_wrong": 357,
+            "c_first_wrong_second_correct": 36,
+            "mcnemar_p": 1.4175561091851425e-67,
+            "holm_p": 2.835112218370285e-67,
+            "significant": true
+          }
+        ],
+        "n_base_ids": 940,
+        "rows": 4700,
+        "ok_rows": 4700
+      },
+      "english_control": {
+        "run_id": "mistral-nemo-12b-openrouter_english_normalize",
+        "path": "runs\\evaluated\\mistral-nemo-12b-openrouter_english_normalize.jsonl",
+        "rows": 200,
+        "ok_rows": 200,
+        "comparison": {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "run_id": "mistral-nemo-12b-openrouter_english_normalize",
+          "n_control": 200,
+          "vs_direct": {
+            "n": 200,
+            "accuracy_first": 0.935,
+            "accuracy_second": 0.895,
+            "diff": -0.04,
+            "ci_low": -0.08,
+            "ci_high": 0.0,
+            "b_first_correct_second_wrong": 12,
+            "c_first_wrong_second_correct": 4,
+            "mcnemar_p": 0.076812744140625,
+            "holm_p": 0.230438232421875,
+            "significant": false
+          },
+          "reproducibility_vs_main_normalize": {
+            "n": 200,
+            "accuracy_first": 0.885,
+            "accuracy_second": 0.895,
+            "diff": 0.01,
+            "ci_low": -0.01,
+            "ci_high": 0.03,
+            "b_first_correct_second_wrong": 1,
+            "c_first_wrong_second_correct": 3,
+            "mcnemar_p": 0.625
+          }
+        }
+      }
+    },
+    "qwen3-coder-30b-a3b-openrouter": {
+      "direct": {
+        "run_id": "qwen3-coder-30b-a3b-openrouter_direct",
+        "path": "runs\\evaluated\\qwen3-coder-30b-a3b-openrouter_direct.jsonl",
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "conditions": [
+          "arabizi",
+          "darija_ar",
+          "english",
+          "fr_darija",
+          "msa"
+        ],
+        "condition_stats": {
+          "english": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 848,
+            "accuracy": 0.902127659574468,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 848,
+              "call_structure": 24,
+              "wrong_value": 49,
+              "no_call_refusal": 2,
+              "unclear_evaluator": 2,
+              "missing_or_extra_arg": 4,
+              "format_schema": 1,
+              "wrong_tool": 10
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 662.6297872340425,
+            "mean_output_tokens": 80.57021276595745,
+            "mean_latency": 4.003268981596178
+          },
+          "msa": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 784,
+            "accuracy": 0.8340425531914893,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 0,
+            "taxonomy": {
+              "none": 784,
+              "call_structure": 22,
+              "wrong_value": 108,
+              "missing_or_extra_arg": 4,
+              "unclear_evaluator": 1,
+              "no_call_refusal": 1,
+              "wrong_tool": 20
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 675.0808510638298,
+            "mean_output_tokens": 80.72765957446809,
+            "mean_latency": 4.003726563297281
+          },
+          "darija_ar": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 759,
+            "accuracy": 0.8074468085106383,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 1,
+            "taxonomy": {
+              "none": 759,
+              "call_structure": 27,
+              "wrong_value": 115,
+              "format_schema": 1,
+              "unclear_evaluator": 4,
+              "missing_or_extra_arg": 3,
+              "wrong_tool": 30,
+              "no_call_refusal": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 671.6521276595745,
+            "mean_output_tokens": 81.07978723404256,
+            "mean_latency": 3.9945921639360717
+          },
+          "arabizi": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 674,
+            "accuracy": 0.7170212765957447,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 0,
+            "taxonomy": {
+              "none": 674,
+              "call_structure": 45,
+              "wrong_value": 167,
+              "missing_or_extra_arg": 2,
+              "wrong_tool": 43,
+              "unclear_evaluator": 8,
+              "no_call_refusal": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 676.1563829787234,
+            "mean_output_tokens": 81.12234042553192,
+            "mean_latency": 4.020372679043547
+          },
+          "fr_darija": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 782,
+            "accuracy": 0.8319148936170213,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 0,
+            "taxonomy": {
+              "none": 782,
+              "call_structure": 31,
+              "wrong_value": 103,
+              "unclear_evaluator": 2,
+              "wrong_tool": 21,
+              "missing_or_extra_arg": 1
+            },
+            "normalizer_status": {},
+            "mean_input_tokens": 677.6351063829787,
+            "mean_output_tokens": 80.3936170212766,
+            "mean_latency": 3.9792585892543357
+          }
+        },
+        "primary_comparisons": [
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "direct",
+            "variant": "msa",
+            "n": 940,
+            "accuracy_first": 0.902127659574468,
+            "accuracy_second": 0.8340425531914893,
+            "diff": -0.06808510638297872,
+            "ci_low": -0.08829787234042553,
+            "ci_high": -0.047872340425531915,
+            "b_first_correct_second_wrong": 81,
+            "c_first_wrong_second_correct": 17,
+            "mcnemar_p": 3.6232467291175146e-11,
+            "holm_p": 3.6232467291175146e-11,
+            "significant": true
+          },
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "direct",
+            "variant": "darija_ar",
+            "n": 940,
+            "accuracy_first": 0.902127659574468,
+            "accuracy_second": 0.8074468085106383,
+            "diff": -0.09468085106382979,
+            "ci_low": -0.11702127659574468,
+            "ci_high": -0.07340425531914893,
+            "b_first_correct_second_wrong": 104,
+            "c_first_wrong_second_correct": 15,
+            "mcnemar_p": 1.4502496797351542e-17,
+            "holm_p": 4.3507490392054625e-17,
+            "significant": true
+          },
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "direct",
+            "variant": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.902127659574468,
+            "accuracy_second": 0.7170212765957447,
+            "diff": -0.1851063829787234,
+            "ci_low": -0.2127659574468085,
+            "ci_high": -0.1574468085106383,
+            "b_first_correct_second_wrong": 193,
+            "c_first_wrong_second_correct": 19,
+            "mcnemar_p": 1.911917847811598e-37,
+            "holm_p": 7.647671391246391e-37,
+            "significant": true
+          },
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "direct",
+            "variant": "fr_darija",
+            "n": 940,
+            "accuracy_first": 0.902127659574468,
+            "accuracy_second": 0.8319148936170213,
+            "diff": -0.07021276595744681,
+            "ci_low": -0.09042553191489362,
+            "ci_high": -0.05,
+            "b_first_correct_second_wrong": 82,
+            "c_first_wrong_second_correct": 16,
+            "mcnemar_p": 7.380354309112728e-12,
+            "holm_p": 1.4760708618225456e-11,
+            "significant": true
+          }
+        ],
+        "secondary_comparisons": [
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "direct",
+            "comparison": "arabizi_vs_darija_ar",
+            "first": "darija_ar",
+            "second": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.8074468085106383,
+            "accuracy_second": 0.7170212765957447,
+            "diff": -0.09042553191489362,
+            "ci_low": -0.11595744680851064,
+            "ci_high": -0.06489361702127659,
+            "b_first_correct_second_wrong": 122,
+            "c_first_wrong_second_correct": 37,
+            "mcnemar_p": 8.434512390658762e-12,
+            "holm_p": 8.434512390658762e-12,
+            "significant": true
+          }
+        ],
+        "n_base_ids": 940,
+        "rows": 4700,
+        "ok_rows": 4700
+      },
+      "normalize": {
+        "run_id": "qwen3-coder-30b-a3b-openrouter_normalize",
+        "path": "runs\\evaluated\\qwen3-coder-30b-a3b-openrouter_normalize.jsonl",
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "conditions": [
+          "arabizi",
+          "darija_ar",
+          "english",
+          "fr_darija",
+          "msa"
+        ],
+        "condition_stats": {
+          "english": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 849,
+            "accuracy": 0.9031914893617021,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 0,
+            "taxonomy": {
+              "no_call_refusal": 2,
+              "none": 849,
+              "call_structure": 23,
+              "wrong_value": 50,
+              "wrong_tool": 11,
+              "unclear_evaluator": 2,
+              "missing_or_extra_arg": 3
+            },
+            "normalizer_status": {
+              "unchanged": 618,
+              "ok": 321,
+              "verbose": 1
+            },
+            "mean_input_tokens": 785.7425531914894,
+            "mean_output_tokens": 125.67659574468085,
+            "mean_latency": 6.561829647128693
+          },
+          "msa": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 786,
+            "accuracy": 0.8361702127659575,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 0,
+            "taxonomy": {
+              "none": 786,
+              "call_structure": 30,
+              "no_call_refusal": 11,
+              "wrong_value": 93,
+              "unclear_evaluator": 3,
+              "missing_or_extra_arg": 2,
+              "wrong_tool": 15
+            },
+            "normalizer_status": {
+              "ok": 936,
+              "unchanged": 3,
+              "verbose": 1
+            },
+            "mean_input_tokens": 797.6425531914894,
+            "mean_output_tokens": 125.03936170212766,
+            "mean_latency": 6.510587656808004
+          },
+          "darija_ar": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 695,
+            "accuracy": 0.7393617021276596,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 0,
+            "taxonomy": {
+              "none": 695,
+              "wrong_tool": 29,
+              "no_call_refusal": 40,
+              "wrong_value": 130,
+              "call_structure": 40,
+              "unclear_evaluator": 5,
+              "missing_or_extra_arg": 1
+            },
+            "normalizer_status": {
+              "ok": 933,
+              "verbose": 6,
+              "unchanged": 1
+            },
+            "mean_input_tokens": 792.2744680851064,
+            "mean_output_tokens": 123.61276595744681,
+            "mean_latency": 6.466877899041642
+          },
+          "arabizi": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 423,
+            "accuracy": 0.45,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 0,
+            "taxonomy": {
+              "call_structure": 68,
+              "none": 423,
+              "no_call_refusal": 260,
+              "wrong_tool": 48,
+              "unclear_evaluator": 10,
+              "wrong_value": 128,
+              "missing_or_extra_arg": 3
+            },
+            "normalizer_status": {
+              "ok": 844,
+              "verbose": 83,
+              "unchanged": 13
+            },
+            "mean_input_tokens": 818.9212765957446,
+            "mean_output_tokens": 149.23191489361702,
+            "mean_latency": 7.5063672875539655
+          },
+          "fr_darija": {
+            "n_rows": 940,
+            "n_ok": 940,
+            "correct": 798,
+            "accuracy": 0.8489361702127659,
+            "failures": {
+              "ok": 940
+            },
+            "truncated": 0,
+            "parse_failures": 2,
+            "taxonomy": {
+              "none": 798,
+              "call_structure": 27,
+              "no_call_refusal": 7,
+              "wrong_value": 78,
+              "unclear_evaluator": 2,
+              "missing_or_extra_arg": 2,
+              "format_schema": 2,
+              "wrong_tool": 24
+            },
+            "normalizer_status": {
+              "ok": 937,
+              "verbose": 2,
+              "unchanged": 1
+            },
+            "mean_input_tokens": 801.7234042553191,
+            "mean_output_tokens": 126.50212765957447,
+            "mean_latency": 6.515020900105988
+          }
+        },
+        "primary_comparisons": [
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "normalize",
+            "variant": "msa",
+            "n": 940,
+            "accuracy_first": 0.9031914893617021,
+            "accuracy_second": 0.8361702127659575,
+            "diff": -0.06702127659574468,
+            "ci_low": -0.0851063829787234,
+            "ci_high": -0.05,
+            "b_first_correct_second_wrong": 71,
+            "c_first_wrong_second_correct": 8,
+            "mcnemar_p": 9.691123017072029e-14,
+            "holm_p": 1.9382246034144057e-13,
+            "significant": true
+          },
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "normalize",
+            "variant": "darija_ar",
+            "n": 940,
+            "accuracy_first": 0.9031914893617021,
+            "accuracy_second": 0.7393617021276596,
+            "diff": -0.16382978723404254,
+            "ci_low": -0.18829787234042553,
+            "ci_high": -0.13936170212765958,
+            "b_first_correct_second_wrong": 161,
+            "c_first_wrong_second_correct": 7,
+            "mcnemar_p": 3.687894036179826e-39,
+            "holm_p": 1.1063682108539477e-38,
+            "significant": true
+          },
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "normalize",
+            "variant": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.9031914893617021,
+            "accuracy_second": 0.45,
+            "diff": -0.4531914893617021,
+            "ci_low": -0.4851063829787234,
+            "ci_high": -0.42127659574468085,
+            "b_first_correct_second_wrong": 431,
+            "c_first_wrong_second_correct": 5,
+            "mcnemar_p": 1.4630247356821454e-120,
+            "holm_p": 5.8520989427285815e-120,
+            "significant": true
+          },
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "normalize",
+            "variant": "fr_darija",
+            "n": 940,
+            "accuracy_first": 0.9031914893617021,
+            "accuracy_second": 0.8489361702127659,
+            "diff": -0.05425531914893617,
+            "ci_low": -0.07234042553191489,
+            "ci_high": -0.03723404255319149,
+            "b_first_correct_second_wrong": 61,
+            "c_first_wrong_second_correct": 10,
+            "mcnemar_p": 4.6446053760977124e-10,
+            "holm_p": 4.6446053760977124e-10,
+            "significant": true
+          }
+        ],
+        "secondary_comparisons": [
+          {
+            "model_id": "qwen3-coder-30b-a3b-openrouter",
+            "mode": "normalize",
+            "comparison": "arabizi_vs_darija_ar",
+            "first": "darija_ar",
+            "second": "arabizi",
+            "n": 940,
+            "accuracy_first": 0.7393617021276596,
+            "accuracy_second": 0.45,
+            "diff": -0.28936170212765955,
+            "ci_low": -0.32340425531914896,
+            "ci_high": -0.2542553191489362,
+            "b_first_correct_second_wrong": 312,
+            "c_first_wrong_second_correct": 40,
+            "mcnemar_p": 2.2239992459861415e-53,
+            "holm_p": 2.2239992459861415e-53,
+            "significant": true
+          }
+        ],
+        "n_base_ids": 940,
+        "rows": 4700,
+        "ok_rows": 4700
+      },
+      "english_control": {
+        "run_id": "qwen3-coder-30b-a3b-openrouter_english_normalize",
+        "path": "runs\\evaluated\\qwen3-coder-30b-a3b-openrouter_english_normalize.jsonl",
+        "rows": 200,
+        "ok_rows": 200,
+        "comparison": {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "run_id": "qwen3-coder-30b-a3b-openrouter_english_normalize",
+          "n_control": 200,
+          "vs_direct": {
+            "n": 200,
+            "accuracy_first": 0.925,
+            "accuracy_second": 0.93,
+            "diff": 0.005,
+            "ci_low": 0.0,
+            "ci_high": 0.015,
+            "b_first_correct_second_wrong": 0,
+            "c_first_wrong_second_correct": 1,
+            "mcnemar_p": 1.0,
+            "holm_p": 1.0,
+            "significant": false
+          },
+          "reproducibility_vs_main_normalize": {
+            "n": 200,
+            "accuracy_first": 0.925,
+            "accuracy_second": 0.93,
+            "diff": 0.005,
+            "ci_low": -0.01,
+            "ci_high": 0.025,
+            "b_first_correct_second_wrong": 1,
+            "c_first_wrong_second_correct": 2,
+            "mcnemar_p": 1.0
+          }
+        }
+      }
+    }
+  },
+  "primary_comparisons": [
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "direct",
+      "variant": "msa",
+      "n": 940,
+      "accuracy_first": 0.8925531914893617,
+      "accuracy_second": 0.7946808510638298,
+      "diff": -0.09787234042553192,
+      "ci_low": -0.12234042553191489,
+      "ci_high": -0.07340425531914893,
+      "b_first_correct_second_wrong": 120,
+      "c_first_wrong_second_correct": 28,
+      "mcnemar_p": 9.105896553265624e-15,
+      "holm_p": 9.105896553265624e-15,
+      "significant": true
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "direct",
+      "variant": "darija_ar",
+      "n": 940,
+      "accuracy_first": 0.8925531914893617,
+      "accuracy_second": 0.7414893617021276,
+      "diff": -0.15106382978723404,
+      "ci_low": -0.1776595744680851,
+      "ci_high": -0.12446808510638298,
+      "b_first_correct_second_wrong": 161,
+      "c_first_wrong_second_correct": 19,
+      "mcnemar_p": 3.2134006834732364e-29,
+      "holm_p": 9.640202050419709e-29,
+      "significant": true
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "direct",
+      "variant": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.8925531914893617,
+      "accuracy_second": 0.35106382978723405,
+      "diff": -0.5414893617021277,
+      "ci_low": -0.573404255319149,
+      "ci_high": -0.5095744680851064,
+      "b_first_correct_second_wrong": 518,
+      "c_first_wrong_second_correct": 9,
+      "mcnemar_p": 3.736876972153713e-140,
+      "holm_p": 1.4947507888614853e-139,
+      "significant": true
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "direct",
+      "variant": "fr_darija",
+      "n": 940,
+      "accuracy_first": 0.8925531914893617,
+      "accuracy_second": 0.7627659574468085,
+      "diff": -0.12978723404255318,
+      "ci_low": -0.15425531914893617,
+      "ci_high": -0.10531914893617021,
+      "b_first_correct_second_wrong": 138,
+      "c_first_wrong_second_correct": 16,
+      "mcnemar_p": 2.1103879550359516e-25,
+      "holm_p": 4.220775910071903e-25,
+      "significant": true
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "normalize",
+      "variant": "msa",
+      "n": 940,
+      "accuracy_first": 0.8861702127659574,
+      "accuracy_second": 0.8223404255319149,
+      "diff": -0.06382978723404255,
+      "ci_low": -0.08297872340425531,
+      "ci_high": -0.04468085106382979,
+      "b_first_correct_second_wrong": 74,
+      "c_first_wrong_second_correct": 14,
+      "mcnemar_p": 5.0891941127085865e-11,
+      "holm_p": 1.0178388225417173e-10,
+      "significant": true
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "normalize",
+      "variant": "darija_ar",
+      "n": 940,
+      "accuracy_first": 0.8861702127659574,
+      "accuracy_second": 0.7436170212765958,
+      "diff": -0.1425531914893617,
+      "ci_low": -0.16808510638297872,
+      "ci_high": -0.11808510638297873,
+      "b_first_correct_second_wrong": 153,
+      "c_first_wrong_second_correct": 19,
+      "mcnemar_p": 3.329424957524123e-27,
+      "holm_p": 9.98827487257237e-27,
+      "significant": true
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "normalize",
+      "variant": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.8861702127659574,
+      "accuracy_second": 0.24680851063829787,
+      "diff": -0.6393617021276595,
+      "ci_low": -0.6702127659574468,
+      "ci_high": -0.6063829787234043,
+      "b_first_correct_second_wrong": 611,
+      "c_first_wrong_second_correct": 10,
+      "mcnemar_p": 5.105827551120048e-166,
+      "holm_p": 2.0423310204480191e-165,
+      "significant": true
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "normalize",
+      "variant": "fr_darija",
+      "n": 940,
+      "accuracy_first": 0.8861702127659574,
+      "accuracy_second": 0.8287234042553191,
+      "diff": -0.0574468085106383,
+      "ci_low": -0.07659574468085106,
+      "ci_high": -0.03829787234042553,
+      "b_first_correct_second_wrong": 71,
+      "c_first_wrong_second_correct": 17,
+      "mcnemar_p": 5.1539546966008475e-09,
+      "holm_p": 5.1539546966008475e-09,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "direct",
+      "variant": "msa",
+      "n": 940,
+      "accuracy_first": 0.9085106382978724,
+      "accuracy_second": 0.425531914893617,
+      "diff": -0.4829787234042553,
+      "ci_low": -0.5148936170212766,
+      "ci_high": -0.45,
+      "b_first_correct_second_wrong": 467,
+      "c_first_wrong_second_correct": 13,
+      "mcnemar_p": 6.449126732592965e-120,
+      "holm_p": 2.579650693037186e-119,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "direct",
+      "variant": "darija_ar",
+      "n": 940,
+      "accuracy_first": 0.9085106382978724,
+      "accuracy_second": 0.4765957446808511,
+      "diff": -0.4319148936170213,
+      "ci_low": -0.46382978723404256,
+      "ci_high": -0.4,
+      "b_first_correct_second_wrong": 414,
+      "c_first_wrong_second_correct": 8,
+      "mcnemar_p": 4.393345888858383e-111,
+      "holm_p": 1.3180037666575149e-110,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "direct",
+      "variant": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.9085106382978724,
+      "accuracy_second": 0.6180851063829788,
+      "diff": -0.2904255319148936,
+      "ci_low": -0.3202127659574468,
+      "ci_high": -0.25957446808510637,
+      "b_first_correct_second_wrong": 287,
+      "c_first_wrong_second_correct": 14,
+      "mcnemar_p": 2.1816016233534658e-67,
+      "holm_p": 3.369645178947015e-67,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "direct",
+      "variant": "fr_darija",
+      "n": 940,
+      "accuracy_first": 0.9085106382978724,
+      "accuracy_second": 0.6148936170212767,
+      "diff": -0.2936170212765957,
+      "ci_low": -0.324468085106383,
+      "ci_high": -0.26382978723404255,
+      "b_first_correct_second_wrong": 291,
+      "c_first_wrong_second_correct": 15,
+      "mcnemar_p": 1.6848225894735075e-67,
+      "holm_p": 3.369645178947015e-67,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "normalize",
+      "variant": "msa",
+      "n": 940,
+      "accuracy_first": 0.8893617021276595,
+      "accuracy_second": 0.85,
+      "diff": -0.039361702127659576,
+      "ci_low": -0.059574468085106386,
+      "ci_high": -0.019148936170212766,
+      "b_first_correct_second_wrong": 67,
+      "c_first_wrong_second_correct": 30,
+      "mcnemar_p": 0.00021890976301036625,
+      "holm_p": 0.00021890976301036625,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "normalize",
+      "variant": "darija_ar",
+      "n": 940,
+      "accuracy_first": 0.8893617021276595,
+      "accuracy_second": 0.747872340425532,
+      "diff": -0.14148936170212767,
+      "ci_low": -0.16702127659574467,
+      "ci_high": -0.11595744680851064,
+      "b_first_correct_second_wrong": 152,
+      "c_first_wrong_second_correct": 19,
+      "mcnemar_p": 5.9286284345320685e-27,
+      "holm_p": 1.7785885303596205e-26,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "normalize",
+      "variant": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.8893617021276595,
+      "accuracy_second": 0.40638297872340423,
+      "diff": -0.4829787234042553,
+      "ci_low": -0.5159574468085106,
+      "ci_high": -0.4478723404255319,
+      "b_first_correct_second_wrong": 469,
+      "c_first_wrong_second_correct": 15,
+      "mcnemar_p": 4.759651335339498e-118,
+      "holm_p": 1.9038605341357994e-117,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "normalize",
+      "variant": "fr_darija",
+      "n": 940,
+      "accuracy_first": 0.8893617021276595,
+      "accuracy_second": 0.8425531914893617,
+      "diff": -0.04680851063829787,
+      "ci_low": -0.06808510638297872,
+      "ci_high": -0.02553191489361702,
+      "b_first_correct_second_wrong": 77,
+      "c_first_wrong_second_correct": 33,
+      "mcnemar_p": 3.296813651959347e-05,
+      "holm_p": 6.593627303918694e-05,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "direct",
+      "variant": "msa",
+      "n": 940,
+      "accuracy_first": 0.902127659574468,
+      "accuracy_second": 0.8340425531914893,
+      "diff": -0.06808510638297872,
+      "ci_low": -0.08829787234042553,
+      "ci_high": -0.047872340425531915,
+      "b_first_correct_second_wrong": 81,
+      "c_first_wrong_second_correct": 17,
+      "mcnemar_p": 3.6232467291175146e-11,
+      "holm_p": 3.6232467291175146e-11,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "direct",
+      "variant": "darija_ar",
+      "n": 940,
+      "accuracy_first": 0.902127659574468,
+      "accuracy_second": 0.8074468085106383,
+      "diff": -0.09468085106382979,
+      "ci_low": -0.11702127659574468,
+      "ci_high": -0.07340425531914893,
+      "b_first_correct_second_wrong": 104,
+      "c_first_wrong_second_correct": 15,
+      "mcnemar_p": 1.4502496797351542e-17,
+      "holm_p": 4.3507490392054625e-17,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "direct",
+      "variant": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.902127659574468,
+      "accuracy_second": 0.7170212765957447,
+      "diff": -0.1851063829787234,
+      "ci_low": -0.2127659574468085,
+      "ci_high": -0.1574468085106383,
+      "b_first_correct_second_wrong": 193,
+      "c_first_wrong_second_correct": 19,
+      "mcnemar_p": 1.911917847811598e-37,
+      "holm_p": 7.647671391246391e-37,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "direct",
+      "variant": "fr_darija",
+      "n": 940,
+      "accuracy_first": 0.902127659574468,
+      "accuracy_second": 0.8319148936170213,
+      "diff": -0.07021276595744681,
+      "ci_low": -0.09042553191489362,
+      "ci_high": -0.05,
+      "b_first_correct_second_wrong": 82,
+      "c_first_wrong_second_correct": 16,
+      "mcnemar_p": 7.380354309112728e-12,
+      "holm_p": 1.4760708618225456e-11,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "normalize",
+      "variant": "msa",
+      "n": 940,
+      "accuracy_first": 0.9031914893617021,
+      "accuracy_second": 0.8361702127659575,
+      "diff": -0.06702127659574468,
+      "ci_low": -0.0851063829787234,
+      "ci_high": -0.05,
+      "b_first_correct_second_wrong": 71,
+      "c_first_wrong_second_correct": 8,
+      "mcnemar_p": 9.691123017072029e-14,
+      "holm_p": 1.9382246034144057e-13,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "normalize",
+      "variant": "darija_ar",
+      "n": 940,
+      "accuracy_first": 0.9031914893617021,
+      "accuracy_second": 0.7393617021276596,
+      "diff": -0.16382978723404254,
+      "ci_low": -0.18829787234042553,
+      "ci_high": -0.13936170212765958,
+      "b_first_correct_second_wrong": 161,
+      "c_first_wrong_second_correct": 7,
+      "mcnemar_p": 3.687894036179826e-39,
+      "holm_p": 1.1063682108539477e-38,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "normalize",
+      "variant": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.9031914893617021,
+      "accuracy_second": 0.45,
+      "diff": -0.4531914893617021,
+      "ci_low": -0.4851063829787234,
+      "ci_high": -0.42127659574468085,
+      "b_first_correct_second_wrong": 431,
+      "c_first_wrong_second_correct": 5,
+      "mcnemar_p": 1.4630247356821454e-120,
+      "holm_p": 5.8520989427285815e-120,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "normalize",
+      "variant": "fr_darija",
+      "n": 940,
+      "accuracy_first": 0.9031914893617021,
+      "accuracy_second": 0.8489361702127659,
+      "diff": -0.05425531914893617,
+      "ci_low": -0.07234042553191489,
+      "ci_high": -0.03723404255319149,
+      "b_first_correct_second_wrong": 61,
+      "c_first_wrong_second_correct": 10,
+      "mcnemar_p": 4.6446053760977124e-10,
+      "holm_p": 4.6446053760977124e-10,
+      "significant": true
+    }
+  ],
+  "secondary_comparisons": [
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "direct",
+      "comparison": "arabizi_vs_darija_ar",
+      "first": "darija_ar",
+      "second": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.7414893617021276,
+      "accuracy_second": 0.35106382978723405,
+      "diff": -0.3904255319148936,
+      "ci_low": -0.42446808510638295,
+      "ci_high": -0.3553191489361702,
+      "b_first_correct_second_wrong": 391,
+      "c_first_wrong_second_correct": 24,
+      "mcnemar_p": 1.4026333950176007e-86,
+      "holm_p": 4.2079001850528026e-86,
+      "significant": true
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "mode": "normalize",
+      "comparison": "arabizi_vs_darija_ar",
+      "first": "darija_ar",
+      "second": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.7436170212765958,
+      "accuracy_second": 0.24680851063829787,
+      "diff": -0.4968085106382979,
+      "ci_low": -0.5308510638297872,
+      "ci_high": -0.46170212765957447,
+      "b_first_correct_second_wrong": 490,
+      "c_first_wrong_second_correct": 23,
+      "mcnemar_p": 3.946838484795239e-115,
+      "holm_p": 1.1840515454385718e-114,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "direct",
+      "comparison": "arabizi_vs_darija_ar",
+      "first": "darija_ar",
+      "second": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.4765957446808511,
+      "accuracy_second": 0.6180851063829788,
+      "diff": 0.14148936170212767,
+      "ci_low": 0.10212765957446808,
+      "ci_high": 0.17872340425531916,
+      "b_first_correct_second_wrong": 113,
+      "c_first_wrong_second_correct": 246,
+      "mcnemar_p": 1.820384567504375e-12,
+      "holm_p": 3.64076913500875e-12,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "mode": "normalize",
+      "comparison": "arabizi_vs_darija_ar",
+      "first": "darija_ar",
+      "second": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.747872340425532,
+      "accuracy_second": 0.40638297872340423,
+      "diff": -0.3414893617021277,
+      "ci_low": -0.37659574468085105,
+      "ci_high": -0.30638297872340425,
+      "b_first_correct_second_wrong": 357,
+      "c_first_wrong_second_correct": 36,
+      "mcnemar_p": 1.4175561091851425e-67,
+      "holm_p": 2.835112218370285e-67,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "direct",
+      "comparison": "arabizi_vs_darija_ar",
+      "first": "darija_ar",
+      "second": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.8074468085106383,
+      "accuracy_second": 0.7170212765957447,
+      "diff": -0.09042553191489362,
+      "ci_low": -0.11595744680851064,
+      "ci_high": -0.06489361702127659,
+      "b_first_correct_second_wrong": 122,
+      "c_first_wrong_second_correct": 37,
+      "mcnemar_p": 8.434512390658762e-12,
+      "holm_p": 8.434512390658762e-12,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "mode": "normalize",
+      "comparison": "arabizi_vs_darija_ar",
+      "first": "darija_ar",
+      "second": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.7393617021276596,
+      "accuracy_second": 0.45,
+      "diff": -0.28936170212765955,
+      "ci_low": -0.32340425531914896,
+      "ci_high": -0.2542553191489362,
+      "b_first_correct_second_wrong": 312,
+      "c_first_wrong_second_correct": 40,
+      "mcnemar_p": 2.2239992459861415e-53,
+      "holm_p": 2.2239992459861415e-53,
+      "significant": true
+    }
+  ],
+  "normalize_vs_direct": [
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "condition": "english",
+      "n": 940,
+      "accuracy_first": 0.8925531914893617,
+      "accuracy_second": 0.8861702127659574,
+      "diff": -0.006382978723404255,
+      "ci_low": -0.018085106382978722,
+      "ci_high": 0.005319148936170213,
+      "b_first_correct_second_wrong": 19,
+      "c_first_wrong_second_correct": 13,
+      "mcnemar_p": 0.37708558747544885,
+      "holm_p": NaN,
+      "significant": false
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "condition": "msa",
+      "n": 940,
+      "accuracy_first": 0.7946808510638298,
+      "accuracy_second": 0.8223404255319149,
+      "diff": 0.027659574468085105,
+      "ci_low": 0.0031914893617021275,
+      "ci_high": 0.05106382978723404,
+      "b_first_correct_second_wrong": 55,
+      "c_first_wrong_second_correct": 81,
+      "mcnemar_p": 0.031673663391082685,
+      "holm_p": 0.12669465356433074,
+      "significant": false
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "condition": "darija_ar",
+      "n": 940,
+      "accuracy_first": 0.7414893617021276,
+      "accuracy_second": 0.7436170212765958,
+      "diff": 0.002127659574468085,
+      "ci_low": -0.02127659574468085,
+      "ci_high": 0.026595744680851064,
+      "b_first_correct_second_wrong": 65,
+      "c_first_wrong_second_correct": 67,
+      "mcnemar_p": 0.9306844655255777,
+      "holm_p": 1.0,
+      "significant": false
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "condition": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.35106382978723405,
+      "accuracy_second": 0.24680851063829787,
+      "diff": -0.10425531914893617,
+      "ci_low": -0.13617021276595745,
+      "ci_high": -0.07340425531914893,
+      "b_first_correct_second_wrong": 170,
+      "c_first_wrong_second_correct": 72,
+      "mcnemar_p": 2.584061026925238e-10,
+      "holm_p": 1.8088427188476665e-09,
+      "significant": true
+    },
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "condition": "fr_darija",
+      "n": 940,
+      "accuracy_first": 0.7627659574468085,
+      "accuracy_second": 0.8287234042553191,
+      "diff": 0.06595744680851064,
+      "ci_low": 0.04148936170212766,
+      "ci_high": 0.09042553191489362,
+      "b_first_correct_second_wrong": 41,
+      "c_first_wrong_second_correct": 103,
+      "mcnemar_p": 2.448062602203212e-07,
+      "holm_p": 1.2240313011016058e-06,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "condition": "english",
+      "n": 940,
+      "accuracy_first": 0.9085106382978724,
+      "accuracy_second": 0.8893617021276595,
+      "diff": -0.019148936170212766,
+      "ci_low": -0.035106382978723406,
+      "ci_high": -0.00425531914893617,
+      "b_first_correct_second_wrong": 37,
+      "c_first_wrong_second_correct": 19,
+      "mcnemar_p": 0.022241389472860112,
+      "holm_p": NaN,
+      "significant": false
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "condition": "msa",
+      "n": 940,
+      "accuracy_first": 0.425531914893617,
+      "accuracy_second": 0.85,
+      "diff": 0.42446808510638295,
+      "ci_low": 0.39148936170212767,
+      "ci_high": 0.45851063829787236,
+      "b_first_correct_second_wrong": 22,
+      "c_first_wrong_second_correct": 421,
+      "mcnemar_p": 8.087825667608116e-97,
+      "holm_p": 9.70539080112974e-96,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "condition": "darija_ar",
+      "n": 940,
+      "accuracy_first": 0.4765957446808511,
+      "accuracy_second": 0.747872340425532,
+      "diff": 0.2712765957446808,
+      "ci_low": 0.2372340425531915,
+      "ci_high": 0.30531914893617024,
+      "b_first_correct_second_wrong": 44,
+      "c_first_wrong_second_correct": 299,
+      "mcnemar_p": 9.834011172757891e-48,
+      "holm_p": 9.834011172757891e-47,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "condition": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.6180851063829788,
+      "accuracy_second": 0.40638297872340423,
+      "diff": -0.21170212765957447,
+      "ci_low": -0.24468085106382978,
+      "ci_high": -0.17872340425531916,
+      "b_first_correct_second_wrong": 244,
+      "c_first_wrong_second_correct": 45,
+      "mcnemar_p": 3.040584754832004e-34,
+      "holm_p": 2.432467803865603e-33,
+      "significant": true
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "condition": "fr_darija",
+      "n": 940,
+      "accuracy_first": 0.6148936170212767,
+      "accuracy_second": 0.8425531914893617,
+      "diff": 0.2276595744680851,
+      "ci_low": 0.19574468085106383,
+      "ci_high": 0.25851063829787235,
+      "b_first_correct_second_wrong": 33,
+      "c_first_wrong_second_correct": 247,
+      "mcnemar_p": 1.0944860488598124e-41,
+      "holm_p": 9.850374439738312e-41,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "condition": "english",
+      "n": 940,
+      "accuracy_first": 0.902127659574468,
+      "accuracy_second": 0.9031914893617021,
+      "diff": 0.0010638297872340426,
+      "ci_low": -0.005319148936170213,
+      "ci_high": 0.00851063829787234,
+      "b_first_correct_second_wrong": 5,
+      "c_first_wrong_second_correct": 6,
+      "mcnemar_p": 1.0,
+      "holm_p": NaN,
+      "significant": false
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "condition": "msa",
+      "n": 940,
+      "accuracy_first": 0.8340425531914893,
+      "accuracy_second": 0.8361702127659575,
+      "diff": 0.002127659574468085,
+      "ci_low": -0.018085106382978722,
+      "ci_high": 0.02127659574468085,
+      "b_first_correct_second_wrong": 45,
+      "c_first_wrong_second_correct": 47,
+      "mcnemar_p": 0.917040519652471,
+      "holm_p": 1.0,
+      "significant": false
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "condition": "darija_ar",
+      "n": 940,
+      "accuracy_first": 0.8074468085106383,
+      "accuracy_second": 0.7393617021276596,
+      "diff": -0.06808510638297872,
+      "ci_low": -0.09042553191489362,
+      "ci_high": -0.045744680851063826,
+      "b_first_correct_second_wrong": 94,
+      "c_first_wrong_second_correct": 30,
+      "mcnemar_p": 7.115311965220128e-09,
+      "holm_p": 4.269187179132077e-08,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "condition": "arabizi",
+      "n": 940,
+      "accuracy_first": 0.7170212765957447,
+      "accuracy_second": 0.45,
+      "diff": -0.2670212765957447,
+      "ci_low": -0.298936170212766,
+      "ci_high": -0.2351063829787234,
+      "b_first_correct_second_wrong": 272,
+      "c_first_wrong_second_correct": 21,
+      "mcnemar_p": 8.145794383136605e-57,
+      "holm_p": 8.960373821450266e-56,
+      "significant": true
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "condition": "fr_darija",
+      "n": 940,
+      "accuracy_first": 0.8319148936170213,
+      "accuracy_second": 0.8489361702127659,
+      "diff": 0.01702127659574468,
+      "ci_low": -0.002127659574468085,
+      "ci_high": 0.036170212765957444,
+      "b_first_correct_second_wrong": 33,
+      "c_first_wrong_second_correct": 49,
+      "mcnemar_p": 0.09703091129729906,
+      "holm_p": 0.29109273389189716,
+      "significant": false
+    }
+  ],
+  "english_control": [
+    {
+      "model_id": "command-r7b-12-2024-openrouter",
+      "run_id": "command-r7b-12-2024-openrouter_english_normalize",
+      "n_control": 200,
+      "vs_direct": {
+        "n": 200,
+        "accuracy_first": 0.925,
+        "accuracy_second": 0.91,
+        "diff": -0.015,
+        "ci_low": -0.035,
+        "ci_high": 0.005,
+        "b_first_correct_second_wrong": 4,
+        "c_first_wrong_second_correct": 1,
+        "mcnemar_p": 0.375,
+        "holm_p": 0.75,
+        "significant": false
+      },
+      "reproducibility_vs_main_normalize": {
+        "n": 200,
+        "accuracy_first": 0.915,
+        "accuracy_second": 0.91,
+        "diff": -0.005,
+        "ci_low": -0.015,
+        "ci_high": 0.0,
+        "b_first_correct_second_wrong": 1,
+        "c_first_wrong_second_correct": 0,
+        "mcnemar_p": 1.0
+      }
+    },
+    {
+      "model_id": "mistral-nemo-12b-openrouter",
+      "run_id": "mistral-nemo-12b-openrouter_english_normalize",
+      "n_control": 200,
+      "vs_direct": {
+        "n": 200,
+        "accuracy_first": 0.935,
+        "accuracy_second": 0.895,
+        "diff": -0.04,
+        "ci_low": -0.08,
+        "ci_high": 0.0,
+        "b_first_correct_second_wrong": 12,
+        "c_first_wrong_second_correct": 4,
+        "mcnemar_p": 0.076812744140625,
+        "holm_p": 0.230438232421875,
+        "significant": false
+      },
+      "reproducibility_vs_main_normalize": {
+        "n": 200,
+        "accuracy_first": 0.885,
+        "accuracy_second": 0.895,
+        "diff": 0.01,
+        "ci_low": -0.01,
+        "ci_high": 0.03,
+        "b_first_correct_second_wrong": 1,
+        "c_first_wrong_second_correct": 3,
+        "mcnemar_p": 0.625
+      }
+    },
+    {
+      "model_id": "qwen3-coder-30b-a3b-openrouter",
+      "run_id": "qwen3-coder-30b-a3b-openrouter_english_normalize",
+      "n_control": 200,
+      "vs_direct": {
+        "n": 200,
+        "accuracy_first": 0.925,
+        "accuracy_second": 0.93,
+        "diff": 0.005,
+        "ci_low": 0.0,
+        "ci_high": 0.015,
+        "b_first_correct_second_wrong": 0,
+        "c_first_wrong_second_correct": 1,
+        "mcnemar_p": 1.0,
+        "holm_p": 1.0,
+        "significant": false
+      },
+      "reproducibility_vs_main_normalize": {
+        "n": 200,
+        "accuracy_first": 0.925,
+        "accuracy_second": 0.93,
+        "diff": 0.005,
+        "ci_low": -0.01,
+        "ci_high": 0.025,
+        "b_first_correct_second_wrong": 1,
+        "c_first_wrong_second_correct": 2,
+        "mcnemar_p": 1.0
+      }
+    }
+  ],
+  "hypotheses": {
+    "H1": {
+      "text": "For at least one evaluated model, at least one Algerian condition has lower paired accuracy than English.",
+      "status": "supported",
+      "evidence": [
+        "command-r7b-12-2024-openrouter: darija_ar is 15.1 points below English (Holm p=0.0000, 95% CI [-0.178, -0.124])",
+        "command-r7b-12-2024-openrouter: arabizi is 54.1 points below English (Holm p=0.0000, 95% CI [-0.573, -0.510])",
+        "command-r7b-12-2024-openrouter: fr_darija is 13.0 points below English (Holm p=0.0000, 95% CI [-0.154, -0.105])",
+        "mistral-nemo-12b-openrouter: darija_ar is 43.2 points below English (Holm p=0.0000, 95% CI [-0.464, -0.400])",
+        "mistral-nemo-12b-openrouter: arabizi is 29.0 points below English (Holm p=0.0000, 95% CI [-0.320, -0.260])",
+        "mistral-nemo-12b-openrouter: fr_darija is 29.4 points below English (Holm p=0.0000, 95% CI [-0.324, -0.264])",
+        "qwen3-coder-30b-a3b-openrouter: darija_ar is 9.5 points below English (Holm p=0.0000, 95% CI [-0.117, -0.073])",
+        "qwen3-coder-30b-a3b-openrouter: arabizi is 18.5 points below English (Holm p=0.0000, 95% CI [-0.213, -0.157])",
+        "qwen3-coder-30b-a3b-openrouter: fr_darija is 7.0 points below English (Holm p=0.0000, 95% CI [-0.090, -0.050])"
+      ]
+    },
+    "H2": {
+      "text": "darija_ar and arabizi differ in accuracy (two-sided).",
+      "status": "supported",
+      "evidence": [
+        "command-r7b-12-2024-openrouter: darija_ar higher (-0.390, Holm p=0.0000)",
+        "mistral-nemo-12b-openrouter: arabizi higher (+0.141, Holm p=0.0000)",
+        "qwen3-coder-30b-a3b-openrouter: darija_ar higher (-0.090, Holm p=0.0000)"
+      ]
+    },
+    "H3": {
+      "text": "Normalize-then-call improves accuracy in at least one prespecified condition for at least one model, but introduces measurable argument corruption.",
+      "status": "supported",
+      "evidence": [
+        "command-r7b-12-2024-openrouter: fr_darija +0.066 (Holm p=0.0000)",
+        "mistral-nemo-12b-openrouter: msa +0.424 (Holm p=0.0000)",
+        "mistral-nemo-12b-openrouter: darija_ar +0.271 (Holm p=0.0000)",
+        "mistral-nemo-12b-openrouter: fr_darija +0.228 (Holm p=0.0000)",
+        "corruption rate on improving conditions: 0.613, 0.427, 0.401, 0.626"
+      ],
+      "note": "",
+      "corruption_available": true
+    }
+  },
+  "sensitivity": {
+    "exclude_any_flagged_item": {
+      "note": "Restricted to 782 base items; exploratory, lower power.",
+      "comparisons": [
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "variant": "msa",
+          "n": 782,
+          "accuracy_english": 0.8938618925831202,
+          "accuracy_variant": 0.7851662404092071,
+          "diff": -0.10869565217391304,
+          "mcnemar_p": 1.3271277571530201e-14
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "variant": "darija_ar",
+          "n": 782,
+          "accuracy_english": 0.8938618925831202,
+          "accuracy_variant": 0.7365728900255755,
+          "diff": -0.15728900255754474,
+          "mcnemar_p": 3.045784186188178e-25
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "variant": "arabizi",
+          "n": 782,
+          "accuracy_english": 0.8938618925831202,
+          "accuracy_variant": 0.3375959079283887,
+          "diff": -0.5562659846547314,
+          "mcnemar_p": 5.976167746915207e-122
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "variant": "fr_darija",
+          "n": 782,
+          "accuracy_english": 0.8938618925831202,
+          "accuracy_variant": 0.7595907928388747,
+          "diff": -0.13427109974424553,
+          "mcnemar_p": 2.3923301411438164e-22
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "variant": "msa",
+          "n": 782,
+          "accuracy_english": 0.9117647058823529,
+          "accuracy_variant": 0.4143222506393862,
+          "diff": -0.49744245524296676,
+          "mcnemar_p": 4.810998991299773e-103
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "variant": "darija_ar",
+          "n": 782,
+          "accuracy_english": 0.9117647058823529,
+          "accuracy_variant": 0.46675191815856776,
+          "diff": -0.44501278772378516,
+          "mcnemar_p": 3.310963066433967e-95
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "variant": "arabizi",
+          "n": 782,
+          "accuracy_english": 0.9117647058823529,
+          "accuracy_variant": 0.6074168797953964,
+          "diff": -0.30434782608695654,
+          "mcnemar_p": 4.792830377732005e-59
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "variant": "fr_darija",
+          "n": 782,
+          "accuracy_english": 0.9117647058823529,
+          "accuracy_variant": 0.6086956521739131,
+          "diff": -0.3030690537084399,
+          "mcnemar_p": 4.868400605843412e-58
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "variant": "msa",
+          "n": 782,
+          "accuracy_english": 0.9040920716112532,
+          "accuracy_variant": 0.829923273657289,
+          "diff": -0.0741687979539642,
+          "mcnemar_p": 1.445015766748674e-10
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "variant": "darija_ar",
+          "n": 782,
+          "accuracy_english": 0.9040920716112532,
+          "accuracy_variant": 0.8017902813299232,
+          "diff": -0.10230179028132992,
+          "mcnemar_p": 1.007692869242209e-15
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "variant": "arabizi",
+          "n": 782,
+          "accuracy_english": 0.9040920716112532,
+          "accuracy_variant": 0.7033248081841432,
+          "diff": -0.20076726342711,
+          "mcnemar_p": 1.6907133051391468e-35
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "variant": "fr_darija",
+          "n": 782,
+          "accuracy_english": 0.9040920716112532,
+          "accuracy_variant": 0.8337595907928389,
+          "diff": -0.07033248081841433,
+          "mcnemar_p": 6.802593482929839e-10
+        }
+      ]
+    },
+    "human_validated_subset_only": {
+      "note": "Restricted to 299 base items; exploratory, lower power.",
+      "comparisons": [
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "variant": "msa",
+          "n": 299,
+          "accuracy_english": 0.8896321070234113,
+          "accuracy_variant": 0.8160535117056856,
+          "diff": -0.07357859531772576,
+          "mcnemar_p": 0.0026021714567221466
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "variant": "darija_ar",
+          "n": 299,
+          "accuracy_english": 0.8896321070234113,
+          "accuracy_variant": 0.7424749163879598,
+          "diff": -0.14715719063545152,
+          "mcnemar_p": 2.402164578363397e-09
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "variant": "arabizi",
+          "n": 299,
+          "accuracy_english": 0.8896321070234113,
+          "accuracy_variant": 0.4180602006688963,
+          "diff": -0.47157190635451507,
+          "mcnemar_p": 5.936393551939367e-39
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "variant": "fr_darija",
+          "n": 299,
+          "accuracy_english": 0.8896321070234113,
+          "accuracy_variant": 0.7725752508361204,
+          "diff": -0.11705685618729098,
+          "mcnemar_p": 3.6245783263666453e-07
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "variant": "msa",
+          "n": 299,
+          "accuracy_english": 0.9130434782608695,
+          "accuracy_variant": 0.3779264214046823,
+          "diff": -0.5351170568561873,
+          "mcnemar_p": 1.7538320135283241e-43
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "variant": "darija_ar",
+          "n": 299,
+          "accuracy_english": 0.9130434782608695,
+          "accuracy_variant": 0.47491638795986624,
+          "diff": -0.43812709030100333,
+          "mcnemar_p": 4.2157084511325866e-37
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "variant": "arabizi",
+          "n": 299,
+          "accuracy_english": 0.9130434782608695,
+          "accuracy_variant": 0.6421404682274248,
+          "diff": -0.2709030100334448,
+          "mcnemar_p": 3.982648467244083e-20
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "variant": "fr_darija",
+          "n": 299,
+          "accuracy_english": 0.9130434782608695,
+          "accuracy_variant": 0.5886287625418061,
+          "diff": -0.32441471571906355,
+          "mcnemar_p": 2.4520045187848927e-25
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "variant": "msa",
+          "n": 299,
+          "accuracy_english": 0.919732441471572,
+          "accuracy_variant": 0.8561872909698997,
+          "diff": -0.06354515050167224,
+          "mcnemar_p": 0.000310748815536499
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "variant": "darija_ar",
+          "n": 299,
+          "accuracy_english": 0.919732441471572,
+          "accuracy_variant": 0.8494983277591973,
+          "diff": -0.07023411371237458,
+          "mcnemar_p": 0.00010371580719947815
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "variant": "arabizi",
+          "n": 299,
+          "accuracy_english": 0.919732441471572,
+          "accuracy_variant": 0.7424749163879598,
+          "diff": -0.17725752508361203,
+          "mcnemar_p": 4.85494457136415e-13
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "variant": "fr_darija",
+          "n": 299,
+          "accuracy_english": 0.919732441471572,
+          "accuracy_variant": 0.8595317725752508,
+          "diff": -0.06020066889632107,
+          "mcnemar_p": 0.0005335211753845215
+        }
+      ]
+    },
+    "by_source_category": {
+      "comparisons": [
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "msa",
+          "n": 189,
+          "diff": -0.12169312169312169,
+          "mcnemar_p": 3.39532271027565e-05
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "darija_ar",
+          "n": 189,
+          "diff": -0.13756613756613756,
+          "mcnemar_p": 2.5560148060321808e-06
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "arabizi",
+          "n": 189,
+          "diff": -0.656084656084656,
+          "mcnemar_p": 4.853028427369814e-35
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "fr_darija",
+          "n": 189,
+          "diff": -0.12169312169312169,
+          "mcnemar_p": 1.5236437320709229e-05
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "msa",
+          "n": 190,
+          "diff": -0.010526315789473684,
+          "mcnemar_p": 0.8388197422027588
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "darija_ar",
+          "n": 190,
+          "diff": -0.11052631578947368,
+          "mcnemar_p": 0.0003240634687244892
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "arabizi",
+          "n": 190,
+          "diff": -0.46842105263157896,
+          "mcnemar_p": 7.431700815906108e-26
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "fr_darija",
+          "n": 190,
+          "diff": -0.11578947368421053,
+          "mcnemar_p": 2.744048833847046e-05
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "msa",
+          "n": 185,
+          "diff": -0.10810810810810811,
+          "mcnemar_p": 0.0011932429624721408
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "darija_ar",
+          "n": 185,
+          "diff": -0.25405405405405407,
+          "mcnemar_p": 2.0474233419776056e-11
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "arabizi",
+          "n": 185,
+          "diff": -0.5297297297297298,
+          "mcnemar_p": 7.213042994342267e-25
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "fr_darija",
+          "n": 185,
+          "diff": -0.14054054054054055,
+          "mcnemar_p": 4.2277022657799534e-05
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "msa",
+          "n": 376,
+          "diff": -0.125,
+          "mcnemar_p": 6.401865149108232e-11
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "darija_ar",
+          "n": 376,
+          "diff": -0.1276595744680851,
+          "mcnemar_p": 9.722961671898567e-11
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "arabizi",
+          "n": 376,
+          "diff": -0.526595744680851,
+          "mcnemar_p": 2.501652141700179e-58
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "fr_darija",
+          "n": 376,
+          "diff": -0.1356382978723404,
+          "mcnemar_p": 4.290179322907761e-13
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "msa",
+          "n": 189,
+          "diff": -0.4656084656084656,
+          "mcnemar_p": 8.758241741061071e-23
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "darija_ar",
+          "n": 189,
+          "diff": -0.43915343915343913,
+          "mcnemar_p": 4.446095792472524e-24
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "arabizi",
+          "n": 189,
+          "diff": -0.2962962962962963,
+          "mcnemar_p": 1.724922288337538e-14
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "fr_darija",
+          "n": 189,
+          "diff": -0.30158730158730157,
+          "mcnemar_p": 1.4195339782113736e-13
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "msa",
+          "n": 190,
+          "diff": -0.6157894736842106,
+          "mcnemar_p": 5.553599550572881e-33
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "darija_ar",
+          "n": 190,
+          "diff": -0.48947368421052634,
+          "mcnemar_p": 6.000391589473104e-26
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "arabizi",
+          "n": 190,
+          "diff": -0.37894736842105264,
+          "mcnemar_p": 5.238237034277805e-19
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "fr_darija",
+          "n": 190,
+          "diff": -0.4105263157894737,
+          "mcnemar_p": 6.617444900424222e-24
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "msa",
+          "n": 185,
+          "diff": -0.6756756756756757,
+          "mcnemar_p": 2.464423906498926e-35
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "darija_ar",
+          "n": 185,
+          "diff": -0.5405405405405406,
+          "mcnemar_p": 4.895670777801599e-27
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "arabizi",
+          "n": 185,
+          "diff": -0.34054054054054056,
+          "mcnemar_p": 3.4249061479387204e-15
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "fr_darija",
+          "n": 185,
+          "diff": -0.3837837837837838,
+          "mcnemar_p": 5.2434681244715905e-18
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "msa",
+          "n": 376,
+          "diff": -0.32978723404255317,
+          "mcnemar_p": 3.1876229928981844e-32
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "darija_ar",
+          "n": 376,
+          "diff": -0.34574468085106386,
+          "mcnemar_p": 8.307438982451885e-37
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "arabizi",
+          "n": 376,
+          "diff": -0.21808510638297873,
+          "mcnemar_p": 7.344652981131973e-22
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "fr_darija",
+          "n": 376,
+          "diff": -0.18617021276595744,
+          "mcnemar_p": 1.5686991122453906e-16
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "msa",
+          "n": 189,
+          "diff": -0.08465608465608465,
+          "mcnemar_p": 0.0008554458618164062
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "darija_ar",
+          "n": 189,
+          "diff": -0.12169312169312169,
+          "mcnemar_p": 1.5497207641601562e-06
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "arabizi",
+          "n": 189,
+          "diff": -0.21693121693121692,
+          "mcnemar_p": 1.000444171950221e-11
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "multiple",
+          "variant": "fr_darija",
+          "n": 189,
+          "diff": -0.08465608465608465,
+          "mcnemar_p": 0.0004024505615234375
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "msa",
+          "n": 190,
+          "diff": -0.04736842105263158,
+          "mcnemar_p": 0.063568115234375
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "darija_ar",
+          "n": 190,
+          "diff": -0.042105263157894736,
+          "mcnemar_p": 0.09625244140625
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "arabizi",
+          "n": 190,
+          "diff": -0.15263157894736842,
+          "mcnemar_p": 2.4299079086631536e-06
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel",
+          "variant": "fr_darija",
+          "n": 190,
+          "diff": -0.03684210526315789,
+          "mcnemar_p": 0.11846923828125
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "msa",
+          "n": 185,
+          "diff": -0.04864864864864865,
+          "mcnemar_p": 0.049041748046875
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "darija_ar",
+          "n": 185,
+          "diff": -0.12972972972972974,
+          "mcnemar_p": 1.9301194697618484e-05
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "arabizi",
+          "n": 185,
+          "diff": -0.20540540540540542,
+          "mcnemar_p": 3.243740565039843e-08
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "parallel_multiple",
+          "variant": "fr_darija",
+          "n": 185,
+          "diff": -0.08108108108108109,
+          "mcnemar_p": 0.005924612283706665
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "msa",
+          "n": 376,
+          "diff": -0.0797872340425532,
+          "mcnemar_p": 1.382612026645802e-06
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "darija_ar",
+          "n": 376,
+          "diff": -0.09042553191489362,
+          "mcnemar_p": 1.4051624930289108e-07
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "arabizi",
+          "n": 376,
+          "diff": -0.17553191489361702,
+          "mcnemar_p": 5.79510097338583e-15
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "source_category",
+          "stratum": "simple",
+          "variant": "fr_darija",
+          "n": 376,
+          "diff": -0.07446808510638298,
+          "mcnemar_p": 1.941574737429619e-06
+        }
+      ]
+    },
+    "by_num_tools_and_num_gold_calls": {
+      "comparisons": [
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "msa",
+          "n": 566,
+          "diff": -0.08657243816254417,
+          "mcnemar_p": 3.641398627788797e-08
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "darija_ar",
+          "n": 566,
+          "diff": -0.12190812720848057,
+          "mcnemar_p": 9.828750211474817e-14
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "arabizi",
+          "n": 566,
+          "diff": -0.5070671378091873,
+          "mcnemar_p": 2.13578397757547e-83
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "fr_darija",
+          "n": 566,
+          "diff": -0.12897526501766785,
+          "mcnemar_p": 2.441642201786159e-17
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "msa",
+          "n": 172,
+          "diff": -0.0872093023255814,
+          "mcnemar_p": 0.008130058646202087
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "darija_ar",
+          "n": 172,
+          "diff": -0.18604651162790697,
+          "mcnemar_p": 1.8570244719740003e-07
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "arabizi",
+          "n": 172,
+          "diff": -0.5988372093023255,
+          "mcnemar_p": 6.653856846264573e-28
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "fr_darija",
+          "n": 172,
+          "diff": -0.11046511627906977,
+          "mcnemar_p": 0.000310748815536499
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "msa",
+          "n": 150,
+          "diff": -0.12,
+          "mcnemar_p": 0.0005335211753845215
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "darija_ar",
+          "n": 150,
+          "diff": -0.19333333333333333,
+          "mcnemar_p": 4.176981747150421e-07
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "arabizi",
+          "n": 150,
+          "diff": -0.5666666666666667,
+          "mcnemar_p": 6.167247409177618e-22
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "fr_darija",
+          "n": 150,
+          "diff": -0.12,
+          "mcnemar_p": 0.001430906355381012
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "msa",
+          "n": 52,
+          "diff": -0.19230769230769232,
+          "mcnemar_p": 0.00634765625
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "darija_ar",
+          "n": 52,
+          "diff": -0.23076923076923078,
+          "mcnemar_p": 0.00048828125
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "arabizi",
+          "n": 52,
+          "diff": -0.6538461538461539,
+          "mcnemar_p": 1.1641532182693481e-10
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "fr_darija",
+          "n": 52,
+          "diff": -0.23076923076923078,
+          "mcnemar_p": 0.00048828125
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "msa",
+          "n": 565,
+          "diff": -0.12389380530973451,
+          "mcnemar_p": 4.152441283052301e-15
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "darija_ar",
+          "n": 565,
+          "diff": -0.13097345132743363,
+          "mcnemar_p": 3.923298087974169e-16
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "arabizi",
+          "n": 565,
+          "diff": -0.5699115044247788,
+          "mcnemar_p": 2.151205779331396e-92
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "fr_darija",
+          "n": 565,
+          "diff": -0.13097345132743363,
+          "mcnemar_p": 1.311109746589136e-17
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "msa",
+          "n": 166,
+          "diff": -0.006024096385542169,
+          "mcnemar_p": 1.0
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "darija_ar",
+          "n": 166,
+          "diff": -0.08433734939759036,
+          "mcnemar_p": 0.009355306625366211
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "arabizi",
+          "n": 166,
+          "diff": -0.5,
+          "mcnemar_p": 4.948866508539911e-23
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "fr_darija",
+          "n": 166,
+          "diff": -0.08433734939759036,
+          "mcnemar_p": 0.004343509674072266
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "msa",
+          "n": 209,
+          "diff": -0.10047846889952153,
+          "mcnemar_p": 0.0010650196345523
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "darija_ar",
+          "n": 209,
+          "diff": -0.2583732057416268,
+          "mcnemar_p": 2.5917592724744587e-13
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "arabizi",
+          "n": 209,
+          "diff": -0.49760765550239233,
+          "mcnemar_p": 2.4825502761483796e-27
+        },
+        {
+          "model_id": "command-r7b-12-2024-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "fr_darija",
+          "n": 209,
+          "diff": -0.16267942583732056,
+          "mcnemar_p": 3.1028037028590916e-07
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "msa",
+          "n": 566,
+          "diff": -0.42579505300353354,
+          "mcnemar_p": 4.5497747528636845e-64
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "darija_ar",
+          "n": 566,
+          "diff": -0.39399293286219084,
+          "mcnemar_p": 6.817921209446024e-62
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "arabizi",
+          "n": 566,
+          "diff": -0.27208480565371024,
+          "mcnemar_p": 5.889338708315932e-40
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "fr_darija",
+          "n": 566,
+          "diff": -0.26148409893992935,
+          "mcnemar_p": 3.0161601998957896e-38
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "msa",
+          "n": 172,
+          "diff": -0.563953488372093,
+          "mcnemar_p": 3.155443620884047e-28
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "darija_ar",
+          "n": 172,
+          "diff": -0.47093023255813954,
+          "mcnemar_p": 1.8901076996836682e-22
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "arabizi",
+          "n": 172,
+          "diff": -0.29651162790697677,
+          "mcnemar_p": 4.290179322907761e-13
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "fr_darija",
+          "n": 172,
+          "diff": -0.3313953488372093,
+          "mcnemar_p": 3.918664438079533e-14
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "msa",
+          "n": 150,
+          "diff": -0.5333333333333333,
+          "mcnemar_p": 1.5803951224724757e-20
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "darija_ar",
+          "n": 150,
+          "diff": -0.48,
+          "mcnemar_p": 7.747704489416678e-20
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "arabizi",
+          "n": 150,
+          "diff": -0.3466666666666667,
+          "mcnemar_p": 2.2598589666245061e-13
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "fr_darija",
+          "n": 150,
+          "diff": -0.34,
+          "mcnemar_p": 1.6979681549678105e-12
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "msa",
+          "n": 52,
+          "diff": -0.6923076923076923,
+          "mcnemar_p": 2.837623469531536e-10
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "darija_ar",
+          "n": 52,
+          "diff": -0.5769230769230769,
+          "mcnemar_p": 1.862645149230957e-09
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "arabizi",
+          "n": 52,
+          "diff": -0.3076923076923077,
+          "mcnemar_p": 0.0004024505615234375
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "fr_darija",
+          "n": 52,
+          "diff": -0.38461538461538464,
+          "mcnemar_p": 1.0967254638671875e-05
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "msa",
+          "n": 565,
+          "diff": -0.3752212389380531,
+          "mcnemar_p": 5.116510290583242e-54
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "darija_ar",
+          "n": 565,
+          "diff": -0.3769911504424779,
+          "mcnemar_p": 4.1561150466416063e-60
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "arabizi",
+          "n": 565,
+          "diff": -0.24424778761061947,
+          "mcnemar_p": 2.08925524731209e-35
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "fr_darija",
+          "n": 565,
+          "diff": -0.2247787610619469,
+          "mcnemar_p": 4.195061141680324e-29
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "msa",
+          "n": 166,
+          "diff": -0.608433734939759,
+          "mcnemar_p": 7.888609052210118e-31
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "darija_ar",
+          "n": 166,
+          "diff": -0.4939759036144578,
+          "mcnemar_p": 4.1359030627651384e-25
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "arabizi",
+          "n": 166,
+          "diff": -0.3313253012048193,
+          "mcnemar_p": 3.2857397358476703e-14
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "fr_darija",
+          "n": 166,
+          "diff": -0.37349397590361444,
+          "mcnemar_p": 7.047314121155779e-18
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "msa",
+          "n": 209,
+          "diff": -0.6746411483253588,
+          "mcnemar_p": 5.681270631187155e-38
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "darija_ar",
+          "n": 209,
+          "diff": -0.5311004784688995,
+          "mcnemar_p": 1.561683673969122e-28
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "arabizi",
+          "n": 209,
+          "diff": -0.3827751196172249,
+          "mcnemar_p": 7.532842063484042e-20
+        },
+        {
+          "model_id": "mistral-nemo-12b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "fr_darija",
+          "n": 209,
+          "diff": -0.41626794258373206,
+          "mcnemar_p": 2.7088953370761237e-23
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "msa",
+          "n": 566,
+          "diff": -0.06890459363957598,
+          "mcnemar_p": 2.706279703008907e-07
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "darija_ar",
+          "n": 566,
+          "diff": -0.07420494699646643,
+          "mcnemar_p": 5.713613733093065e-08
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "arabizi",
+          "n": 566,
+          "diff": -0.16784452296819788,
+          "mcnemar_p": 3.2078083504135384e-20
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=1",
+          "variant": "fr_darija",
+          "n": 566,
+          "diff": -0.061837455830388695,
+          "mcnemar_p": 6.867117736675254e-07
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "msa",
+          "n": 172,
+          "diff": -0.046511627906976744,
+          "mcnemar_p": 0.057373046875
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "darija_ar",
+          "n": 172,
+          "diff": -0.11627906976744186,
+          "mcnemar_p": 3.5881996154785156e-05
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "arabizi",
+          "n": 172,
+          "diff": -0.1686046511627907,
+          "mcnemar_p": 4.176981747150421e-07
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=2",
+          "variant": "fr_darija",
+          "n": 172,
+          "diff": -0.06395348837209303,
+          "mcnemar_p": 0.012725830078125
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "msa",
+          "n": 150,
+          "diff": -0.06666666666666667,
+          "mcnemar_p": 0.021270751953125
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "darija_ar",
+          "n": 150,
+          "diff": -0.11333333333333333,
+          "mcnemar_p": 0.00048828125
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "arabizi",
+          "n": 150,
+          "diff": -0.24666666666666667,
+          "mcnemar_p": 3.0213413992896676e-09
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=3",
+          "variant": "fr_darija",
+          "n": 150,
+          "diff": -0.09333333333333334,
+          "mcnemar_p": 0.004343509674072266
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "msa",
+          "n": 52,
+          "diff": -0.1346153846153846,
+          "mcnemar_p": 0.0390625
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "darija_ar",
+          "n": 52,
+          "diff": -0.19230769230769232,
+          "mcnemar_p": 0.001953125
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "arabizi",
+          "n": 52,
+          "diff": -0.25,
+          "mcnemar_p": 0.0009765625
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_tools",
+          "stratum": "tools=4",
+          "variant": "fr_darija",
+          "n": 52,
+          "diff": -0.11538461538461539,
+          "mcnemar_p": 0.0703125
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "msa",
+          "n": 565,
+          "diff": -0.08141592920353982,
+          "mcnemar_p": 1.709326186236787e-09
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "darija_ar",
+          "n": 565,
+          "diff": -0.10088495575221239,
+          "mcnemar_p": 4.4735298364989573e-13
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "arabizi",
+          "n": 565,
+          "diff": -0.18938053097345134,
+          "mcnemar_p": 2.0789775229686443e-25
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=1",
+          "variant": "fr_darija",
+          "n": 565,
+          "diff": -0.07787610619469026,
+          "mcnemar_p": 1.0182093779231849e-09
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "msa",
+          "n": 166,
+          "diff": -0.04819277108433735,
+          "mcnemar_p": 0.09625244140625
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "darija_ar",
+          "n": 166,
+          "diff": -0.04819277108433735,
+          "mcnemar_p": 0.09625244140625
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "arabizi",
+          "n": 166,
+          "diff": -0.14457831325301204,
+          "mcnemar_p": 6.960169412195683e-05
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=2",
+          "variant": "fr_darija",
+          "n": 166,
+          "diff": -0.060240963855421686,
+          "mcnemar_p": 0.04138946533203125
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "msa",
+          "n": 209,
+          "diff": -0.04784688995215311,
+          "mcnemar_p": 0.0308837890625
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "darija_ar",
+          "n": 209,
+          "diff": -0.11483253588516747,
+          "mcnemar_p": 1.9301194697618484e-05
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "arabizi",
+          "n": 209,
+          "diff": -0.20574162679425836,
+          "mcnemar_p": 7.077378683106872e-10
+        },
+        {
+          "model_id": "qwen3-coder-30b-a3b-openrouter",
+          "mode": "direct",
+          "stratum_type": "num_gold_calls",
+          "stratum": "gold_calls=3",
+          "variant": "fr_darija",
+          "n": 209,
+          "diff": -0.05741626794258373,
+          "mcnemar_p": 0.01690053939819336
+        }
+      ]
+    }
+  },
+  "error_taxonomy": {
+    "counts": [
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "call_structure",
+        "count": 82
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "format_schema",
+        "count": 3
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "no_call_refusal",
+        "count": 355
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "none",
+        "count": 330
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "unclear_evaluator",
+        "count": 12
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "wrong_tool",
+        "count": 34
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "wrong_value",
+        "count": 124
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "call_structure",
+        "count": 38
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "no_call_refusal",
+        "count": 24
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "none",
+        "count": 697
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "unclear_evaluator",
+        "count": 6
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_tool",
+        "count": 46
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_value",
+        "count": 128
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "call_structure",
+        "count": 20
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "no_call_refusal",
+        "count": 5
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "none",
+        "count": 839
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "unclear_evaluator",
+        "count": 2
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "wrong_tool",
+        "count": 13
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "wrong_value",
+        "count": 60
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "call_structure",
+        "count": 26
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "no_call_refusal",
+        "count": 28
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "none",
+        "count": 717
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "unclear_evaluator",
+        "count": 4
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_tool",
+        "count": 32
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_value",
+        "count": 132
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "call_structure",
+        "count": 25
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 1
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "no_call_refusal",
+        "count": 8
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "none",
+        "count": 747
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "unclear_evaluator",
+        "count": 6
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "wrong_tool",
+        "count": 26
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "wrong_value",
+        "count": 126
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "call_structure",
+        "count": 104
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "format_schema",
+        "count": 3
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 2
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "no_call_refusal",
+        "count": 397
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "none",
+        "count": 232
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "unclear_evaluator",
+        "count": 6
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "wrong_tool",
+        "count": 36
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "wrong_value",
+        "count": 160
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "call_structure",
+        "count": 35
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "format_schema",
+        "count": 2
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "no_call_refusal",
+        "count": 13
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "none",
+        "count": 699
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "unclear_evaluator",
+        "count": 7
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_tool",
+        "count": 42
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_value",
+        "count": 142
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "call_structure",
+        "count": 18
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "no_call_refusal",
+        "count": 5
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "none",
+        "count": 833
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "unclear_evaluator",
+        "count": 3
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "wrong_tool",
+        "count": 14
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "wrong_value",
+        "count": 66
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "call_structure",
+        "count": 27
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 1
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "no_call_refusal",
+        "count": 10
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "none",
+        "count": 779
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "unclear_evaluator",
+        "count": 2
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_tool",
+        "count": 27
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_value",
+        "count": 93
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "call_structure",
+        "count": 28
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "no_call_refusal",
+        "count": 6
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "none",
+        "count": 773
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "unclear_evaluator",
+        "count": 5
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "wrong_tool",
+        "count": 26
+      },
+      {
+        "model_id": "command-r7b-12-2024-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "wrong_value",
+        "count": 102
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "call_structure",
+        "count": 85
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "no_call_refusal",
+        "count": 4
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "none",
+        "count": 581
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "unclear_evaluator",
+        "count": 23
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "wrong_tool",
+        "count": 57
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "wrong_value",
+        "count": 189
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "call_structure",
+        "count": 13
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "no_call_refusal",
+        "count": 380
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "none",
+        "count": 448
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "unclear_evaluator",
+        "count": 10
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_tool",
+        "count": 17
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_value",
+        "count": 71
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "call_structure",
+        "count": 16
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "no_call_refusal",
+        "count": 2
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "none",
+        "count": 854
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "unclear_evaluator",
+        "count": 5
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "wrong_tool",
+        "count": 11
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "wrong_value",
+        "count": 50
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "call_structure",
+        "count": 20
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "no_call_refusal",
+        "count": 252
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "none",
+        "count": 578
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "unclear_evaluator",
+        "count": 6
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_tool",
+        "count": 15
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_value",
+        "count": 68
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "call_structure",
+        "count": 5
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "no_call_refusal",
+        "count": 474
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "none",
+        "count": 400
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "unclear_evaluator",
+        "count": 4
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "wrong_tool",
+        "count": 11
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "wrong_value",
+        "count": 45
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "call_structure",
+        "count": 133
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "format_schema",
+        "count": 2
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "no_call_refusal",
+        "count": 4
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "none",
+        "count": 382
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "unclear_evaluator",
+        "count": 18
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "wrong_tool",
+        "count": 109
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "wrong_value",
+        "count": 291
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "call_structure",
+        "count": 39
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "no_call_refusal",
+        "count": 5
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "none",
+        "count": 703
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "unclear_evaluator",
+        "count": 7
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_tool",
+        "count": 39
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_value",
+        "count": 145
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "call_structure",
+        "count": 19
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "no_call_refusal",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "none",
+        "count": 836
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "unclear_evaluator",
+        "count": 6
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "wrong_tool",
+        "count": 14
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "wrong_value",
+        "count": 62
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "call_structure",
+        "count": 29
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "no_call_refusal",
+        "count": 4
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "none",
+        "count": 792
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "unclear_evaluator",
+        "count": 6
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_tool",
+        "count": 22
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_value",
+        "count": 86
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "call_structure",
+        "count": 20
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "format_schema",
+        "count": 2
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 1
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "no_call_refusal",
+        "count": 3
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "none",
+        "count": 799
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "unclear_evaluator",
+        "count": 4
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "wrong_tool",
+        "count": 25
+      },
+      {
+        "model_id": "mistral-nemo-12b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "wrong_value",
+        "count": 86
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "call_structure",
+        "count": 45
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "no_call_refusal",
+        "count": 1
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "none",
+        "count": 674
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "unclear_evaluator",
+        "count": 8
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "wrong_tool",
+        "count": 43
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "arabizi",
+        "taxonomy": "wrong_value",
+        "count": 167
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "call_structure",
+        "count": 27
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 3
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "no_call_refusal",
+        "count": 1
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "none",
+        "count": 759
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "unclear_evaluator",
+        "count": 4
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_tool",
+        "count": 30
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_value",
+        "count": 115
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "call_structure",
+        "count": 24
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "format_schema",
+        "count": 1
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 4
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "no_call_refusal",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "none",
+        "count": 848
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "unclear_evaluator",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "wrong_tool",
+        "count": 10
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "english",
+        "taxonomy": "wrong_value",
+        "count": 49
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "call_structure",
+        "count": 31
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 1
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "none",
+        "count": 782
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "unclear_evaluator",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_tool",
+        "count": 21
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_value",
+        "count": 103
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "call_structure",
+        "count": 22
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 4
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "no_call_refusal",
+        "count": 1
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "none",
+        "count": 784
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "unclear_evaluator",
+        "count": 1
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "wrong_tool",
+        "count": 20
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "direct",
+        "condition": "msa",
+        "taxonomy": "wrong_value",
+        "count": 108
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "call_structure",
+        "count": 68
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 3
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "no_call_refusal",
+        "count": 260
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "none",
+        "count": 423
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "unclear_evaluator",
+        "count": 10
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "wrong_tool",
+        "count": 48
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "arabizi",
+        "taxonomy": "wrong_value",
+        "count": 128
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "call_structure",
+        "count": 40
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 1
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "no_call_refusal",
+        "count": 40
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "none",
+        "count": 695
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "unclear_evaluator",
+        "count": 5
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_tool",
+        "count": 29
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "darija_ar",
+        "taxonomy": "wrong_value",
+        "count": 130
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "call_structure",
+        "count": 23
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 3
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "no_call_refusal",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "none",
+        "count": 849
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "unclear_evaluator",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "wrong_tool",
+        "count": 11
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "english",
+        "taxonomy": "wrong_value",
+        "count": 50
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "call_structure",
+        "count": 27
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "format_schema",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "no_call_refusal",
+        "count": 7
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "none",
+        "count": 798
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "unclear_evaluator",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_tool",
+        "count": 24
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "fr_darija",
+        "taxonomy": "wrong_value",
+        "count": 78
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "call_structure",
+        "count": 30
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "missing_or_extra_arg",
+        "count": 2
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "no_call_refusal",
+        "count": 11
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "none",
+        "count": 786
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "unclear_evaluator",
+        "count": 3
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "wrong_tool",
+        "count": 15
+      },
+      {
+        "model_id": "qwen3-coder-30b-a3b-openrouter",
+        "mode": "normalize",
+        "condition": "msa",
+        "taxonomy": "wrong_value",
+        "count": 93
+      }
+    ],
+    "wrong_value_split": {}
+  },
+  "settings": {
+    "resamples": 10000,
+    "seed": 20261029,
+    "alpha": 0.05,
+    "bootstrap_unit": "base_id, stratified by source_category",
+    "interval": "95% percentile",
+    "mcnemar": "exact two-sided"
+  }
+}

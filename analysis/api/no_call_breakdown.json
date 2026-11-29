@@ -1,0 +1,265 @@
+{
+  "generated_utc": "2026-11-29T21:41:44.891961+00:00",
+  "label": "exploratory_post_hoc",
+  "mode": "direct",
+  "definition": {
+    "no_call_refusal": "parsed call list is empty (official checker taxonomy)",
+    "classes": [
+      {
+        "name": "apology",
+        "rule": "\\b(sorry|cannot|can't|can not|unable|not able)\\b",
+        "description": "regret or inability phrasing"
+      },
+      {
+        "name": "clarifying_question",
+        "rule": "(please provide|could you (please )?(provide|specify|tell|confirm)|need (the|more|additional) (information|details)|what is the)",
+        "description": "explicit request for missing input"
+      },
+      {
+        "name": "plan_narration",
+        "rule": "(i will use|i'll use|i will call|i'll call|we will use|to (find|get|retrieve|calculate).{0,60}i will|here('s| is) (the|my) plan|following steps)",
+        "description": "describes the call it would make instead of making it"
+      },
+      {
+        "name": "question",
+        "rule": "stripped response ends with '?'",
+        "description": ""
+      },
+      {
+        "name": "other_prose",
+        "rule": "none of the above",
+        "description": ""
+      },
+      {
+        "name": "empty_response",
+        "rule": "no response text saved",
+        "description": ""
+      }
+    ],
+    "order": "first matching class wins; empty_response is checked first"
+  },
+  "run_files": {
+    "command-r7b-12-2024-openrouter_direct": {
+      "path": "runs\\evaluated\\command-r7b-12-2024-openrouter_direct.jsonl",
+      "sha256": "eef62c11bd9659b083e548feb6853d27f7a0937eca2ae06cbd7a30d8e868475a",
+      "model_id": "command-r7b-12-2024-openrouter"
+    },
+    "mistral-nemo-12b-openrouter_direct": {
+      "path": "runs\\evaluated\\mistral-nemo-12b-openrouter_direct.jsonl",
+      "sha256": "652cfa000abbe8a486ba423fb7fe47ad96b0df68b61376cfa0a6950a7b856c69",
+      "model_id": "mistral-nemo-12b-openrouter"
+    },
+    "qwen3-coder-30b-a3b-openrouter_direct": {
+      "path": "runs\\evaluated\\qwen3-coder-30b-a3b-openrouter_direct.jsonl",
+      "sha256": "a61ae70ac910c8acc1442d5213af178d777b48c52d9e69ffd0aff7a9fe55ad73",
+      "model_id": "qwen3-coder-30b-a3b-openrouter"
+    }
+  },
+  "by_model": {
+    "command-r7b-12-2024-openrouter": {
+      "arabizi": {
+        "ok_rows": 940,
+        "no_call_rows": 355,
+        "no_call_share": 0.3776595744680851,
+        "classes": {
+          "empty_response": 0,
+          "apology": 88,
+          "clarifying_question": 39,
+          "plan_narration": 15,
+          "question": 22,
+          "other_prose": 191
+        }
+      },
+      "darija_ar": {
+        "ok_rows": 940,
+        "no_call_rows": 24,
+        "no_call_share": 0.02553191489361702,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 0,
+          "plan_narration": 0,
+          "question": 0,
+          "other_prose": 24
+        }
+      },
+      "english": {
+        "ok_rows": 940,
+        "no_call_rows": 5,
+        "no_call_share": 0.005319148936170213,
+        "classes": {
+          "empty_response": 0,
+          "apology": 1,
+          "clarifying_question": 2,
+          "plan_narration": 0,
+          "question": 0,
+          "other_prose": 2
+        }
+      },
+      "fr_darija": {
+        "ok_rows": 940,
+        "no_call_rows": 28,
+        "no_call_share": 0.029787234042553193,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 0,
+          "plan_narration": 0,
+          "question": 2,
+          "other_prose": 26
+        }
+      },
+      "msa": {
+        "ok_rows": 940,
+        "no_call_rows": 8,
+        "no_call_share": 0.00851063829787234,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 0,
+          "plan_narration": 0,
+          "question": 0,
+          "other_prose": 8
+        }
+      }
+    },
+    "mistral-nemo-12b-openrouter": {
+      "arabizi": {
+        "ok_rows": 940,
+        "no_call_rows": 4,
+        "no_call_share": 0.00425531914893617,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 1,
+          "plan_narration": 2,
+          "question": 0,
+          "other_prose": 1
+        }
+      },
+      "darija_ar": {
+        "ok_rows": 940,
+        "no_call_rows": 380,
+        "no_call_share": 0.40425531914893614,
+        "classes": {
+          "empty_response": 0,
+          "apology": 2,
+          "clarifying_question": 94,
+          "plan_narration": 153,
+          "question": 19,
+          "other_prose": 112
+        }
+      },
+      "english": {
+        "ok_rows": 940,
+        "no_call_rows": 2,
+        "no_call_share": 0.002127659574468085,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 0,
+          "plan_narration": 0,
+          "question": 0,
+          "other_prose": 2
+        }
+      },
+      "fr_darija": {
+        "ok_rows": 940,
+        "no_call_rows": 252,
+        "no_call_share": 0.2680851063829787,
+        "classes": {
+          "empty_response": 0,
+          "apology": 2,
+          "clarifying_question": 35,
+          "plan_narration": 66,
+          "question": 30,
+          "other_prose": 119
+        }
+      },
+      "msa": {
+        "ok_rows": 940,
+        "no_call_rows": 474,
+        "no_call_share": 0.5042553191489362,
+        "classes": {
+          "empty_response": 0,
+          "apology": 4,
+          "clarifying_question": 113,
+          "plan_narration": 146,
+          "question": 30,
+          "other_prose": 181
+        }
+      }
+    },
+    "qwen3-coder-30b-a3b-openrouter": {
+      "arabizi": {
+        "ok_rows": 940,
+        "no_call_rows": 1,
+        "no_call_share": 0.0010638297872340426,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 0,
+          "plan_narration": 0,
+          "question": 0,
+          "other_prose": 1
+        }
+      },
+      "darija_ar": {
+        "ok_rows": 940,
+        "no_call_rows": 1,
+        "no_call_share": 0.0010638297872340426,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 0,
+          "plan_narration": 0,
+          "question": 0,
+          "other_prose": 1
+        }
+      },
+      "english": {
+        "ok_rows": 940,
+        "no_call_rows": 2,
+        "no_call_share": 0.002127659574468085,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 0,
+          "plan_narration": 0,
+          "question": 0,
+          "other_prose": 2
+        }
+      },
+      "fr_darija": {
+        "ok_rows": 940,
+        "no_call_rows": 0,
+        "no_call_share": 0.0,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 0,
+          "plan_narration": 0,
+          "question": 0,
+          "other_prose": 0
+        }
+      },
+      "msa": {
+        "ok_rows": 940,
+        "no_call_rows": 1,
+        "no_call_share": 0.0010638297872340426,
+        "classes": {
+          "empty_response": 0,
+          "apology": 0,
+          "clarifying_question": 0,
+          "plan_narration": 0,
+          "question": 0,
+          "other_prose": 1
+        }
+      }
+    }
+  },
+  "notes": [
+    "Counts describe response text, not model intent or safety behaviour.",
+    "Heuristic classes can overlap in meaning; the rules above are the exact definition."
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "generated_utc": "2026-11-29T00:44:38+00:00",
+  "authority": "PI delegated the seven open questions on 2026-11-29 (\"solve them in the best you think is suitable\"), with one explicit instruction: keep `3dam` in parallel_multiple_89/arabizi.",
+  "scope": "Adjudication of the two delivered review sheets before scripts/09_apply_audit.py. Reviewer labels are not edited; exclusions use the preregistered rule plus the manual-exclusions input.",
+  "decisions": [
+    {
+      "id": "fr_darija_scope",
+      "question": "Raise the Darija share of fr_darija (357 rows with <=2 Arabic-script tokens, 536 with <=3, 499 at <=25% share).",
+      "decision": "No post-review rewrite. fr_darija stays as reviewed and is defined operationally as French-matrix code-switching with Darija insertions.",
+      "why": "A rewrite of ~357 rows would change text that the human reviewers already labelled (the same problem as the 13 rows below) and would force a second review round, so the deliverable exact-original dataset would no longer match the audit. The Arabic-token share is measured and reported as a condition property instead.",
+      "measured": {
+        "rows": 950,
+        "share_at_most_25pct": 499,
+        "arabic_tokens_1": 166,
+        "arabic_tokens_2": 190,
+        "arabic_tokens_3": 179,
+        "at_most_2_tokens": 357,
+        "at_most_3_tokens": 536
+      }
+    },
+    {
+      "id": "untranslated_english",
+      "question": "English nouns left inside Arabic/French rows (18 items: Christianity 5, December 4, Gravity 2, Marble 2, Tennis 2, weeks 2, Wars 1).",
+      "decision": "Keep as natural borrowing; not an exclusion reason and not a repair request. Items where both reviewers flagged the same row are excluded by the preregistered rule, not by this decision.",
+      "why": "These are noun-level borrowings that do not change the tool call; translation purity is not the study variable, and post-review text changes would invalidate labels."
+    },
+    {
+      "id": "grocery_arabizi",
+      "question": "parallel_multiple_89/arabizi grocery list uses `hlib, khoubz, 3dam, tfa7`; `3dam` is not the usual word for eggs (`bid`).",
+      "decision": "Keep `3dam` as instructed by the PI. No change.",
+      "why": "Explicit PI instruction (\"keep 3dem\")."
+    },
+    {
+      "id": "severe_rows",
+      "question": "Four rows carried an `unusable` label.",
+      "decision": "Apply the preregistered exclusion rule: the item is dropped in all five conditions.",
+      "items": ["multiple_150", "simple_220", "parallel_multiple_176", "parallel_multiple_24"],
+      "why": "Each has at least one `unusable` label (multiple_150 and simple_220: darija_ar is plain MSA; parallel_multiple_176: arabizi drops the quoted text to analyse; parallel_multiple_24: fr_darija is French-only). This does not contradict the PI's lexicon ruling that the 150/220 text is not rewritten: the rows are unchanged, the item is excluded by the audit rule."
+    },
+    {
+      "id": "meaning_loss_rows",
+      "question": "parallel_multiple_158/arabizi and parallel_multiple_198/arabizi lose a required detail but were not labelled unusable by both reviewers.",
+      "decision": "Excluded via data/manifests/manual_exclusions.jsonl.",
+      "why": "158 turns 'quarterly dividend per share' into 'quarterly profits' and drops director/awards; 198 drops the 'most accepted method / same method' qualifier. Keeping them would charge the model for a broken input."
+    },
+    {
+      "id": "msa_like_darija",
+      "question": "parallel_multiple_59/darija_ar reads as plain MSA.",
+      "decision": "Keep, consistent with the PI ruling on simple_220 / multiple_150.",
+      "why": "Same class as rows the PI ruled to keep; only one reviewer flagged it, so it is not excluded by the preregistered rule."
+    },
+    {
+      "id": "edited_after_review",
+      "question": "13 reviewed rows changed text under the PI lexicon rulings of 2026-11-29.",
+      "decision": "Labels stand in substance; no re-review round. Each edit is a single PI-ordered noun substitution that fixes exactly the issue the label was about (or, for rows both reviewers passed, a synonym swap), with protected spans and numbers untouched.",
+      "rows": [
+        {"key": "multiple_184/darija_ar", "edit": "غوسيط -> وصفة", "labels": "valid/needs_edit", "effect": "the flagged word is gone; label kept as given"},
+        {"key": "multiple_91/darija_ar", "edit": "غوسيط -> وصفة, دوزان -> مقادير", "labels": "needs_edit/valid", "effect": "the flagged token is gone; label kept as given"},
+        {"key": "multiple_91/arabizi", "edit": "douzan -> m9adir", "labels": "needs_edit/valid", "effect": "the flagged token is gone; label kept as given"},
+        {"key": "parallel_51/darija_ar", "edit": "غوسيط -> وصفة (x2)", "labels": "valid/valid", "effect": "synonym swap only"},
+        {"key": "parallel_multiple_105/darija_ar", "edit": "فVolat -> رحلات", "labels": "valid/needs_edit", "effect": "the flagged garbled token is gone"},
+        {"key": "parallel_multiple_153/darija_ar", "edit": "صيب لي غوسيط تاعه -> صيب لي الوصفة تاعه", "labels": "valid/valid", "effect": "synonym swap only"},
+        {"key": "parallel_multiple_191/darija_ar", "edit": "غوسيط -> وصفة", "labels": "valid/valid", "effect": "synonym swap only"},
+        {"key": "parallel_multiple_192/darija_ar", "edit": "غوسيط -> وصفة", "labels": "valid/valid", "effect": "synonym swap only"},
+        {"key": "parallel_multiple_198/darija_ar", "edit": "غوسيط -> وصفة", "labels": "valid/valid", "effect": "synonym swap only; item excluded for the arabizi row"},
+        {"key": "parallel_multiple_55/darija_ar", "edit": "غوسيط -> وصفة", "labels": "valid/valid", "effect": "synonym swap only"},
+        {"key": "parallel_multiple_89/arabizi", "edit": "milk/bread/eggs/apples -> hlib/khoubz/3dam/tfa7", "labels": "valid/valid", "effect": "PI-ordered list; item excluded for the darija_ar row"},
+        {"key": "simple_333/darija_ar", "edit": "الشتاء -> الشتا, الكبيرة والصغيرة -> العالية والمنخفضة", "labels": "needs_edit/valid", "effect": "the flagged precipitation word is gone"},
+        {"key": "simple_357/darija_ar", "edit": "غوسيط -> وصفة", "labels": "valid/needs_edit", "effect": "the flagged word is gone"}
+      ]
+    }
+  ],
+  "exclusions_expected": {
+    "rule": 8,
+    "manual": 2,
+    "items": [
+      "multiple_150", "simple_220", "parallel_multiple_176", "parallel_multiple_24",
+      "simple_147", "simple_229", "simple_234", "parallel_multiple_89",
+      "parallel_multiple_158", "parallel_multiple_198"
+    ]
+  },
+  "sources": {
+    "sheets": [
+      "data/audit/preaudit_tifour.csv",
+      "data/audit/preaudit_bokreta.csv"
+    ],
+    "report": "analysis/audit_prepass.json",
+    "manual_exclusions": "data/manifests/manual_exclusions.jsonl",
+    "lexicon_rulings": "data/validated/pi_lexicon_rulings.json"
+  }
+}

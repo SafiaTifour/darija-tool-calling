@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\small
+\caption{English normalisation control: the same fixed English requests called directly and after normalisation.}
+\label{tab:english_control}
+\begin{tabular}{lccccc}
+\toprule
+Model & $n$ & Direct & Normalised & $\Delta$ (pp) & $p_{\mathrm{Holm}}$ \\
+\midrule
+Command R7B & 200 & 92.5 & 91.0 & -1.5 & 0.750 \\
+Mistral NeMo 12B & 200 & 93.5 & 89.5 & -4.0 & 0.230 \\
+Qwen3-Coder-30B-A3B & 200 & 92.5 & 93.0 & +0.5 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

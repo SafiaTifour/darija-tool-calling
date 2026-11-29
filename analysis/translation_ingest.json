@@ -1,0 +1,158 @@
+{
+  "generated_utc": "2026-11-28T20:02:41.512968+00:00",
+  "complete": true,
+  "batches_expected": 40,
+  "batches_present": 40,
+  "missing_batches": [],
+  "items_expected": 950,
+  "items_with_translations": 950,
+  "aligned_rows": 4750,
+  "structural_errors": [],
+  "items_with_any_flag": 157,
+  "flag_counts": {
+    "msa": {
+      "low_arabic_share": 28,
+      "missing_quoted_value": 35,
+      "missing_number": 28,
+      "missing_protected_span": 4,
+      "too_short": 2
+    },
+    "darija_ar": {
+      "missing_quoted_value": 35,
+      "low_arabic_share": 34,
+      "duplicate_condition": 7,
+      "missing_number": 22,
+      "missing_code": 1,
+      "too_short": 6,
+      "missing_protected_span": 4
+    },
+    "arabizi": {
+      "missing_quoted_value": 30,
+      "no_arabizi_digit_letters": 19,
+      "arabic_script_in_arabizi": 14,
+      "missing_number": 57,
+      "too_short": 21,
+      "missing_protected_span": 2
+    },
+    "fr_darija": {
+      "low_darija_share": 52,
+      "no_french_span": 1
+    }
+  },
+  "flag_examples": {
+    "msa": [
+      {
+        "base_id": "multiple_104",
+        "code": "low_arabic_share",
+        "detail": "0.49"
+      },
+      {
+        "base_id": "multiple_119",
+        "code": "missing_quoted_value",
+        "detail": "engineer"
+      },
+      {
+        "base_id": "multiple_149",
+        "code": "low_arabic_share",
+        "detail": "0.32"
+      },
+      {
+        "base_id": "multiple_162",
+        "code": "missing_number",
+        "detail": "2"
+      },
+      {
+        "base_id": "multiple_162",
+        "code": "missing_number",
+        "detail": "3"
+      }
+    ],
+    "darija_ar": [
+      {
+        "base_id": "multiple_119",
+        "code": "missing_quoted_value",
+        "detail": "engineer"
+      },
+      {
+        "base_id": "multiple_149",
+        "code": "low_arabic_share",
+        "detail": "0.37"
+      },
+      {
+        "base_id": "multiple_164",
+        "code": "low_arabic_share",
+        "detail": "0.30"
+      },
+      {
+        "base_id": "multiple_174",
+        "code": "low_arabic_share",
+        "detail": "0.29"
+      },
+      {
+        "base_id": "multiple_25",
+        "code": "low_arabic_share",
+        "detail": "0.37"
+      }
+    ],
+    "arabizi": [
+      {
+        "base_id": "multiple_119",
+        "code": "missing_quoted_value",
+        "detail": "engineer"
+      },
+      {
+        "base_id": "multiple_174",
+        "code": "no_arabizi_digit_letters",
+        "detail": ""
+      },
+      {
+        "base_id": "multiple_176",
+        "code": "no_arabizi_digit_letters",
+        "detail": ""
+      },
+      {
+        "base_id": "multiple_192",
+        "code": "no_arabizi_digit_letters",
+        "detail": ""
+      },
+      {
+        "base_id": "multiple_65",
+        "code": "no_arabizi_digit_letters",
+        "detail": ""
+      }
+    ],
+    "fr_darija": [
+      {
+        "base_id": "multiple_104",
+        "code": "low_darija_share",
+        "detail": "0.18"
+      },
+      {
+        "base_id": "multiple_112",
+        "code": "low_darija_share",
+        "detail": "0.15"
+      },
+      {
+        "base_id": "multiple_114",
+        "code": "low_darija_share",
+        "detail": "0.19"
+      },
+      {
+        "base_id": "multiple_147",
+        "code": "low_darija_share",
+        "detail": "0.19"
+      },
+      {
+        "base_id": "multiple_149",
+        "code": "low_darija_share",
+        "detail": "0.07"
+      }
+    ]
+  },
+  "translator": {
+    "translator_model": "Gemini 3.8 Flash",
+    "provider": "Google",
+    "scope": "main translation, batches 000-039",
+    "manifest_sha256": "0444676e7a910e646b1bbd0cc2c235cf27be48951bf406d575987478dcc62c0e"
+  }
+}

@@ -1,0 +1,565 @@
+{
+  "generated_utc": "2026-11-29T00:45:05.111602+00:00",
+  "synthetic": false,
+  "sheet_sources": [
+    {
+      "path": "data\\audit\\preaudit_tifour.csv",
+      "sha256": "464fc0528982bed2a3173545a951561c630f12236b7c8ec3038e1067daaa58c8",
+      "rows": 1440
+    },
+    {
+      "path": "data\\audit\\preaudit_bokreta.csv",
+      "sha256": "b536137ec4f3d94db7fdf847077f67af27a97e535666944bf7e9caf0936431e8",
+      "rows": 1440
+    }
+  ],
+  "independent_sheets": true,
+  "items_total": 950,
+  "items_audited": 360,
+  "items_excluded": 10,
+  "items_kept": 940,
+  "exclusions": [
+    {
+      "base_id": "multiple_150",
+      "reason": "unusable:darija_ar (valid/unusable)",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    {
+      "base_id": "parallel_multiple_158",
+      "reason": "manual: adjudicated: arabizi row turns 'quarterly dividend per share' into 'quarterly profits' and drops director/awards from the film task",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    {
+      "base_id": "parallel_multiple_176",
+      "reason": "unusable:arabizi (unusable/unusable)",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    {
+      "base_id": "parallel_multiple_198",
+      "reason": "manual: adjudicated: arabizi row drops the 'most accepted method / same method' qualifier on both discovery lookups",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    {
+      "base_id": "parallel_multiple_24",
+      "reason": "unusable:fr_darija (valid/unusable)",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    {
+      "base_id": "parallel_multiple_89",
+      "reason": "needs_edit:darija_ar (both reviewers)",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    {
+      "base_id": "simple_147",
+      "reason": "needs_edit:msa (both reviewers)",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    {
+      "base_id": "simple_220",
+      "reason": "unusable:darija_ar (valid/unusable)",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    {
+      "base_id": "simple_229",
+      "reason": "needs_edit:darija_ar (both reviewers)",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    },
+    {
+      "base_id": "simple_234",
+      "reason": "needs_edit:msa (both reviewers)",
+      "conditions_dropped": [
+        "english",
+        "msa",
+        "darija_ar",
+        "arabizi",
+        "fr_darija"
+      ]
+    }
+  ],
+  "agreement": {
+    "rows": 1440,
+    "percent_agreement": 0.9549,
+    "cohen_kappa": 0.1832,
+    "label_counts_reviewer_1": {
+      "valid": 1423,
+      "needs_edit": 16,
+      "unusable": 1
+    },
+    "label_counts_reviewer_2": {
+      "valid": 1376,
+      "needs_edit": 60,
+      "unusable": 4
+    },
+    "disagreements": [
+      {
+        "base_id": "simple_103",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_115",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_121",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_134",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_135",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_14",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_147",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_153",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_154",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_155",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_16",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_192",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_198",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_211",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_216",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_217",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_22",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_220",
+        "condition": "darija_ar",
+        "reviewer_1": "valid",
+        "reviewer_2": "unusable"
+      },
+      {
+        "base_id": "simple_220",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_244",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_246",
+        "condition": "msa",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_246",
+        "condition": "darija_ar",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_249",
+        "condition": "msa",
+        "reviewer_1": "needs_edit",
+        "reviewer_2": "valid"
+      },
+      {
+        "base_id": "simple_249",
+        "condition": "darija_ar",
+        "reviewer_1": "needs_edit",
+        "reviewer_2": "valid"
+      },
+      {
+        "base_id": "simple_252",
+        "condition": "msa",
+        "reviewer_1": "needs_edit",
+        "reviewer_2": "valid"
+      },
+      {
+        "base_id": "simple_252",
+        "condition": "darija_ar",
+        "reviewer_1": "needs_edit",
+        "reviewer_2": "valid"
+      },
+      {
+        "base_id": "simple_259",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_268",
+        "condition": "msa",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_290",
+        "condition": "msa",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_290",
+        "condition": "darija_ar",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_290",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_316",
+        "condition": "msa",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_316",
+        "condition": "darija_ar",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_333",
+        "condition": "darija_ar",
+        "reviewer_1": "needs_edit",
+        "reviewer_2": "valid"
+      },
+      {
+        "base_id": "simple_357",
+        "condition": "darija_ar",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_46",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_63",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_64",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_89",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "simple_90",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_10",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_113",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_150",
+        "condition": "darija_ar",
+        "reviewer_1": "valid",
+        "reviewer_2": "unusable"
+      },
+      {
+        "base_id": "multiple_168",
+        "condition": "darija_ar",
+        "reviewer_1": "needs_edit",
+        "reviewer_2": "valid"
+      },
+      {
+        "base_id": "multiple_184",
+        "condition": "darija_ar",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_199",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_34",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_35",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_46",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_50",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_53",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_55",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_67",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_82",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_9",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_91",
+        "condition": "darija_ar",
+        "reviewer_1": "needs_edit",
+        "reviewer_2": "valid"
+      },
+      {
+        "base_id": "multiple_91",
+        "condition": "arabizi",
+        "reviewer_1": "needs_edit",
+        "reviewer_2": "valid"
+      },
+      {
+        "base_id": "multiple_98",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "multiple_99",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "parallel_multiple_105",
+        "condition": "darija_ar",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "parallel_multiple_125",
+        "condition": "fr_darija",
+        "reviewer_1": "needs_edit",
+        "reviewer_2": "valid"
+      },
+      {
+        "base_id": "parallel_multiple_158",
+        "condition": "arabizi",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "parallel_multiple_198",
+        "condition": "arabizi",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      },
+      {
+        "base_id": "parallel_multiple_24",
+        "condition": "fr_darija",
+        "reviewer_1": "valid",
+        "reviewer_2": "unusable"
+      },
+      {
+        "base_id": "parallel_multiple_59",
+        "condition": "darija_ar",
+        "reviewer_1": "valid",
+        "reviewer_2": "needs_edit"
+      }
+    ],
+    "by_condition": {
+      "msa": {
+        "rows": 360,
+        "kappa": 0.3919,
+        "percent_agreement": 0.9833
+      },
+      "darija_ar": {
+        "rows": 360,
+        "kappa": 0.3458,
+        "percent_agreement": 0.9611
+      },
+      "arabizi": {
+        "rows": 360,
+        "kappa": 0.5682,
+        "percent_agreement": 0.9917
+      },
+      "fr_darija": {
+        "rows": 360,
+        "kappa": -0.0054,
+        "percent_agreement": 0.8833
+      }
+    },
+    "complete": true
+  },
+  "unlabelled_rows": [],
+  "complete": true
+}
