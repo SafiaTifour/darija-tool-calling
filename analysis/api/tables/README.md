@@ -11,6 +11,6 @@ Do not edit the `.tex` files by hand; rerun the script instead.
 | `table2b_accuracy_normalize.tex` | normalize-then-call accuracy by model and condition |
 | `table3_paired.tex` | paired variant-vs-English tests |
 | `table4_normalize.tex` | direct vs normalize, paired |
-| `table5_english_control.tex` | English normalisation control |
+| `table5_english_control.tex` | English normalization control |
 | `table6_taxonomy.tex` | official-checker taxonomy shares |
 | `table7_corruption.tex` | normalizer argument-corruption audit |
