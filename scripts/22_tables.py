@@ -20,6 +20,11 @@ from common import CONDITIONS, ROOT, display_model, read_json  # noqa: E402
 
 MODE_ORDER = ["direct", "normalize"]
 
+# "paper" is the single-column layout of paper/main.tex.  "acl" is the
+# two-column *ACL layout used by the VarDial submission: wide tables span both
+# columns and are set in \scriptsize.
+LAYOUT = "paper"
+
 
 def esc(value) -> str:
     text = str(value)
@@ -66,18 +71,23 @@ def pval(value) -> str:
     return "{:.3f}".format(value)
 
 
-def wrap(caption: str, label: str, body: str, note: str = "") -> str:
+def wrap(caption: str, label: str, body: str, note: str = "", wide: bool = False) -> str:
+    acl_wide = LAYOUT == "acl" and wide
     lines = [
-        r"\begin{table}[t]",
+        r"\begin{table*}[t]" if acl_wide else r"\begin{table}[t]",
         r"\centering",
-        r"\small",
+        r"\scriptsize" if acl_wide else r"\small",
+    ]
+    if acl_wide:
+        lines.append(r"\setlength{\tabcolsep}{4pt}")
+    lines += [
         r"\caption{" + caption + "}",
         r"\label{" + label + "}",
         body.rstrip(),
     ]
     if note:
         lines += [r"\par\vspace{2pt}\footnotesize " + note]
-    lines += [r"\end{table}", ""]
+    lines += [r"\end{table*}" if acl_wide else r"\end{table}", ""]
     return "\n".join(lines)
 
 
@@ -148,7 +158,7 @@ def table_accuracy(results: dict, mode: str) -> str | None:
     caption = "{} accuracy by condition (percent of ok requests).".format(
         "Direct-call" if mode == "direct" else "Normalize-then-call"
     )
-    return wrap(caption, label, "\n".join(body))
+    return wrap(caption, label, "\n".join(body), wide=True)
 
 
 def table_paired(results: dict) -> str | None:
@@ -181,6 +191,7 @@ def table_paired(results: dict) -> str | None:
         "tab:paired",
         "\n".join(body),
         "$\\Delta$ is variant minus English in percentage points; $b$ = English correct and variant wrong, $c$ = English wrong and variant correct. Holm correction is within each model/mode over the four variants.",
+        wide=True,
     )
 
 
@@ -216,6 +227,7 @@ def table_normalize(results: dict) -> str | None:
         "tab:normalize",
         "\n".join(body),
         "Holm correction covers the twelve non-English model--condition cells; English is reported descriptively.",
+        wide=True,
     )
 
 
@@ -246,6 +258,7 @@ def table_english_control(results: dict) -> str | None:
         "English normalization control: the same fixed English requests called directly and after normalization.",
         "tab:english_control",
         "\n".join(body),
+        wide=True,
     )
 
 
@@ -280,6 +293,7 @@ def table_taxonomy(results: dict) -> str | None:
         "Official-checker outcome distribution in direct mode, pooled over models (percent within condition).",
         "tab:taxonomy",
         "\n".join(body),
+        wide=True,
     )
 
 
@@ -328,6 +342,7 @@ def table_corruption(audit: dict | None) -> str | None:
         "Normalizer-induced argument corruption: rows with at least one of the eleven audit flags.",
         "tab:corruption",
         "\n".join(body),
+        wide=True,
     )
 
 
@@ -337,7 +352,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--freeze", default=str(ROOT / "data/validated/FREEZE.json"))
     parser.add_argument("--audit", default=str(ROOT / "analysis/normalization_audit.json"))
     parser.add_argument("--out-dir", default=str(ROOT / "analysis/tables"))
+    parser.add_argument(
+        "--layout",
+        choices=["paper", "acl"],
+        default="paper",
+        help="paper: single-column layout of paper/main.tex; acl: two-column *ACL layout for the VarDial submission",
+    )
     args = parser.parse_args(argv)
+
+    global LAYOUT
+    LAYOUT = args.layout
 
     results = read_json(Path(args.results))
     if not results:

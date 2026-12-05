@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Normalize-then-call versus direct calling, paired within model and condition.}
+\label{tab:normalize}
+\begin{tabular}{llcccccc}
+\toprule
+Model & Condition & $n$ & Direct & Normalize & $\Delta$ (pp) & 95\% CI & $p_{\mathrm{Holm}}$ \\
+\midrule
+Command R7B & english & 940 & 89.3 & 88.6 & -0.6 & [-1.8, +0.5] & -- \\
+Command R7B & msa & 940 & 79.5 & 82.2 & +2.8 & [+0.3, +5.1] & 0.127 \\
+Command R7B & darija\_ar & 940 & 74.1 & 74.4 & +0.2 & [-2.1, +2.7] & 1.000 \\
+Command R7B & arabizi & 940 & 35.1 & 24.7 & -10.4 & [-13.6, -7.3] & $<0.001$ \\
+Command R7B & fr\_darija & 940 & 76.3 & 82.9 & +6.6 & [+4.1, +9.0] & $<0.001$ \\
+Mistral NeMo 12B & english & 940 & 90.9 & 88.9 & -1.9 & [-3.5, -0.4] & -- \\
+Mistral NeMo 12B & msa & 940 & 42.6 & 85.0 & +42.4 & [+39.1, +45.9] & $<0.001$ \\
+Mistral NeMo 12B & darija\_ar & 940 & 47.7 & 74.8 & +27.1 & [+23.7, +30.5] & $<0.001$ \\
+Mistral NeMo 12B & arabizi & 940 & 61.8 & 40.6 & -21.2 & [-24.5, -17.9] & $<0.001$ \\
+Mistral NeMo 12B & fr\_darija & 940 & 61.5 & 84.3 & +22.8 & [+19.6, +25.9] & $<0.001$ \\
+Qwen3-Coder-30B-A3B & english & 940 & 90.2 & 90.3 & +0.1 & [-0.5, +0.9] & -- \\
+Qwen3-Coder-30B-A3B & msa & 940 & 83.4 & 83.6 & +0.2 & [-1.8, +2.1] & 1.000 \\
+Qwen3-Coder-30B-A3B & darija\_ar & 940 & 80.7 & 73.9 & -6.8 & [-9.0, -4.6] & $<0.001$ \\
+Qwen3-Coder-30B-A3B & arabizi & 940 & 71.7 & 45.0 & -26.7 & [-29.9, -23.5] & $<0.001$ \\
+Qwen3-Coder-30B-A3B & fr\_darija & 940 & 83.2 & 84.9 & +1.7 & [-0.2, +3.6] & 0.291 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\footnotesize Holm correction covers the twelve non-English model--condition cells; English is reported descriptively.
+\end{table*}

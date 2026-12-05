@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Normalizer-induced argument corruption: rows with at least one of the eleven audit flags.}
+\label{tab:corruption}
+\begin{tabular}{llccc}
+\toprule
+Run & Condition & Rows & Flagged & Rate \\
+\midrule
+Command R7B & english & 940 & 96 & 10.2 \\
+Command R7B & msa & 940 & 394 & 41.9 \\
+Command R7B & darija\_ar & 940 & 347 & 36.9 \\
+Command R7B & arabizi & 940 & 726 & 77.2 \\
+Command R7B & fr\_darija & 940 & 576 & 61.3 \\
+Command R7B (control) & english & 200 & 24 & 12.0 \\
+Mistral NeMo 12B & english & 940 & 193 & 20.5 \\
+Mistral NeMo 12B & msa & 940 & 401 & 42.7 \\
+Mistral NeMo 12B & darija\_ar & 940 & 377 & 40.1 \\
+Mistral NeMo 12B & arabizi & 940 & 731 & 77.8 \\
+Mistral NeMo 12B & fr\_darija & 940 & 588 & 62.6 \\
+Mistral NeMo 12B (control) & english & 200 & 40 & 20.0 \\
+Qwen3-Coder-30B-A3B & english & 940 & 36 & 3.8 \\
+Qwen3-Coder-30B-A3B & msa & 940 & 360 & 38.3 \\
+Qwen3-Coder-30B-A3B & darija\_ar & 940 & 324 & 34.5 \\
+Qwen3-Coder-30B-A3B & arabizi & 940 & 709 & 75.4 \\
+Qwen3-Coder-30B-A3B & fr\_darija & 940 & 558 & 59.4 \\
+Qwen3-Coder-30B-A3B (control) & english & 200 & 8 & 4.0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
