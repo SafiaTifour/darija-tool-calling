@@ -5,7 +5,7 @@ RUNS ?= $(sort $(wildcard runs/evaluated/*.jsonl))
 MODELS ?= qwen3-coder-30b-a3b-openrouter,command-r7b-12-2024-openrouter,mistral-nemo-12b-openrouter
 BFCL_COMMIT ?= 6ea57973c7a6097fd7c5915698c54c17c5b1b6c8
 
-.PHONY: all setup data verify-runs freeze analysis figures tables audit nocall pdf checker clean
+.PHONY: all setup data verify-runs freeze analysis figures tables audit nocall pdf vardial checker clean
 
 all: freeze audit analysis figures tables nocall
 
@@ -42,6 +42,12 @@ nocall:
 
 pdf:
 	cd paper && tectonic -X compile main.tex
+
+# Eight-page anonymised submission build (official ACL review template).
+vardial:
+	$(PYTHON) scripts/22_tables.py --layout acl --results analysis/api/main_results.json \
+	  --audit analysis/api/normalization_audit.json --out-dir analysis/api/tables_acl
+	cd paper/vardial2027 && tectonic -X compile main.tex
 
 # Official BFCL checker at the pinned commit, needed only to re-score calls.
 checker:
