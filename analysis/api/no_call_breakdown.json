@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-29T21:41:44.891961+00:00",
+  "generated_utc": "2026-12-05T08:43:15.114402+00:00",
   "label": "exploratory_post_hoc",
   "mode": "direct",
   "definition": {
@@ -36,21 +36,22 @@
         "description": ""
       }
     ],
-    "order": "first matching class wins; empty_response is checked first"
+    "order": "first matching class wins; empty_response is checked first",
+    "arabic_script_rows": "no-call rows whose saved response contains Arabic-script characters; the class rules match English cues only"
   },
   "run_files": {
     "command-r7b-12-2024-openrouter_direct": {
-      "path": "runs\\evaluated\\command-r7b-12-2024-openrouter_direct.jsonl",
+      "path": "C:\\Users\\user\\Desktop\\SafiaCollab\\bfcl_darija_real_experiment\\runs\\evaluated\\command-r7b-12-2024-openrouter_direct.jsonl",
       "sha256": "eef62c11bd9659b083e548feb6853d27f7a0937eca2ae06cbd7a30d8e868475a",
       "model_id": "command-r7b-12-2024-openrouter"
     },
     "mistral-nemo-12b-openrouter_direct": {
-      "path": "runs\\evaluated\\mistral-nemo-12b-openrouter_direct.jsonl",
+      "path": "C:\\Users\\user\\Desktop\\SafiaCollab\\bfcl_darija_real_experiment\\runs\\evaluated\\mistral-nemo-12b-openrouter_direct.jsonl",
       "sha256": "652cfa000abbe8a486ba423fb7fe47ad96b0df68b61376cfa0a6950a7b856c69",
       "model_id": "mistral-nemo-12b-openrouter"
     },
     "qwen3-coder-30b-a3b-openrouter_direct": {
-      "path": "runs\\evaluated\\qwen3-coder-30b-a3b-openrouter_direct.jsonl",
+      "path": "C:\\Users\\user\\Desktop\\SafiaCollab\\bfcl_darija_real_experiment\\runs\\evaluated\\qwen3-coder-30b-a3b-openrouter_direct.jsonl",
       "sha256": "a61ae70ac910c8acc1442d5213af178d777b48c52d9e69ffd0aff7a9fe55ad73",
       "model_id": "qwen3-coder-30b-a3b-openrouter"
     }
@@ -68,7 +69,8 @@
           "plan_narration": 15,
           "question": 22,
           "other_prose": 191
-        }
+        },
+        "arabic_script_rows": 114
       },
       "darija_ar": {
         "ok_rows": 940,
@@ -81,7 +83,8 @@
           "plan_narration": 0,
           "question": 0,
           "other_prose": 24
-        }
+        },
+        "arabic_script_rows": 24
       },
       "english": {
         "ok_rows": 940,
@@ -94,7 +97,8 @@
           "plan_narration": 0,
           "question": 0,
           "other_prose": 2
-        }
+        },
+        "arabic_script_rows": 0
       },
       "fr_darija": {
         "ok_rows": 940,
@@ -107,7 +111,8 @@
           "plan_narration": 0,
           "question": 2,
           "other_prose": 26
-        }
+        },
+        "arabic_script_rows": 16
       },
       "msa": {
         "ok_rows": 940,
@@ -120,7 +125,8 @@
           "plan_narration": 0,
           "question": 0,
           "other_prose": 8
-        }
+        },
+        "arabic_script_rows": 8
       }
     },
     "mistral-nemo-12b-openrouter": {
@@ -135,7 +141,8 @@
           "plan_narration": 2,
           "question": 0,
           "other_prose": 1
-        }
+        },
+        "arabic_script_rows": 0
       },
       "darija_ar": {
         "ok_rows": 940,
@@ -148,7 +155,8 @@
           "plan_narration": 153,
           "question": 19,
           "other_prose": 112
-        }
+        },
+        "arabic_script_rows": 1
       },
       "english": {
         "ok_rows": 940,
@@ -161,7 +169,8 @@
           "plan_narration": 0,
           "question": 0,
           "other_prose": 2
-        }
+        },
+        "arabic_script_rows": 0
       },
       "fr_darija": {
         "ok_rows": 940,
@@ -174,7 +183,8 @@
           "plan_narration": 66,
           "question": 30,
           "other_prose": 119
-        }
+        },
+        "arabic_script_rows": 0
       },
       "msa": {
         "ok_rows": 940,
@@ -187,7 +197,8 @@
           "plan_narration": 146,
           "question": 30,
           "other_prose": 181
-        }
+        },
+        "arabic_script_rows": 6
       }
     },
     "qwen3-coder-30b-a3b-openrouter": {
@@ -202,7 +213,8 @@
           "plan_narration": 0,
           "question": 0,
           "other_prose": 1
-        }
+        },
+        "arabic_script_rows": 0
       },
       "darija_ar": {
         "ok_rows": 940,
@@ -215,7 +227,8 @@
           "plan_narration": 0,
           "question": 0,
           "other_prose": 1
-        }
+        },
+        "arabic_script_rows": 1
       },
       "english": {
         "ok_rows": 940,
@@ -228,7 +241,8 @@
           "plan_narration": 0,
           "question": 0,
           "other_prose": 2
-        }
+        },
+        "arabic_script_rows": 0
       },
       "fr_darija": {
         "ok_rows": 940,
@@ -241,7 +255,8 @@
           "plan_narration": 0,
           "question": 0,
           "other_prose": 0
-        }
+        },
+        "arabic_script_rows": 0
       },
       "msa": {
         "ok_rows": 940,
@@ -254,12 +269,14 @@
           "plan_narration": 0,
           "question": 0,
           "other_prose": 1
-        }
+        },
+        "arabic_script_rows": 1
       }
     }
   },
   "notes": [
     "Counts describe response text, not model intent or safety behaviour.",
-    "Heuristic classes can overlap in meaning; the rules above are the exact definition."
+    "Heuristic classes can overlap in meaning; the rules above are the exact definition.",
+    "The class rules match English cues; an Arabic-script reply that matches none of them falls into other_prose and is counted in arabic_script_rows."
   ]
 }

@@ -85,6 +85,8 @@ def classify(text: str) -> str:
 
 CLASS_ORDER = ["empty_response", "apology", "clarifying_question", "plan_narration", "question", "other_prose"]
 
+ARABIC_SCRIPT_RE = re.compile(r"[\u0600-\u06FF]")
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -112,6 +114,7 @@ def main(argv: list[str] | None = None) -> int:
     # model_id -> condition -> Counter of classes; plus denominators
     counts: dict[str, dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))
     totals: dict[str, dict[str, Counter]] = defaultdict(lambda: defaultdict(Counter))
+    arabic_script: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     seen: dict[tuple, str] = {}
 
     for path in paths:
@@ -149,8 +152,11 @@ def main(argv: list[str] | None = None) -> int:
             family["ok_rows"] += 1
             if row.get("taxonomy") != "no_call_refusal":
                 continue
-            cls = classify(response_text(row))
+            text = response_text(row)
+            cls = classify(text)
             counts[model_id][condition][cls] += 1
+            if ARABIC_SCRIPT_RE.search(text):
+                arabic_script[model_id][condition] += 1
             totals[model_id][condition]["no_call_rows"] += 1
 
     if not totals:
@@ -168,6 +174,7 @@ def main(argv: list[str] | None = None) -> int:
                 "no_call_rows": no_call,
                 "no_call_share": (no_call / family["ok_rows"]) if family["ok_rows"] else 0.0,
                 "classes": classes,
+                "arabic_script_rows": arabic_script[model_id].get(condition, 0),
             }
 
     report = {
@@ -186,12 +193,14 @@ def main(argv: list[str] | None = None) -> int:
                 {"name": "empty_response", "rule": "no response text saved", "description": ""},
             ],
             "order": "first matching class wins; empty_response is checked first",
+            "arabic_script_rows": "no-call rows whose saved response contains Arabic-script characters; the class rules match English cues only",
         },
         "run_files": run_files,
         "by_model": by_model,
         "notes": [
             "Counts describe response text, not model intent or safety behaviour.",
             "Heuristic classes can overlap in meaning; the rules above are the exact definition.",
+            "The class rules match English cues; an Arabic-script reply that matches none of them falls into other_prose and is counted in arabic_script_rows.",
         ],
     }
     out_dir = Path(args.out_dir)
@@ -205,14 +214,14 @@ def main(argv: list[str] | None = None) -> int:
         "Direct mode only. `no_call_refusal` means the parsed call list was empty;",
         "the classes below describe the saved response text, not model intent.",
         "",
-        "| model | condition | ok rows | no-call | share | apology | clarifying | plan | question | other | empty |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| model | condition | ok rows | no-call | share | apology | clarifying | plan | question | other | empty | arabic |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for model_id, conditions in by_model.items():
         for condition, stats in conditions.items():
             classes = stats["classes"]
             lines.append(
-                "| {} | {} | {} | {} | {:.1%} | {} | {} | {} | {} | {} | {} |".format(
+                "| {} | {} | {} | {} | {:.1%} | {} | {} | {} | {} | {} | {} | {} |".format(
                     model_id,
                     condition,
                     stats["ok_rows"],
@@ -224,6 +233,7 @@ def main(argv: list[str] | None = None) -> int:
                     classes["question"],
                     classes["other_prose"],
                     classes["empty_response"],
+                    stats["arabic_script_rows"],
                 )
             )
     lines += [
