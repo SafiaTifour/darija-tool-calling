@@ -215,7 +215,7 @@ def table_normalize(results: dict) -> str | None:
         "Normalize-then-call versus direct calling, paired within model and condition.",
         "tab:normalize",
         "\n".join(body),
-        "Holm correction covers the four non-English conditions per model; English is reported descriptively.",
+        "Holm correction covers the twelve non-English model--condition cells; English is reported descriptively.",
     )
 
 
@@ -226,7 +226,7 @@ def table_english_control(results: dict) -> str | None:
     body = [
         r"\begin{tabular}{lccccc}",
         r"\toprule",
-        r"Model & $n$ & Direct & Normalised & $\Delta$ (pp) & $p_{\mathrm{Holm}}$ \\",
+        r"Model & $n$ & Direct & Normalized & $\Delta$ (pp) & $p_{\mathrm{Holm}}$ \\",
         r"\midrule",
     ]
     for entry in entries:
@@ -243,7 +243,7 @@ def table_english_control(results: dict) -> str | None:
         )
     body += [r"\bottomrule", r"\end{tabular}"]
     return wrap(
-        "English normalisation control: the same fixed English requests called directly and after normalisation.",
+        "English normalization control: the same fixed English requests called directly and after normalization.",
         "tab:english_control",
         "\n".join(body),
     )
@@ -315,7 +315,7 @@ def table_corruption(audit: dict | None) -> str | None:
         )
     body += [r"\bottomrule", r"\end{tabular}"]
     return wrap(
-        "Normalizer-induced argument corruption: rows with at least one protected-span, number, negation, URL, date or currency flag.",
+        "Normalizer-induced argument corruption: rows with at least one of the eleven audit flags.",
         "tab:corruption",
         "\n".join(body),
     )
@@ -375,7 +375,7 @@ def main(argv: list[str] | None = None) -> int:
         "table2b_accuracy_normalize.tex": "normalize-then-call accuracy by model and condition",
         "table3_paired.tex": "paired variant-vs-English tests",
         "table4_normalize.tex": "direct vs normalize, paired",
-        "table5_english_control.tex": "English normalisation control",
+        "table5_english_control.tex": "English normalization control",
         "table6_taxonomy.tex": "official-checker taxonomy shares",
         "table7_corruption.tex": "normalizer argument-corruption audit",
     }

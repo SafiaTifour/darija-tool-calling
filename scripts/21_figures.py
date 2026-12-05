@@ -88,7 +88,8 @@ def fig_accuracy_heatmap(results: dict, out_dir: Path, formats: list[str], dpi: 
                     fontsize=9,
                 )
     ax.set_title("Direct-call accuracy (%) by condition")
-    fig.colorbar(image, ax=ax, fraction=0.03, pad=0.02)
+    bar = fig.colorbar(image, ax=ax, fraction=0.03, pad=0.02)
+    bar.ax.yaxis.set_major_formatter("{x:.0%}")
     fig.tight_layout()
     return save(fig, out_dir, "fig_accuracy_heatmap", formats, dpi)
 
@@ -331,7 +332,7 @@ CAPTIONS = {
     "fig_error_taxonomy": "Distribution of official-checker outcomes in direct mode, pooled over models, within each condition.",
     "fig_english_control": "Accuracy on the fixed 200-item English control set when called directly and when passed through the same normalizer.",
     "fig_sensitivity_category": "Paired variant-minus-English accuracy difference by BFCL source category (direct mode), exploratory.",
-    "fig_normalization_corruption": "Share of normalize rows with at least one protected-span, number, negation, URL, date or currency corruption flag.",
+    "fig_normalization_corruption": "Share of normalize rows with at least one of the eleven audit flags.",
 }
 
 
