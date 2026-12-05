@@ -3,50 +3,50 @@
     {
       "stem": "fig_accuracy_heatmap",
       "paths": [
-        "_check/api/figures/fig_accuracy_heatmap.png",
-        "_check/api/figures/fig_accuracy_heatmap.pdf"
+        "analysis/api/figures/fig_accuracy_heatmap.png",
+        "analysis/api/figures/fig_accuracy_heatmap.pdf"
       ]
     },
     {
       "stem": "fig_forest_primary",
       "paths": [
-        "_check/api/figures/fig_forest_primary.png",
-        "_check/api/figures/fig_forest_primary.pdf"
+        "analysis/api/figures/fig_forest_primary.png",
+        "analysis/api/figures/fig_forest_primary.pdf"
       ]
     },
     {
       "stem": "fig_normalize_effect",
       "paths": [
-        "_check/api/figures/fig_normalize_effect.png",
-        "_check/api/figures/fig_normalize_effect.pdf"
+        "analysis/api/figures/fig_normalize_effect.png",
+        "analysis/api/figures/fig_normalize_effect.pdf"
       ]
     },
     {
       "stem": "fig_error_taxonomy",
       "paths": [
-        "_check/api/figures/fig_error_taxonomy.png",
-        "_check/api/figures/fig_error_taxonomy.pdf"
+        "analysis/api/figures/fig_error_taxonomy.png",
+        "analysis/api/figures/fig_error_taxonomy.pdf"
       ]
     },
     {
       "stem": "fig_english_control",
       "paths": [
-        "_check/api/figures/fig_english_control.png",
-        "_check/api/figures/fig_english_control.pdf"
+        "analysis/api/figures/fig_english_control.png",
+        "analysis/api/figures/fig_english_control.pdf"
       ]
     },
     {
       "stem": "fig_sensitivity_category",
       "paths": [
-        "_check/api/figures/fig_sensitivity_category.png",
-        "_check/api/figures/fig_sensitivity_category.pdf"
+        "analysis/api/figures/fig_sensitivity_category.png",
+        "analysis/api/figures/fig_sensitivity_category.pdf"
       ]
     },
     {
       "stem": "fig_normalization_corruption",
       "paths": [
-        "_check/api/figures/fig_normalization_corruption.png",
-        "_check/api/figures/fig_normalization_corruption.pdf"
+        "analysis/api/figures/fig_normalization_corruption.png",
+        "analysis/api/figures/fig_normalization_corruption.pdf"
       ]
     }
   ],
@@ -57,6 +57,6 @@
     "fig_error_taxonomy": "Distribution of official-checker outcomes in direct mode, pooled over models, within each condition.",
     "fig_english_control": "Accuracy on the fixed 200-item English control set when called directly and when passed through the same normalizer.",
     "fig_sensitivity_category": "Paired variant-minus-English accuracy difference by BFCL source category (direct mode), exploratory.",
-    "fig_normalization_corruption": "Share of normalize rows with at least one protected-span, number, negation, URL, date or currency corruption flag."
+    "fig_normalization_corruption": "Share of normalize rows with at least one of the eleven audit flags."
   }
 }

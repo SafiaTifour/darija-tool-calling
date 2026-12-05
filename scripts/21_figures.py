@@ -30,6 +30,13 @@ TAXONOMY_ORDER = [
 ]
 
 
+def _run_sort_key(run_id: str) -> tuple[str, int]:
+    for suffix, rank in (("_english_normalize", 1), ("_normalize", 0)):
+        if run_id.endswith(suffix):
+            return run_id[: -len(suffix)], rank
+    return run_id, 0
+
+
 def load_results(path: Path) -> dict:
     results = read_json(path)
     if not results:
@@ -107,9 +114,9 @@ def fig_forest(results: dict, out_dir: Path, formats: list[str], dpi: int) -> di
     fig, ax = plt.subplots(figsize=(7.5, fig_height))
     positions = list(range(len(entries)))[::-1]
     for position, entry in zip(positions, entries):
-        low = entry["ci_low"]
-        high = entry["ci_high"]
-        diff = entry["diff"]
+        low = entry["ci_low"] * 100
+        high = entry["ci_high"] * 100
+        diff = entry["diff"] * 100
         color = "#1b7837" if entry.get("significant") else "#777777"
         ax.errorbar(
             diff,
@@ -124,7 +131,7 @@ def fig_forest(results: dict, out_dir: Path, formats: list[str], dpi: int) -> di
     ax.axvline(0.0, color="black", linewidth=0.8)
     ax.set_yticks(positions)
     ax.set_yticklabels(labels, fontsize=8)
-    ax.set_xlabel("Paired accuracy difference vs English (variant minus English)")
+    ax.set_xlabel("Paired accuracy difference vs English, percentage points (variant minus English)")
     ax.set_title("English vs each variant (95% bootstrap CI, Holm-significant in green)")
     ax.grid(axis="x", color="#dddddd", linewidth=0.6)
     fig.tight_layout()
@@ -149,18 +156,19 @@ def fig_normalize_effect(results: dict, out_dir: Path, formats: list[str], dpi: 
     for index, model_id in enumerate(models):
         axis = axes[index // columns][index % columns]
         direct_values = [
-            (direct[model_id]["condition_stats"].get(condition) or {}).get("accuracy", float("nan"))
+            100 * (direct[model_id]["condition_stats"].get(condition) or {}).get("accuracy", float("nan"))
             for condition in conditions
         ]
         normalize_values = [
-            (normalize[model_id]["condition_stats"].get(condition) or {}).get("accuracy", float("nan"))
+            100 * (normalize[model_id]["condition_stats"].get(condition) or {}).get("accuracy", float("nan"))
             for condition in conditions
         ]
         axis.bar(x - width / 2, [0 if math.isnan(v) else v for v in direct_values], width, label="direct")
         axis.bar(x + width / 2, [0 if math.isnan(v) else v for v in normalize_values], width, label="normalize")
         axis.set_xticks(x)
         axis.set_xticklabels(conditions, rotation=25, ha="right", fontsize=8)
-        axis.set_ylim(0, 1.0)
+        axis.set_ylim(0, 100)
+        axis.set_ylabel("Accuracy (%)")
         axis.set_title(display_model(model_id), fontsize=9)
         axis.grid(axis="y", color="#dddddd", linewidth=0.6)
         if index == 0:
@@ -261,11 +269,11 @@ def fig_sensitivity(results: dict, out_dir: Path, formats: list[str], dpi: int) 
                     for row in rows
                     if row["model_id"] == model_id and row["stratum"] == stratum and row["variant"] == variant
                 ]
-                values.append(match[0]["diff"] if match else float("nan"))
+                values.append(100 * match[0]["diff"] if match else float("nan"))
             axis.plot(strata, values, marker="o", label=variant)
         axis.axhline(0.0, color="black", linewidth=0.8)
         axis.set_title(display_model(model_id), fontsize=9)
-        axis.set_ylabel("diff vs English")
+        axis.set_ylabel("difference vs English (pp)")
         axis.grid(axis="y", color="#dddddd", linewidth=0.6)
         if index == 0:
             axis.legend(fontsize=7)
@@ -284,24 +292,26 @@ def fig_corruption(results: dict, out_dir: Path, formats: list[str], dpi: int) -
         return None
     labels = []
     values = []
-    for run_id, block in sorted(audit["runs"].items()):
+    for run_id in sorted(audit["runs"], key=_run_sort_key):
+        block = audit["runs"][run_id]
         if run_id.endswith("_english_normalize"):
             name = display_model(run_id[: -len("_english_normalize")]) + " (control)"
         elif run_id.endswith("_normalize"):
             name = display_model(run_id[: -len("_normalize")])
         else:
             name = display_model(run_id)
-        for condition, stats in sorted((block.get("by_condition") or {}).items()):
+        by_condition = block.get("by_condition") or {}
+        for condition in [condition for condition in CONDITIONS if condition in by_condition]:
             labels.append("{}\n{}".format(name, condition))
-            values.append(stats.get("rate", 0.0))
+            values.append(100 * by_condition[condition].get("rate", 0.0))
     if not labels:
         return None
     fig, ax = plt.subplots(figsize=(max(5.0, 0.45 * len(labels) + 2.0), 3.6))
     ax.bar(range(len(labels)), values, color="#b2182b")
     ax.set_xticks(range(len(labels)))
     ax.set_xticklabels(labels, rotation=60, ha="right", fontsize=7)
-    ax.set_ylabel("Flagged share")
-    ax.set_ylim(0, 1.0)
+    ax.set_ylabel("Flagged rows (%)")
+    ax.set_ylim(0, 100)
     ax.set_title("Normalizer-induced argument corruption")
     ax.grid(axis="y", color="#dddddd", linewidth=0.6)
     fig.tight_layout()

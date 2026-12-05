@@ -292,13 +292,23 @@ def run_label(run_id: str) -> str:
     return run_id
 
 
+def _run_sort_key(run_id: str) -> tuple[str, int]:
+    for suffix, rank in (("_english_normalize", 1), ("_normalize", 0)):
+        if run_id.endswith(suffix):
+            return run_id[: -len(suffix)], rank
+    return run_id, 0
+
+
 def table_corruption(audit: dict | None) -> str | None:
     if not audit or not audit.get("runs"):
         return None
     rows = []
-    for run_id, block in sorted(audit["runs"].items()):
-        for condition, stats in sorted((block.get("by_condition") or {}).items()):
-            rows.append((run_id, condition, stats))
+    for run_id in sorted(audit["runs"], key=_run_sort_key):
+        block = audit["runs"][run_id]
+        by_condition = block.get("by_condition") or {}
+        ordered = [condition for condition in CONDITIONS if condition in by_condition]
+        for condition in ordered:
+            rows.append((run_id, condition, by_condition[condition]))
     if not rows:
         return None
     body = [
