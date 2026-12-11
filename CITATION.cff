@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this benchmark, its translations, or the analysis code, please cite this repository and the accompanying paper."
+message: "If you use this benchmark, its translations, or the analysis code, please cite the preprint (DOI below) and this repository."
 title: "Darija Tool Calling: Tool calling under Algerian Darija, Arabizi, and French-Darija code-switching, a five-condition BFCL study"
 type: software
 authors:
@@ -16,6 +16,7 @@ date-released: 2026-11-29
 license: Apache-2.0
 repository-code: "https://github.com/SafiaTifour/darija-tool-calling"
 url: "https://github.com/SafiaTifour/darija-tool-calling"
+doi: "10.20944/preprints202612.0855.v1"
 keywords:
   - function calling
   - tool calling

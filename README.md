@@ -1,13 +1,20 @@
 # Darija Tool Calling
 
+[![verify](https://github.com/SafiaTifour/darija-tool-calling/actions/workflows/verify.yml/badge.svg)](https://github.com/SafiaTifour/darija-tool-calling/actions/workflows/verify.yml)
+[![DOI](https://img.shields.io/badge/DOI-10.20944%2Fpreprints202612.0855.v1-blue)](https://doi.org/10.20944/preprints202612.0855.v1)
+[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue)](LICENSE)
+[![Data: CC-BY-4.0](https://img.shields.io/badge/data-CC--BY--4.0-lightgrey)](LICENSE-DATA)
+
 **Tool Calling under Algerian Darija, Arabizi, and French–Darija Code-Switching: A Five-Condition BFCL Study**
 
 Safia Tifour and Safia Bokreta, National School of Artificial Intelligence, Algiers, Algeria.
 
 This repository is the artifact of the paper: the manuscript source, the frozen
 benchmark, the per-request records of the three evaluated models, and the code
-that regenerates every number, table and figure in the paper. Status: manuscript
-in preparation (2026-11-29), not peer reviewed. The compiled paper is
+that regenerates every number, table and figure in the paper. The preprint is
+posted on Preprints (MDPI), DOI
+[10.20944/preprints202612.0855.v1](https://doi.org/10.20944/preprints202612.0855.v1)
+(2026-12-08), and has not yet been peer reviewed. The compiled paper is
 [paper/main.pdf](paper/main.pdf).
 
 ## The study
@@ -158,16 +165,19 @@ paper on every push.
 
 ```bibtex
 @misc{tifour2026darijatoolcalling,
-  title  = {Tool Calling under Algerian Darija, Arabizi, and French--Darija
-            Code-Switching: A Five-Condition BFCL Study},
-  author = {Tifour, Safia and Bokreta, Safia},
-  year   = {2026},
-  note   = {Manuscript and artifact},
-  url    = {https://github.com/SafiaTifour/darija-tool-calling}
+  title        = {Tool Calling under Algerian Darija, Arabizi, and French--Darija
+                  Code-Switching: A Five-Condition BFCL Study},
+  author       = {Tifour, Safia and Bokreta, Safia},
+  year         = {2026},
+  howpublished = {Preprint, Preprints (MDPI)},
+  doi          = {10.20944/preprints202612.0855.v1},
+  url          = {https://github.com/SafiaTifour/darija-tool-calling},
+  note         = {Code and data artifact}
 }
 ```
 
-`CITATION.cff` carries the same metadata for GitHub's citation button.
+`CITATION.cff` carries the same metadata, including the DOI, for GitHub's
+citation button.
 
 ## License
 
